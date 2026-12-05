@@ -33,15 +33,15 @@ Write each test task first, run it, see it fail, then do the implementation task
 
 **Purpose**: create the monorepo, the engine package and the Flutter app.
 
-- [ ] T001 Create the folders `packages/`, `app/`, `spikes/` and add `README.md` at the repo root with one paragraph per folder (purpose, how to test)
-- [ ] T002 Create the pure Dart package with `dart create -t package packages/player_engine`; set `name: player_engine`, SDK `^3.13.0`, dev dependency `test` only in `packages/player_engine/pubspec.yaml`; delete the generated example code
-- [ ] T003 Create the Flutter app with `flutter create --org com.aicoach --project-name ai_coach --platforms ios,android app`; add a path dependency on `../packages/player_engine` in `app/pubspec.yaml`
-- [ ] T004 Add app dependencies in `app/pubspec.yaml`: `audio_session`, `just_audio`, `flutter_tts`, `audio_service`, `drift`, `sqlite3_flutter_libs`, `path_provider`, `path`, `wakelock_plus`, `uuid`, `flutter_localizations` (sdk), `intl`; dev: `drift_dev`, `build_runner`. Use the latest stable versions and record them
-- [ ] T005 [P] Configure lints: `analysis_options.yaml` with `package:lints/recommended.yaml` in `packages/player_engine/` and `package:flutter_lints/flutter.yaml` in `app/`; enable `strict-casts` and `strict-raw-types`
-- [ ] T006 [P] iOS config in `app/ios/Runner/Info.plist`: `UIBackgroundModes` = `audio`; set minimum iOS 16 in `app/ios/Podfile` and the Xcode project
-- [ ] T007 [P] Android config in `app/android/app/src/main/AndroidManifest.xml`: permissions `WAKE_LOCK`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`; the `audio_service` service and receiver entries from its README; `minSdk 26` in `app/android/app/build.gradle(.kts)`
-- [ ] T008 [P] Add sound assets in `app/assets/sounds/`: `silence.m4a` (10 s of silence, loopable), `work.wav`, `rest.wav`, `warning.wav`, `finish.wav` (each < 1 s, original or CC0); register `assets/sounds/` and `assets/workouts/` in `app/pubspec.yaml`
-- [ ] T009 [P] Set up localization: `app/l10n.yaml`, `app/lib/l10n/app_en.arb` with the strings of this feature, `generate: true` in `app/pubspec.yaml`
+- [X] T001 Create the folders `packages/`, `app/`, `spikes/` and add `README.md` at the repo root with one paragraph per folder (purpose, how to test)
+- [X] T002 Create the pure Dart package with `dart create -t package packages/player_engine`; set `name: player_engine`, SDK `^3.13.0`, dev dependency `test` only in `packages/player_engine/pubspec.yaml`; delete the generated example code
+- [X] T003 Create the Flutter app with `flutter create --org com.aicoach --project-name ai_coach --platforms ios,android app`; add a path dependency on `../packages/player_engine` in `app/pubspec.yaml`
+- [X] T004 Add app dependencies in `app/pubspec.yaml`: `audio_session`, `just_audio`, `flutter_tts`, `audio_service`, `drift`, `path_provider`, `path`, `wakelock_plus`, `uuid`, `flutter_localizations` (sdk), `intl`; dev: `drift_dev`, `build_runner`. Use the latest stable versions and record them
+- [X] T005 [P] Configure lints: `analysis_options.yaml` with `package:lints/recommended.yaml` in `packages/player_engine/` and `package:flutter_lints/flutter.yaml` in `app/`; enable `strict-casts` and `strict-raw-types`
+- [X] T006 [P] iOS config in `app/ios/Runner/Info.plist`: `UIBackgroundModes` = `audio`; set minimum iOS 16 in `app/ios/Podfile` and the Xcode project
+- [X] T007 [P] Android config in `app/android/app/src/main/AndroidManifest.xml`: permissions `WAKE_LOCK`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`; the `audio_service` service and receiver entries from its README; `minSdk 26` in `app/android/app/build.gradle(.kts)`
+- [X] T008 [P] Add sound assets in `app/assets/sounds/`: `silence.m4a` (10 s of silence, loopable), `work.wav`, `rest.wav`, `warning.wav`, `finish.wav` (each < 1 s, original or CC0); register `assets/sounds/` and `assets/workouts/` in `app/pubspec.yaml`
+- [X] T009 [P] Set up localization: `app/l10n.yaml`, `app/lib/l10n/app_en.arb` with the strings of this feature, `generate: true` in `app/pubspec.yaml`
 
 ---
 
@@ -55,26 +55,26 @@ stop and report (plan.md Risks).
 
 ### Spike gate (research R2, R3)
 
-- [ ] T010 Build a throwaway Flutter app in `spikes/background_audio/`: `audio_session` category `playback` + `mixWithOthers`, a `just_audio` silent loop, a `flutter_tts` phrase every 5 s, before each phrase switch options to `duckOthers` and after it back to `mixWithOthers` (iOS); on Android request transient focus "may duck" per phrase
+- [X] T010 Build a throwaway Flutter app in `spikes/background_audio/`: `audio_session` category `playback` + `mixWithOthers`, a `just_audio` silent loop, a `flutter_tts` phrase every 5 s, before each phrase switch options to `duckOthers` and after it back to `mixWithOthers` (iOS); on Android request transient focus "may duck" per phrase
 - [ ] T011 Run the spike on a real iPhone and a real Android phone for 2 hours with music from another app and the screen locked; log each due time and actual time to `timing.log` in the app documents folder of `spikes/background_audio/`
 - [ ] T012 Write the result in `specs/001-workout-player/research.md` under R2 and R3 ("Spike result": devices, max lateness, battery %/h, ducking behavior); PASS = lateness ≤ 100 ms, music never stops, ducks and returns ≤ 1 s, battery < 10%/h. On PASS delete `spikes/background_audio/`
 
 ### Engine core (TDD)
 
-- [ ] T013 [P] Write tests for the models in `packages/player_engine/test/workout_test.dart`: parse and serialize the 3 sample workouts and the schema example; defaults `repeat = 1`, `cues = beeps`, `partner = false`, `warning_s = 10`; unknown fields rejected
-- [ ] T014 [P] Write tests for validation in `packages/player_engine/test/validate_test.dart`. Errors: `version` must be `1`; `title` "1–120 chars"; `blocks` "1 or more"; `repeat` "1–100"; `rest_between_s` "1–600"; `duration_s` "1–7200"; `cue_every_s` "min ≥ 2, max ≥ min" and "needs `cues = voice`"; `cue_script` "`0 < at_s < duration_s`; ascending `at_s`"; `intensity` "0–1, min ≤ max"; `warning_s` "less than `duration_s`"; `equipment` and `drill` "work only"; `self_rating_criteria` "0–8 items". Each error has a JSON path, for example `blocks[2].segments[0].duration_s`. Warning (not error): unknown token in a drill, a combo or a pool
-- [ ] T015 [P] Write tests for the timeline in `packages/player_engine/test/timeline_test.dart`: `expand()` of a block with `repeat 18` and segments work 10 s + rest 10 s gives 36 items; `rest_between_s` is inserted between repetitions and not after the last; each item has `index, block_index, block_title, rep, rep_count, segment, start_ms, end_ms`; `total_ms`; `positionAt(elapsed_ms)` returns `{item, remaining_ms, finished}` at boundaries (0, exact start, last ms, total, beyond total)
-- [ ] T016 Implement models with `fromJson` / `toJson` in `packages/player_engine/lib/src/workout.dart` (make T013 pass)
-- [ ] T017 Implement `validate(Map json) → ValidationResult {errors, warnings}` in `packages/player_engine/lib/src/validate.dart` (make T014 pass)
-- [ ] T018 Implement `expand()` and `positionAt()` with binary search in `packages/player_engine/lib/src/timeline.dart` (make T015 pass)
-- [ ] T019 Write tests for the player state machine in `packages/player_engine/test/player_test.dart` with a `FakeClock`: `idle → running → paused → running → finished`; `stop` from running and paused; `skip` marks the item skipped and jumps to the next start; `restartSegment` jumps to the current start; `events(from_ms, to_ms)` returns `phase_start` for each item start and `warning` at `end_ms - warning_s` (none if `warning_s = 0`) and `finish` at `total_ms`; completed and skipped index lists
-- [ ] T020 Implement `Clock` (interface + `StopwatchClock`) and `Player` in `packages/player_engine/lib/src/player.dart` (make T019 pass); position comes only from elapsed time (research R1)
-- [ ] T021 Export the public API in `packages/player_engine/lib/player_engine.dart`
+- [X] T013 [P] Write tests for the models in `packages/player_engine/test/workout_test.dart`: parse and serialize the 3 sample workouts and the schema example; defaults `repeat = 1`, `cues = beeps`, `partner = false`, `warning_s = 10`; unknown fields rejected
+- [X] T014 [P] Write tests for validation in `packages/player_engine/test/validate_test.dart`. Errors: `version` must be `1`; `title` "1–120 chars"; `blocks` "1 or more"; `repeat` "1–100"; `rest_between_s` "1–600"; `duration_s` "1–7200"; `cue_every_s` "min ≥ 2, max ≥ min" and "needs `cues = voice`"; `cue_script` "`0 < at_s < duration_s`; ascending `at_s`"; `intensity` "0–1, min ≤ max"; `warning_s` "less than `duration_s`"; `equipment` and `drill` "work only"; `self_rating_criteria` "0–8 items". Each error has a JSON path, for example `blocks[2].segments[0].duration_s`. Warning (not error): unknown token in a drill, a combo or a pool
+- [X] T015 [P] Write tests for the timeline in `packages/player_engine/test/timeline_test.dart`: `expand()` of a block with `repeat 18` and segments work 10 s + rest 10 s gives 36 items; `rest_between_s` is inserted between repetitions and not after the last; each item has `index, block_index, block_title, rep, rep_count, segment, start_ms, end_ms`; `total_ms`; `positionAt(elapsed_ms)` returns `{item, remaining_ms, finished}` at boundaries (0, exact start, last ms, total, beyond total)
+- [X] T016 Implement models with `fromJson` / `toJson` in `packages/player_engine/lib/src/workout.dart` (make T013 pass)
+- [X] T017 Implement `validate(Map json) → ValidationResult {errors, warnings}` in `packages/player_engine/lib/src/validate.dart` (make T014 pass)
+- [X] T018 Implement `expand()` and `positionAt()` with binary search in `packages/player_engine/lib/src/timeline.dart` (make T015 pass)
+- [X] T019 Write tests for the player state machine in `packages/player_engine/test/player_test.dart` with a `FakeClock`: `idle → running → paused → running → finished`; `stop` from running and paused; `skip` marks the item skipped and jumps to the next start; `restartSegment` jumps to the current start; `events(from_ms, to_ms)` returns `phase_start` for each item start and `warning` at `end_ms - warning_s` (none if `warning_s = 0`) and `finish` at `total_ms`; completed and skipped index lists
+- [X] T020 Implement `Clock` (interface + `StopwatchClock`) and `Player` in `packages/player_engine/lib/src/player.dart` (make T019 pass); position comes only from elapsed time (research R1)
+- [X] T021 Export the public API in `packages/player_engine/lib/player_engine.dart`
 
 ### App foundation
 
-- [ ] T022 Create the drift database in `app/lib/db.dart` with table `settings` (key text PK, value text) and typed getters/setters for `stance` (default `orthodox`), `voice_enabled` (true), `keep_screen_on` (true), `quick_timer` (JSON, default `{rounds: 3, work_s: 180, rest_s: 60, prep_s: 10, warning_s: 10}`); run `build_runner`
-- [ ] T023 [P] Write a DB test in `app/test/db_test.dart` with an in-memory database: defaults are returned; set and get each setting
+- [X] T022 Create the drift database in `app/lib/db.dart` with table `settings` (key text PK, value text) and typed getters/setters for `stance` (default `orthodox`), `voice_enabled` (true), `keep_screen_on` (true), `quick_timer` (JSON, default `{rounds: 3, work_s: 180, rest_s: 60, prep_s: 10, warning_s: 10}`); run `build_runner`
+- [X] T023 [P] Write a DB test in `app/test/db_test.dart` with an in-memory database: defaults are returned; set and get each setting
 - [ ] T024 Implement `app/lib/audio.dart`: configure the session (category `playback`, `mixWithOthers`), start and stop the silent loop, play a signal by type (`work`, `rest`, `warning`, `finish`) with a separate `just_audio` player per sound, preloaded; use the setup that passed the spike
 - [ ] T025 Implement `app/lib/background.dart`: an `audio_service` handler that holds the foreground service and publishes a media item (title = phase + block, duration and position = current segment) (research R5)
 - [ ] T026 Write controller tests in `app/test/player_controller_test.dart` with `FakeClock` and fake audio: the controller polls every 50 ms, plays each engine event once, never twice after pause/resume, and exposes `PlayerView {phase, block_title, remaining_ms, rep, rep_count, next, drill, equipment, note, partner}`

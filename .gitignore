@@ -1,2 +1,8 @@
 .playwright-mcp/
 .DS_Store
+.dart_tool/
+build/
+*.iml
+.idea/
+*.log
+.env*

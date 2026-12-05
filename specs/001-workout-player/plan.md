@@ -17,7 +17,7 @@ sessions to a local SQLite database. There is no backend in this feature.
 **Language/Version**: Dart 3.13 / Flutter 3.47 (installed: 3.47.3)
 
 **Primary Dependencies**: `audio_session`, `just_audio`, `flutter_tts`, `audio_service`,
-`drift` (+ `sqlite3_flutter_libs`), `wakelock_plus`, `flutter_localizations`. Engine
+`drift` (`sqlite3` 3.x bundles SQLite), `wakelock_plus`, `flutter_localizations`. Engine
 package: no dependencies except `test`.
 
 **Storage**: SQLite through drift on the device: `sessions`, `run_snapshot`, `settings`.
