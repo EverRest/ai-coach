@@ -1,0 +1,80 @@
+# Movement vocabulary — draft v0 (seed for feature 001 data-model and feature 002 library).
+# Rules: ids use lead/rear, never left/right. `say` is the English voice phrase;
+# {lead}/{rear} resolve to left/right from the user's stance.
+# Suffix `b` on a punch = to the body (e.g. 3b). Review with a coach before release.
+
+stance:
+  - { id: orthodox,  name: Orthodox stance }
+  - { id: southpaw,  name: Southpaw stance }
+  - { id: high_guard, name: High guard, say: "guard up" }
+  - { id: long_guard, name: Long guard }
+  - { id: shell,      name: Shoulder shell }
+
+punches:
+  - { id: "1", name: Jab,               say: "jab" }
+  - { id: "2", name: Cross,             say: "cross" }
+  - { id: "3", name: Lead hook,         say: "{lead} hook" }
+  - { id: "4", name: Rear hook,         say: "{rear} hook" }
+  - { id: "5", name: Lead uppercut,     say: "{lead} uppercut" }
+  - { id: "6", name: Rear uppercut,     say: "{rear} uppercut" }
+  - { id: double_jab,  name: Double jab,   say: "double jab" }
+  - { id: step_jab,    name: Step jab,     say: "step jab" }
+  - { id: power_jab,   name: Power jab,    say: "power jab" }
+  - { id: overhand,    name: Overhand,     say: "overhand" }
+  - { id: shovel_hook, name: Shovel hook,  say: "shovel hook" }
+  - { id: check_hook,  name: Check hook,   say: "check hook" }
+
+defense:
+  - { id: slip_lead,  name: Slip to lead side,  say: "slip {lead}" }
+  - { id: slip_rear,  name: Slip to rear side,  say: "slip {rear}" }
+  - { id: duck,       name: Duck,               say: "duck" }
+  - { id: roll_lead,  name: Roll under to lead side, say: "roll {lead}" }
+  - { id: roll_rear,  name: Roll under to rear side, say: "roll {rear}" }
+  - { id: pull,       name: Pull back,          say: "pull" }
+  - { id: lean,       name: Lean to side,       say: "lean" }
+  - { id: parry_lead, name: Lead-hand parry,    say: "parry" }
+  - { id: parry_rear, name: Rear-hand parry,    say: "parry" }
+  - { id: catch,      name: Catch,              say: "catch" }
+  - { id: block_high, name: High block,         say: "block" }
+  - { id: block_body, name: Body block,         say: "block body" }
+  - { id: shoulder_roll, name: Shoulder roll,   say: "shoulder roll" }
+
+footwork:
+  - { id: step_fwd,       name: Step forward,        say: "step in" }
+  - { id: step_back,      name: Step back,           say: "step back" }
+  - { id: step_lead_side, name: Step to lead side,   say: "step {lead}" }
+  - { id: step_rear_side, name: Step to rear side,   say: "step {rear}" }
+  - { id: double_step,    name: Double step,         say: "double step" }
+  - { id: push_step,      name: Push step,           say: "push step" }
+  - { id: drop_step,      name: Drop step,           say: "drop step" }
+  - { id: circle_lead,    name: Circle to lead side, say: "circle {lead}" }
+  - { id: circle_rear,    name: Circle to rear side, say: "circle {rear}" }
+  - { id: l_step,         name: L-step,              say: "L step" }
+  - { id: outside_step,   name: Step outside lead foot, say: "outside" }
+  - { id: angle_out,      name: Diagonal exit,       say: "angle out" }
+  - { id: exit,           name: Exit (any direction), say: "exit" }
+
+pivots_shifts:
+  - { id: pivot_lead_45,    name: Lead-foot pivot 45°, say: "pivot" }
+  - { id: pivot_lead_90,    name: Lead-foot pivot 90°, say: "big pivot" }
+  - { id: pivot_rear,       name: Rear-foot pivot,     say: "rear pivot" }
+  - { id: weight_shift_fwd, name: Weight shift forward, say: "shift forward" }
+  - { id: weight_shift_back, name: Weight shift back,   say: "shift back" }
+  - { id: pendulum,         name: Pendulum shift,      say: "pendulum" }
+  - { id: pos_shift,        name: Positional shift,    say: "shift" }
+  - { id: switch,           name: Stance switch,       say: "switch" }
+  - { id: step_through,     name: Step-through shift,  say: "step through" }
+
+feints:
+  - { id: feint_jab,      name: Jab feint,      say: "feint" }
+  - { id: feint_shoulder, name: Shoulder feint, say: "shoulder feint" }
+  - { id: feint_hip,      name: Hip feint,      say: "hip feint" }
+  - { id: feint_foot,     name: Foot stomp feint, say: "stomp" }
+  - { id: feint_level,    name: Level-change feint, say: "level feint" }
+
+rhythm:   # voice commands only, no library video
+  - { id: pause,        say: "pause" }
+  - { id: burst,        say: "burst" }
+  - { id: tempo_change, say: "change tempo" }
+  - { id: left,         say: "left" }    # absolute direction commands for reaction drills
+  - { id: right,        say: "right" }

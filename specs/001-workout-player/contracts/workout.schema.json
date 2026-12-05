@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai.coach/schemas/workout/v1",
+  "title": "Workout v1",
+  "description": "One schema for player, editor, import, AI generation and presets (constitution II). Cross-field rules (cue_script at_s < duration_s, warning_s < duration_s, work-only fields) are checked by the engine validator, see data-model.md.",
+  "type": "object",
+  "required": ["version", "id", "title", "level", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "level": { "enum": ["beginner", "intermediate", "advanced"] },
+    "style_tags": { "type": "array", "items": { "type": "string" } },
+    "equipment": { "type": "array", "items": { "$ref": "#/$defs/equipment" }, "uniqueItems": true },
+    "tips": { "type": "array", "items": { "type": "string" } },
+    "self_rating_criteria": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+    "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" }, "minItems": 1 }
+  },
+  "$defs": {
+    "equipment": { "enum": ["shadow", "bag", "pads", "rope", "none"] },
+    "token": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "combo": { "type": "string", "pattern": "^[a-z0-9_]+(-[a-z0-9_]+)*$" },
+    "range": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "block": {
+      "type": "object",
+      "required": ["title", "segments"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "repeat": { "type": "integer", "minimum": 1, "maximum": 100, "default": 1 },
+        "rest_between_s": { "type": "integer", "minimum": 1, "maximum": 600 },
+        "segments": { "type": "array", "items": { "$ref": "#/$defs/segment" }, "minItems": 1 }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": ["kind", "duration_s"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["prep", "work", "rest"] },
+        "duration_s": { "type": "integer", "minimum": 1, "maximum": 7200 },
+        "equipment": { "$ref": "#/$defs/equipment" },
+        "drill": {
+          "oneOf": [
+            { "type": "object", "required": ["punches"], "additionalProperties": false,
+              "properties": { "punches": { "type": "array", "items": { "$ref": "#/$defs/token" }, "minItems": 1 } } },
+            { "type": "object", "required": ["combos"], "additionalProperties": false,
+              "properties": { "combos": { "type": "array", "items": { "$ref": "#/$defs/combo" }, "minItems": 1 } } },
+            { "type": "object", "required": ["exercise"], "additionalProperties": false,
+              "properties": { "exercise": { "$ref": "#/$defs/token" } } }
+          ]
+        },
+        "cues": { "enum": ["voice", "beeps", "silent"], "default": "beeps" },
+        "cue_every_s": { "$ref": "#/$defs/range" },
+        "cue_script": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at_s", "say"],
+            "additionalProperties": false,
+            "properties": {
+              "at_s": { "type": "integer", "minimum": 1 },
+              "say": { "type": "string", "minLength": 1, "maxLength": 120 }
+            }
+          }
+        },
+        "cue_pool": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "combos": { "type": "array", "items": { "$ref": "#/$defs/combo" } },
+            "directions": { "type": "array", "items": { "$ref": "#/$defs/token" } },
+            "rhythm": { "type": "array", "items": { "$ref": "#/$defs/token" } }
+          }
+        },
+        "partner": { "type": "boolean", "default": false },
+        "intensity": { "$ref": "#/$defs/range" },
+        "note": { "type": "string", "maxLength": 500 },
+        "warning_s": { "type": "integer", "minimum": 0, "default": 10 }
+      }
+    }
+  }
+}
