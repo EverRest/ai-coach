@@ -90,4 +90,23 @@ void main() {
     expect(player.skipped, [0, 1, 2]);
     expect(player.completed, isEmpty);
   });
+
+  test('starts at the beginning of a saved segment', () {
+    player.start(itemIndex: 2, activeMs: 55000, completed: [0, 1], skipped: []);
+    expect(player.state, PlayerState.running);
+    expect(player.elapsedMs, 80000);
+    expect(tick(), [(CueType.phaseStart, 80000)]);
+    clock.ms += 5000;
+    expect(tick(), [(CueType.finish, 85000)]);
+    expect(player.activeMs, 60000);
+    expect(player.completed, [0, 1, 2]);
+  });
+
+  test('keeps the saved skipped list', () {
+    player.start(itemIndex: 1, activeMs: 30000, completed: [], skipped: [0]);
+    clock.ms += 20000;
+    tick();
+    expect(player.skipped, [0]);
+    expect(player.completed, [1], reason: 'the skipped segment is not completed');
+  });
 }

@@ -77,9 +77,9 @@ stop and report (plan.md Risks).
 - [X] T023 [P] Write a DB test in `app/test/db_test.dart` with an in-memory database: defaults are returned; set and get each setting
 - [ ] T024 Implement `app/lib/audio.dart`: configure the session (category `playback`, `mixWithOthers`), start and stop the silent loop, play a signal by type (`work`, `rest`, `warning`, `finish`) with a separate `just_audio` player per sound, preloaded; use the setup that passed the spike
 - [ ] T025 Implement `app/lib/background.dart`: an `audio_service` handler that holds the foreground service and publishes a media item (title = phase + block, duration and position = current segment) (research R5)
-- [ ] T026 Write controller tests in `app/test/player_controller_test.dart` with `FakeClock` and fake audio: the controller polls every 50 ms, plays each engine event once, never twice after pause/resume, and exposes `PlayerView {phase, block_title, remaining_ms, rep, rep_count, next, drill, equipment, note, partner}`
-- [ ] T027 Implement `app/lib/player_controller.dart` as a `ChangeNotifier` that joins `Player`, `StopwatchClock`, `audio.dart` and `background.dart` (make T026 pass)
-- [ ] T028 Implement the player screen shell in `app/lib/screens/player_screen.dart`: large remaining time (readable at 2 m), background color per phase (work, rest, prep), block title, Start; use only `PlayerView`
+- [X] T026 Write controller tests in `app/test/player_controller_test.dart` with `FakeClock` and fake audio: the controller polls every 50 ms, plays each engine event once, never twice after pause/resume, and exposes `PlayerView {phase, block_title, remaining_ms, rep, rep_count, next, drill, equipment, note, partner}`
+- [X] T027 Implement `app/lib/player_controller.dart` as a `ChangeNotifier` that joins `Player`, `StopwatchClock`, `audio.dart` and `background.dart` (make T026 pass)
+- [X] T028 Implement the player screen shell in `app/lib/screens/player_screen.dart`: large remaining time (readable at 2 m), background color per phase (work, rest, prep), block title, Start; use only `PlayerView`
 - [ ] T029 Implement the app shell in `app/lib/main.dart` and `app/lib/screens/home_screen.dart`: open the DB, start `audio_service`, home with buttons "Quick timer" and "Workouts", plain `Navigator` routes
 
 **Checkpoint**: the engine tests pass; a hard-coded workout runs on a device with signals in the background.
@@ -92,10 +92,10 @@ stop and report (plan.md Risks).
 
 **Independent Test**: start "12 × 3 min", lock the screen, play music, train 3 rounds; each signal is on time (quickstart Q1–Q3).
 
-- [ ] T030 [P] [US1] Write tests in `packages/player_engine/test/quick_timer_test.dart`: values `{rounds, work_s, rest_s, prep_s, warning_s}` map to 2 blocks ("Get ready" prep; "Rounds" with `repeat = rounds`, `rest_between_s = rest_s`, work segment with `warning_s`, `cues = beeps`); `prep_s = 0` omits block 1; presets 3 × 3 min, 12 × 3 min, 10 s / 10 s × 18, Tabata 20 s / 10 s × 8 produce valid workouts
-- [ ] T031 [US1] Implement `quickTimerWorkout(values)` and `quickTimerPresets` in `packages/player_engine/lib/src/quick_timer.dart` (make T030 pass); export it
-- [ ] T032 [US1] Implement `app/lib/screens/quick_timer_screen.dart`: preset chips, steppers for rounds, work, rest, prep, warning; Start opens the player; load and save the last values through `db.dart` (FR-001–FR-003)
-- [ ] T033 [US1] Make the home "Quick timer" button start the last quick timer values in 2 taps or fewer: tap 1 opens the screen with the last values, tap 2 Start (FR-004) in `app/lib/screens/home_screen.dart`
+- [X] T030 [P] [US1] Write tests in `packages/player_engine/test/quick_timer_test.dart`: values `{rounds, work_s, rest_s, prep_s, warning_s}` map to 2 blocks ("Get ready" prep; "Rounds" with `repeat = rounds`, `rest_between_s = rest_s`, work segment with `warning_s`, `cues = beeps`); `prep_s = 0` omits block 1; presets 3 × 3 min, 12 × 3 min, 10 s / 10 s × 18, Tabata 20 s / 10 s × 8 produce valid workouts
+- [X] T031 [US1] Implement `quickTimerWorkout(values)` and `quickTimerPresets` in `packages/player_engine/lib/src/quick_timer.dart` (make T030 pass); export it
+- [X] T032 [US1] Implement `app/lib/screens/quick_timer_screen.dart`: preset chips, steppers for rounds, work, rest, prep, warning; Start opens the player; load and save the last values through `db.dart` (FR-001–FR-003)
+- [X] T033 [US1] Make the home "Quick timer" button start the last quick timer values in 2 taps or fewer: tap 1 opens the screen with the last values, tap 2 Start (FR-004) in `app/lib/screens/home_screen.dart`
 - [ ] T034 [US1] Show the lock screen status (FR-021) by publishing the media item on each item change and each pause in `app/lib/player_controller.dart`
 - [ ] T035 [US1] Run quickstart Q1, Q2, Q3 on both phones and record results in `specs/001-workout-player/quickstart.md` (append a "Results" table)
 
@@ -109,13 +109,13 @@ stop and report (plan.md Risks).
 
 **Independent Test**: run "Bag intervals"; all 6 blocks run in order with correct durations and drills (quickstart Q4).
 
-- [ ] T036 [P] [US2] Write the sample workout `app/assets/workouts/bag_intervals.json` from the developer's 6-round plan: shadow jab only; bag jab only; bag all punches 10/10 × 18; bag hooks + uppercuts (`3,4,5,6`) 10/10 × 18; bag jab + cross 10/10 × 18; bag all punches; jump rope 600 s
-- [ ] T037 [P] [US2] Write the sample workout `app/assets/workouts/angles_rhythm.json` (advanced, original wording) with blocks warm-up, rhythm, angles, pivots, shifts, explosive attacks, defense to counter, bag (4 × 180 s with `cue_script` at 30/60/90/120/150 s), pads (`partner: true`), shadow; `self_rating_criteria`: "Balance after pivot", "Stance after punches", "Angle exit speed", "Guard after combinations", "Accuracy on the move", "Distance control"
-- [ ] T038 [P] [US2] Write the sample workout `app/assets/workouts/daily_technique_15.json`: stance 120 s, footwork 180 s, pivots 180 s, slips/rolls 180 s, shifts with jab-cross 120 s, free 120 s
-- [ ] T039 [P] [US2] Write a test in `packages/player_engine/test/samples_test.dart` that loads the 3 sample files from `app/assets/workouts/` and validates them with 0 errors (FR-011)
-- [ ] T040 [US2] Implement `app/lib/screens/workouts_screen.dart`: list of bundled workouts (title, level, total time, equipment); detail with tips, blocks, segments, total time; Start; if validation fails, show the first error path and block Start (FR-008)
-- [ ] T041 [US2] Extend `app/lib/screens/player_screen.dart`: equipment, drill (punch chips, combo chips, exercise name), repetition counter "n / N", next segment, note, partner instructions when `partner = true` (FR-009, US2-5)
-- [ ] T042 [US2] Add a workout overview sheet in `app/lib/screens/player_screen.dart`: total time, time left, list of items with the current one marked (US2-4)
+- [X] T036 [P] [US2] Write the sample workout `app/assets/workouts/bag_intervals.json` from the developer's 6-round plan: shadow jab only; bag jab only; bag all punches 10/10 × 18; bag hooks + uppercuts (`3,4,5,6`) 10/10 × 18; bag jab + cross 10/10 × 18; bag all punches; jump rope 600 s
+- [X] T037 [P] [US2] Write the sample workout `app/assets/workouts/angles_rhythm.json` (advanced, original wording) with blocks warm-up, rhythm, angles, pivots, shifts, explosive attacks, defense to counter, bag (4 × 180 s with `cue_script` at 30/60/90/120/150 s), pads (`partner: true`), shadow; `self_rating_criteria`: "Balance after pivot", "Stance after punches", "Angle exit speed", "Guard after combinations", "Accuracy on the move", "Distance control"
+- [X] T038 [P] [US2] Write the sample workout `app/assets/workouts/daily_technique_15.json`: stance 120 s, footwork 180 s, pivots 180 s, slips/rolls 180 s, shifts with jab-cross 120 s, free 120 s
+- [X] T039 [P] [US2] Write a test in `packages/player_engine/test/samples_test.dart` that loads the 3 sample files from `app/assets/workouts/` and validates them with 0 errors (FR-011)
+- [X] T040 [US2] Implement `app/lib/screens/workouts_screen.dart`: list of bundled workouts (title, level, total time, equipment); detail with tips, blocks, segments, total time; Start; if validation fails, show the first error path and block Start (FR-008)
+- [X] T041 [US2] Extend `app/lib/screens/player_screen.dart`: equipment, drill (punch chips, combo chips, exercise name), repetition counter "n / N", next segment, note, partner instructions when `partner = true` (FR-009, US2-5)
+- [X] T042 [US2] Add a workout overview sheet in `app/lib/screens/player_screen.dart`: total time, time left, list of items with the current one marked (US2-4)
 - [ ] T043 [US2] Run quickstart Q4 on both phones and record the result in `specs/001-workout-player/quickstart.md`
 
 **Checkpoint**: the developer can run real programs.
@@ -128,10 +128,10 @@ stop and report (plan.md Risks).
 
 **Independent Test**: a 120 s segment with 4 combos and 4–7 s; only these combos are called, gaps 4–7 s, none in the last 2 s (quickstart Q5, Q6).
 
-- [ ] T044 [P] [US3] Write tests in `packages/player_engine/test/speech_test.dart`: vocabulary contains every token of `docs/seed/tokens.yaml`; `{lead}`/`{rear}` resolve to left/right for orthodox and right/left for southpaw; `3b` → "left hook to the body" (orthodox); a combo string becomes a phrase joined by commas; an unknown token returns `null` speech and its raw text for display
-- [ ] T045 [US3] Implement `packages/player_engine/lib/src/vocabulary.dart` (const list from `docs/seed/tokens.yaml`: id, category, name, say) and `packages/player_engine/lib/src/speech.dart` (make T044 pass)
-- [ ] T046 [P] [US3] Write tests in `packages/player_engine/test/cues_test.dart` with fixed seeds: gaps within `cue_every_s`; source order `cue_pool` → `drill.combos` → `drill.punches` → none; no call starts in the last 2 s; a call within 1.5 s of a timed cue or a phase signal is dropped; timed cues at `at_s`; `cues = beeps` or `silent` → no speech; a segment shorter than the minimum gap → no call; 180 s with 4–7 s gives 25–45 calls (SC-005)
-- [ ] T047 [US3] Implement `buildCues(item, seed, stance)` in `packages/player_engine/lib/src/cues.dart` and merge cue events into `Player.events()` in `packages/player_engine/lib/src/player.dart` (make T046 pass)
+- [X] T044 [P] [US3] Write tests in `packages/player_engine/test/speech_test.dart`: vocabulary contains every token of `docs/seed/tokens.yaml`; `{lead}`/`{rear}` resolve to left/right for orthodox and right/left for southpaw; `3b` → "left hook to the body" (orthodox); a combo string becomes a phrase joined by commas; an unknown token returns `null` speech and its raw text for display
+- [X] T045 [US3] Implement `packages/player_engine/lib/src/vocabulary.dart` (const list from `docs/seed/tokens.yaml`: id, category, name, say) and `packages/player_engine/lib/src/speech.dart` (make T044 pass)
+- [X] T046 [P] [US3] Write tests in `packages/player_engine/test/cues_test.dart` with fixed seeds: gaps within `cue_every_s`; source order `cue_pool` → `drill.combos` → `drill.punches` → none; no call starts in the last 2 s; a call within 1.5 s of a timed cue or a phase signal is dropped; timed cues at `at_s`; `cues = beeps` or `silent` → no speech; a segment shorter than the minimum gap → no call; 180 s with 4–7 s gives 25–45 calls (SC-005)
+- [X] T047 [US3] Implement `buildCues(item, seed, stance)` in `packages/player_engine/lib/src/cues.dart` and merge cue events into `Player.events()` in `packages/player_engine/lib/src/player.dart` (make T046 pass)
 - [ ] T048 [US3] Add TTS to `app/lib/audio.dart`: preload `flutter_tts` with the app locale before Start, warm-up phrase, `speak(text)` with ducking around each phrase (research R3); skip speech when `voice_enabled = false`
 - [ ] T049 [US3] Add a settings screen `app/lib/screens/settings_screen.dart`: stance (orthodox/southpaw), voice on/off, keep screen on; the controller reads stance at each segment start (edge case: stance change during pause)
 - [ ] T050 [US3] Run quickstart Q5 and Q6 on both phones and record the results in `specs/001-workout-player/quickstart.md`
@@ -144,13 +144,13 @@ stop and report (plan.md Risks).
 
 **Independent Test**: a phone call pauses the workout; after a force-close the app offers resume (quickstart Q7–Q9).
 
-- [ ] T051 [US4] Add the `run_snapshot` table to `app/lib/db.dart`: `workout_json`, `item_index`, `active_ms`, `completed`, `skipped` (JSON int[]), `saved_at`; 0 or 1 row; run `build_runner`
-- [ ] T052 [P] [US4] Write tests in `app/test/snapshot_test.dart`: the controller saves a snapshot every 5 s and on each item change; on start, a snapshot younger than 12 h produces a resume offer at the start of `item_index`; an older one is deleted; a finished, stopped or saved workout deletes it
-- [ ] T053 [US4] Implement snapshot save, the resume offer and resume in `app/lib/player_controller.dart` and a resume dialog in `app/lib/screens/home_screen.dart` (make T052 pass; FR-023)
-- [ ] T054 [US4] Add controls in `app/lib/screens/player_screen.dart`: pause/resume, skip, restart segment, stop with a confirmation (FR-019)
-- [ ] T055 [US4] Add the touch lock in `app/lib/screens/player_screen.dart`: locked by default during a workout; a 1 s long press on the lock icon unlocks the controls for 5 s (FR-024, research R12)
+- [X] T051 [US4] Add the `run_snapshot` table to `app/lib/db.dart`: `workout_json`, `item_index`, `active_ms`, `completed`, `skipped` (JSON int[]), `saved_at`; 0 or 1 row; run `build_runner`
+- [X] T052 [P] [US4] Write tests in `app/test/snapshot_test.dart`: the controller saves a snapshot every 5 s and on each item change; on start, a snapshot younger than 12 h produces a resume offer at the start of `item_index`; an older one is deleted; a finished, stopped or saved workout deletes it
+- [X] T053 [US4] Implement snapshot save, the resume offer and resume in `app/lib/player_controller.dart` and a resume dialog in `app/lib/screens/home_screen.dart` (make T052 pass; FR-023)
+- [X] T054 [US4] Add controls in `app/lib/screens/player_screen.dart`: pause/resume, skip, restart segment, stop with a confirmation (FR-019)
+- [X] T055 [US4] Add the touch lock in `app/lib/screens/player_screen.dart`: locked by default during a workout; a 1 s long press on the lock icon unlocks the controls for 5 s (FR-024, research R12)
 - [ ] T056 [US4] Pause on audio interruption start, no auto-resume (FR-022, research R6) in `app/lib/player_controller.dart`; keep the workout running and route sound to the speaker when headphones disconnect
-- [ ] T057 [US4] Keep the screen on with `wakelock_plus` while a workout runs and `keep_screen_on = true` (FR-025) in `app/lib/player_controller.dart`
+- [X] T057 [US4] Keep the screen on with `wakelock_plus` while a workout runs and `keep_screen_on = true` (FR-025) in `app/lib/player_controller.dart`
 - [ ] T058 [US4] Warn before Start when the phone is in silent mode (iOS ring switch: show a hint; Android: check ringer mode) in `app/lib/screens/player_screen.dart`
 - [ ] T059 [US4] Run quickstart Q7, Q8, Q9 on both phones and record the results in `specs/001-workout-player/quickstart.md`
 
@@ -162,11 +162,11 @@ stop and report (plan.md Risks).
 
 **Independent Test**: finish a workout, enter effort 7 and two ratings; the session shows in history (quickstart Q10, Q11).
 
-- [ ] T060 [US5] Add the `sessions` table to `app/lib/db.dart`: `id` (uuid PK), `workout_id`, `workout_json`, `started_at`, `ended_at` (UTC), `active_ms`, `completed`, `skipped` (JSON int[]), `stop_reason` (`finished`, `stopped`), `effort` (int? "1–10"), `note` (text?), `ratings` (JSON {criterion: "1–5"}); run `build_runner`
-- [ ] T061 [P] [US5] Write tests in `app/test/sessions_test.dart`: a run with `active_ms` ≤ 60 000 saves nothing; a longer run saves all fields; effort outside 1–10 and ratings outside 1–5 are rejected; closing the summary with no input saves the session with null effort and empty ratings
-- [ ] T062 [US5] Implement the session save in `app/lib/player_controller.dart` and `app/lib/db.dart` (make T061 pass; FR-026, FR-028)
-- [ ] T063 [US5] Implement `app/lib/screens/summary_screen.dart`: total time, completed rounds, completed and skipped segments; effort 1–10; note; a 1–5 rating per `self_rating_criteria`; Save and Close (FR-027)
-- [ ] T064 [US5] Add a simple history list (date, workout, active time, effort) on `app/lib/screens/home_screen.dart` that opens a read-only session view
+- [X] T060 [US5] Add the `sessions` table to `app/lib/db.dart`: `id` (uuid PK), `workout_id`, `workout_json`, `started_at`, `ended_at` (UTC), `active_ms`, `completed`, `skipped` (JSON int[]), `stop_reason` (`finished`, `stopped`), `effort` (int? "1–10"), `note` (text?), `ratings` (JSON {criterion: "1–5"}); run `build_runner`
+- [X] T061 [P] [US5] Write tests in `app/test/sessions_test.dart`: a run with `active_ms` ≤ 60 000 saves nothing; a longer run saves all fields; effort outside 1–10 and ratings outside 1–5 are rejected; closing the summary with no input saves the session with null effort and empty ratings
+- [X] T062 [US5] Implement the session save in `app/lib/player_controller.dart` and `app/lib/db.dart` (make T061 pass; FR-026, FR-028)
+- [X] T063 [US5] Implement `app/lib/screens/summary_screen.dart`: total time, completed rounds, completed and skipped segments; effort 1–10; note; a 1–5 rating per `self_rating_criteria`; Save and Close (FR-027)
+- [X] T064 [US5] Add a simple history list (date, workout, active time, effort) on `app/lib/screens/home_screen.dart` that opens a read-only session view
 - [ ] T065 [US5] Run quickstart Q10 and Q11 on both phones and record the results in `specs/001-workout-player/quickstart.md`
 
 ---

@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "id": "angles-rhythm",
+  "title": "Angles and rhythm",
+  "level": "advanced",
+  "style_tags": [
+    "angles",
+    "rhythm",
+    "footwork"
+  ],
+  "tips": [
+    "Chain: rhythm, feint, shift, angle, burst, exit.",
+    "Work at 60-70% for the first sessions. Balance comes before speed.",
+    "Film three rounds of shadowboxing once a week."
+  ],
+  "self_rating_criteria": [
+    "Balance after pivot",
+    "Stance after punches",
+    "Angle exit speed",
+    "Guard after combinations",
+    "Accuracy on the move",
+    "Distance control"
+  ],
+  "blocks": [
+    {
+      "title": "Get ready",
+      "segments": [
+        {
+          "kind": "prep",
+          "duration_s": 10
+        }
+      ]
+    },
+    {
+      "title": "Warm-up",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "rope",
+          "cues": "silent"
+        },
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "none",
+          "cues": "silent",
+          "note": "Mobilize ankles, hips and shoulders."
+        },
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "drill": {
+            "punches": [
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "kind": "rest",
+          "duration_s": 30
+        }
+      ]
+    },
+    {
+      "title": "Rhythm switch",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "step_fwd-step_back",
+              "step_lead_side-step_rear_side"
+            ]
+          },
+          "cue_pool": {
+            "combos": [
+              "step_fwd-step_back"
+            ],
+            "rhythm": [
+              "pause",
+              "burst",
+              "tempo_change"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Double rhythm and jab",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "double_jab-exit",
+              "feint_shoulder-double_jab-exit",
+              "1-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Outside step",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "feint_jab-outside_step-1",
+              "outside_step-1-2",
+              "outside_step-1-2-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "L-step and angle attack",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "l_step-1-2",
+              "slip_lead-l_step-1-2",
+              "feint_jab-l_step-2"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Lead-foot pivot",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "exercise": "pivot_lead_45"
+          },
+          "cue_pool": {
+            "directions": [
+              "left",
+              "right"
+            ],
+            "rhythm": [
+              "pause"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Punch, pivot, punch",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "1-2-pivot_lead_45-3-exit",
+              "1-2-pivot_lead_90-1"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Weight transfer to a cross",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "weight_shift_back-2",
+              "weight_shift_back-weight_shift_fwd-2",
+              "1-weight_shift_back-2-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Pendulum shift",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "pendulum-1",
+              "pendulum-double_jab",
+              "pendulum-feint_jab-2"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Step-through shift",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 90,
+          "equipment": "shadow",
+          "drill": {
+            "exercise": "step_through"
+          },
+          "cues": "beeps",
+          "note": "No punches until the stance is stable."
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 45
+    },
+    {
+      "title": "Rhythm break and entry",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "pause-burst-1-2-3-exit",
+              "feint_shoulder-pause-burst-1-2-3"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 45
+    },
+    {
+      "title": "Shift, cross, hook, pivot",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "pos_shift-2-3-pivot_lead_45-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 45
+    },
+    {
+      "title": "Double attack from a new angle",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "1-2-3-exit-feint_jab-1-2-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 45
+    },
+    {
+      "title": "Slip, outside step, cross",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "slip_rear-outside_step-2-3-exit",
+              "slip_lead-outside_step-2"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 30
+    },
+    {
+      "title": "Pull, shift, counter",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            5,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "pull-weight_shift_fwd-2-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 40
+    },
+    {
+      "title": "Heavy bag",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "bag",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            10
+          ],
+          "drill": {
+            "combos": [
+              "1-2-pivot_lead_45-3-exit",
+              "feint_jab-l_step-1-2",
+              "pos_shift-2-3-exit"
+            ]
+          },
+          "cue_script": [
+            {
+              "at_s": 30,
+              "say": "feints and jabs"
+            },
+            {
+              "at_s": 60,
+              "say": "short explosive combination"
+            },
+            {
+              "at_s": 90,
+              "say": "pivot and exit"
+            },
+            {
+              "at_s": 120,
+              "say": "attack from the new angle"
+            },
+            {
+              "at_s": 150,
+              "say": "free work"
+            }
+          ],
+          "note": "Do not stand in front of the bag after a series."
+        }
+      ],
+      "repeat": 3,
+      "rest_between_s": 60
+    },
+    {
+      "title": "Pads",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "pads",
+          "partner": true,
+          "cues": "voice",
+          "cue_every_s": [
+            4,
+            8
+          ],
+          "drill": {
+            "combos": [
+              "1-2",
+              "1-2-3",
+              "1-2-pivot_lead_45-1"
+            ]
+          },
+          "cue_pool": {
+            "combos": [
+              "1-2",
+              "1-2-3"
+            ],
+            "directions": [
+              "left",
+              "right",
+              "exit"
+            ],
+            "rhythm": [
+              "pause",
+              "burst"
+            ]
+          },
+          "note": "Ask the partner to change distance and angle."
+        }
+      ],
+      "repeat": 3,
+      "rest_between_s": 60
+    },
+    {
+      "title": "Shadowboxing",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            10
+          ],
+          "drill": {
+            "combos": [
+              "feint_jab-outside_step-1-2-exit",
+              "pos_shift-2-3-pivot_lead_45-exit"
+            ]
+          }
+        }
+      ],
+      "repeat": 2,
+      "rest_between_s": 45
+    },
+    {
+      "title": "Cool-down",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "none",
+          "cues": "silent",
+          "note": "Easy walk and mobility."
+        }
+      ]
+    }
+  ]
+}

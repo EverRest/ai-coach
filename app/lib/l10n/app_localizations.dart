@@ -66,8 +66,8 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -117,6 +117,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get start;
+
+  /// No description provided for @rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get rounds;
+
+  /// No description provided for @workTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get workTime;
+
+  /// No description provided for @restTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get restTime;
+
+  /// No description provided for @prepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get prepTime;
+
+  /// No description provided for @warningTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get warningTime;
+
+  /// No description provided for @presetTabata.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabata'**
+  String get presetTabata;
+
+  /// No description provided for @phaseWork.
+  ///
+  /// In en, this message translates to:
+  /// **'WORK'**
+  String get phaseWork;
+
+  /// No description provided for @phaseRest.
+  ///
+  /// In en, this message translates to:
+  /// **'REST'**
+  String get phaseRest;
+
+  /// No description provided for @phasePrep.
+  ///
+  /// In en, this message translates to:
+  /// **'GET READY'**
+  String get phasePrep;
+
+  /// No description provided for @phaseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'DONE'**
+  String get phaseDone;
+
+  /// No description provided for @repCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{rep} / {count}'**
+  String repCounter(int rep, int count);
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {what}'**
+  String nextUp(String what);
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @restartSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart segment'**
+  String get restartSegment;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @stopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the workout?'**
+  String get stopTitle;
+
+  /// No description provided for @keepTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep training'**
+  String get keepTraining;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @totalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalTime;
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get timeLeft;
+
+  /// No description provided for @equipShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadowboxing'**
+  String get equipShadow;
+
+  /// No description provided for @equipBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy bag'**
+  String get equipBag;
+
+  /// No description provided for @equipPads.
+  ///
+  /// In en, this message translates to:
+  /// **'Pads'**
+  String get equipPads;
+
+  /// No description provided for @equipRope.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump rope'**
+  String get equipRope;
+
+  /// No description provided for @equipNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment'**
+  String get equipNone;
+
+  /// No description provided for @partnerNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner needed'**
+  String get partnerNeeded;
+
+  /// No description provided for @levelBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get levelBeginner;
+
+  /// No description provided for @levelIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get levelIntermediate;
+
+  /// No description provided for @levelAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get levelAdvanced;
+
+  /// No description provided for @invalidWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout is not valid: {problem}'**
+  String invalidWorkout(String problem);
+
+  /// No description provided for @tips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get tips;
+
+  /// No description provided for @blocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get blocks;
+
+  /// No description provided for @summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summary;
+
+  /// No description provided for @sessionTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sessionTime;
+
+  /// No description provided for @roundsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String roundsOf(int done, int total);
+
+  /// No description provided for @skippedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get skippedCount;
+
+  /// No description provided for @effort.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort'**
+  String get effort;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @selfRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-rating'**
+  String get selfRating;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @noSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet.'**
+  String get noSessions;
+
+  /// No description provided for @resumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the workout?'**
+  String get resumeTitle;
+
+  /// No description provided for @resumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was interrupted. It continues at the start of the segment.'**
+  String resumeBody(String title);
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @holdToUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to unlock'**
+  String get holdToUnlock;
 }
 
 class _AppLocalizationsDelegate

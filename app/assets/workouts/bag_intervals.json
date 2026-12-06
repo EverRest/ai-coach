@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "bag-intervals",
+  "title": "Bag intervals",
+  "level": "intermediate",
+  "style_tags": [
+    "intervals",
+    "bag"
+  ],
+  "tips": [
+    "Rest of 60 s between the first rounds is a default. Change it in the editor.",
+    "In the 10 s / 10 s blocks, work at full speed and relax in the rest."
+  ],
+  "blocks": [
+    {
+      "title": "Get ready",
+      "segments": [
+        {
+          "kind": "prep",
+          "duration_s": 10
+        }
+      ]
+    },
+    {
+      "title": "Round 1 · Shadow, jab only",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "shadow",
+          "drill": {
+            "punches": [
+              "1"
+            ]
+          }
+        },
+        {
+          "kind": "rest",
+          "duration_s": 60
+        }
+      ]
+    },
+    {
+      "title": "Round 2 · Bag, jab only",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "bag",
+          "drill": {
+            "punches": [
+              "1"
+            ]
+          }
+        },
+        {
+          "kind": "rest",
+          "duration_s": 60
+        }
+      ]
+    },
+    {
+      "title": "Round 3 · Bag, all punches, 10 s / 10 s",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 10,
+          "equipment": "bag",
+          "drill": {
+            "punches": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          "warning_s": 0
+        },
+        {
+          "kind": "rest",
+          "duration_s": 10
+        }
+      ],
+      "repeat": 18
+    },
+    {
+      "title": "Round 4 · Bag, hooks and uppercuts, 10 s / 10 s",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 10,
+          "equipment": "bag",
+          "drill": {
+            "punches": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          "warning_s": 0
+        },
+        {
+          "kind": "rest",
+          "duration_s": 10
+        }
+      ],
+      "repeat": 18
+    },
+    {
+      "title": "Round 5 · Bag, jab and cross, 10 s / 10 s",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 10,
+          "equipment": "bag",
+          "drill": {
+            "punches": [
+              "1",
+              "2"
+            ]
+          },
+          "warning_s": 0
+        },
+        {
+          "kind": "rest",
+          "duration_s": 10
+        }
+      ],
+      "repeat": 18
+    },
+    {
+      "title": "Round 6 · Bag, all punches",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "bag",
+          "drill": {
+            "punches": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        },
+        {
+          "kind": "rest",
+          "duration_s": 60
+        }
+      ]
+    },
+    {
+      "title": "Jump rope",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 600,
+          "equipment": "rope",
+          "cues": "silent",
+          "note": "Steady rhythm, light feet."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "id": "daily-technique-15",
+  "title": "Daily technique 15 min",
+  "level": "beginner",
+  "style_tags": [
+    "technique",
+    "daily"
+  ],
+  "tips": [
+    "Slow and precise. Hands return to guard after every move."
+  ],
+  "self_rating_criteria": [
+    "Balance",
+    "Guard"
+  ],
+  "blocks": [
+    {
+      "title": "Stance and balance",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "none",
+          "cues": "silent",
+          "note": "Check your stance. Shift weight forward and back. Lift each foot."
+        }
+      ]
+    },
+    {
+      "title": "Footwork",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            9
+          ],
+          "drill": {
+            "combos": [
+              "step_fwd-step_back",
+              "step_lead_side-step_rear_side",
+              "step_fwd-exit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pivots",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            9
+          ],
+          "drill": {
+            "combos": [
+              "pivot_lead_45",
+              "1-pivot_lead_45",
+              "1-2-pivot_lead_45"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Slips, ducks and rolls",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 180,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            9
+          ],
+          "drill": {
+            "combos": [
+              "slip_lead",
+              "slip_rear",
+              "duck",
+              "roll_lead-2",
+              "roll_rear-1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Shifts with jab and cross",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            6,
+            9
+          ],
+          "drill": {
+            "combos": [
+              "weight_shift_fwd-1",
+              "weight_shift_back-2",
+              "weight_shift_fwd-1-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Free movement",
+      "segments": [
+        {
+          "kind": "work",
+          "duration_s": 120,
+          "equipment": "shadow",
+          "cues": "voice",
+          "cue_every_s": [
+            7,
+            10
+          ],
+          "drill": {
+            "combos": [
+              "1-2-slip_lead-2",
+              "step_fwd-1-pivot_lead_45-exit"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

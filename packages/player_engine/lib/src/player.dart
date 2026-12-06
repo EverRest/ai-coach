@@ -2,6 +2,9 @@
 /// so no error accumulates between ticks.
 library;
 
+import 'cue_event.dart';
+import 'cues.dart';
+import 'settings_types.dart';
 import 'timeline.dart';
 import 'workout.dart';
 
@@ -19,18 +22,14 @@ class StopwatchClock implements Clock {
 
 enum PlayerState { idle, running, paused, finished, stopped }
 
-enum CueType { phaseStart, warning, finish }
-
-class CueEvent {
-  CueEvent(this.type, this.atMs, this.itemIndex);
-
-  final CueType type;
-  final int atMs;
-  final int itemIndex;
-}
-
 class Player {
-  Player(this.timeline, this._clock);
+  Player(this.timeline, this._clock, {this.stance = Stance.orthodox, this.seed = 0});
+
+  /// Used for the text of calls; may change during a pause.
+  Stance stance;
+
+  /// Fixes the random call times and choices.
+  final int seed;
 
   final Timeline timeline;
   final Clock _clock;
@@ -62,24 +61,35 @@ class Player {
   /// Events with `fromMs < atMs <= toMs`, in time order.
   List<CueEvent> events(int fromMs, int toMs) {
     final out = <CueEvent>[];
-    void add(CueType type, int at, int index) {
-      if (at > fromMs && at <= toMs) out.add(CueEvent(type, at, index));
+    void addCue(CueEvent e) {
+      if (e.atMs > fromMs && e.atMs <= toMs) out.add(e);
     }
+
+    void add(CueType type, int at, int index) => addCue(CueEvent(type, at, index));
 
     for (final item in timeline.items) {
       if (item.startMs > toMs) break;
+      if (item.endMs <= fromMs) continue;
       add(CueType.phaseStart, item.startMs, item.index);
       final s = item.segment;
       if (s.kind == SegmentKind.work && s.warningS > 0 && s.warningS < s.durationS) {
         add(CueType.warning, item.endMs - s.warningS * 1000, item.index);
       }
+      buildCues(item, seed, stance).forEach(addCue);
     }
     add(CueType.finish, timeline.totalMs, timeline.items.length - 1);
-    return out;
+    // signals first when a signal and a cue share a time
+    return out..sort((a, b) => a.atMs != b.atMs ? a.atMs - b.atMs : a.type.index - b.type.index);
   }
 
-  void start() {
+  /// Starts at the beginning of [itemIndex]. The other values restore a saved run.
+  void start({int itemIndex = 0, int activeMs = 0, Iterable<int> completed = const [], Iterable<int> skipped = const []}) {
     if (_state != PlayerState.idle) return;
+    _position = timeline.items[itemIndex].startMs;
+    _cursor = _position - 1;
+    _active = activeMs;
+    _completed.addAll(completed);
+    _skipped.addAll(skipped);
     _resumedAt = _clock.nowMs;
     _state = PlayerState.running;
   }
