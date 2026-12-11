@@ -67,4 +67,14 @@ void main() {
     await db.setSetupDone();
     expect(await db.setupDone(), isTrue);
   });
+
+  test('saves, updates and deletes user workouts', () async {
+    await db.saveUserWorkout({'id': 'u1', 'title': 'a'}, source: 'copy', copiedFrom: 'preset');
+    await db.saveUserWorkout({'id': 'u1', 'title': 'b'});
+    expect((await db.myWorkouts()).single['title'], 'b');
+    final row = await db.select(db.userWorkouts).getSingle();
+    expect((row.source, row.copiedFrom), ('copy', 'preset'));
+    await db.deleteUserWorkout('u1');
+    expect(await db.myWorkouts(), isEmpty);
+  });
 }

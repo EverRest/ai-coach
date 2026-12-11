@@ -873,6 +873,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Training setup'**
   String get trainingSetup;
+
+  /// No description provided for @editWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit workout'**
+  String get editWorkout;
+
+  /// No description provided for @newWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'New workout'**
+  String get newWorkout;
+
+  /// No description provided for @copyAndEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy and edit'**
+  String get copyAndEdit;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @myWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'My workouts'**
+  String get myWorkouts;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get duplicate;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @addBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add block'**
+  String get addBlock;
+
+  /// No description provided for @addSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add segment'**
+  String get addSegment;
+
+  /// No description provided for @editSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit segment'**
+  String get editSegment;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get fieldRepeat;
+
+  /// No description provided for @fieldRestBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest between, s'**
+  String get fieldRestBetween;
+
+  /// No description provided for @fieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get fieldKind;
+
+  /// No description provided for @fieldDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration, s'**
+  String get fieldDuration;
+
+  /// No description provided for @fieldEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get fieldEquipment;
+
+  /// No description provided for @fieldCues.
+  ///
+  /// In en, this message translates to:
+  /// **'Cues'**
+  String get fieldCues;
+
+  /// No description provided for @fieldEveryMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Call every, min s'**
+  String get fieldEveryMin;
+
+  /// No description provided for @fieldEveryMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Call every, max s'**
+  String get fieldEveryMax;
+
+  /// No description provided for @fieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fieldNote;
+
+  /// No description provided for @fieldWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning, s'**
+  String get fieldWarning;
+
+  /// No description provided for @fieldPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner needed'**
+  String get fieldPartner;
+
+  /// No description provided for @fieldIntensityMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity, min'**
+  String get fieldIntensityMin;
+
+  /// No description provided for @fieldIntensityMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity, max'**
+  String get fieldIntensityMax;
+
+  /// No description provided for @drillPunches.
+  ///
+  /// In en, this message translates to:
+  /// **'Punches'**
+  String get drillPunches;
+
+  /// No description provided for @drillCombos.
+  ///
+  /// In en, this message translates to:
+  /// **'Combinations'**
+  String get drillCombos;
+
+  /// No description provided for @drillExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get drillExercise;
+
+  /// No description provided for @cueScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed calls'**
+  String get cueScript;
+
+  /// No description provided for @fieldAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At, s'**
+  String get fieldAt;
+
+  /// No description provided for @fieldSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Say'**
+  String get fieldSay;
+
+  /// No description provided for @addCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Add call'**
+  String get addCall;
+
+  /// No description provided for @poolCombos.
+  ///
+  /// In en, this message translates to:
+  /// **'Random combinations'**
+  String get poolCombos;
+
+  /// No description provided for @poolDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Random directions'**
+  String get poolDirections;
+
+  /// No description provided for @poolRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Random rhythm'**
+  String get poolRhythm;
+
+  /// No description provided for @addPunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add punch'**
+  String get addPunch;
+
+  /// No description provided for @addCombination.
+  ///
+  /// In en, this message translates to:
+  /// **'Add combination'**
+  String get addCombination;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Set exercise'**
+  String get addExercise;
+
+  /// No description provided for @addDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add direction'**
+  String get addDirection;
+
+  /// No description provided for @addRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rhythm'**
+  String get addRhythm;
+
+  /// No description provided for @pickMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick moves'**
+  String get pickMoves;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @totalDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time {time}'**
+  String totalDuration(String time);
 }
 
 class _AppLocalizationsDelegate

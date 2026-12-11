@@ -96,17 +96,31 @@ class Enrollments extends Table {
   Set<Column<Object>> get primaryKey => {programId};
 }
 
+/// A workout that the user owns (specs/003 data-model.md). Presets are assets and are not here.
+class UserWorkouts extends Table {
+  TextColumn get id => text()();
+  TextColumn get json => text()();
+
+  /// `copy`, `created` or `import`.
+  TextColumn get source => text()();
+  TextColumn get copiedFrom => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 const masteryStatuses = ['learning', 'stable', 'mastered'];
 
 /// A saved run older than this is not offered again.
 const savedRunMaxAge = Duration(hours: 12);
 
-@DriftDatabase(tables: [Settings, Sessions, SavedRuns, Mastery, Enrollments])
+@DriftDatabase(tables: [Settings, Sessions, SavedRuns, Mastery, Enrollments, UserWorkouts])
 class AppDb extends _$AppDb implements RunStore {
   AppDb(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -116,6 +130,7 @@ class AppDb extends _$AppDb implements RunStore {
       if (from < 3) await m.createTable(savedRuns);
       if (from < 4) await m.createTable(mastery);
           if (from < 5) await m.createTable(enrollments);
+          if (from < 6) await m.createTable(userWorkouts);
     },
   );
 
@@ -151,6 +166,29 @@ class AppDb extends _$AppDb implements RunStore {
     'quick_timer',
     jsonEncode({'rounds': t.rounds, 'work_s': t.workS, 'rest_s': t.restS, 'prep_s': t.prepS, 'warning_s': t.warningS}),
   );
+
+  /// Inserts or replaces the workout with the id inside [json]. The first source and origin stay.
+  Future<void> saveUserWorkout(Map<String, dynamic> json, {String source = 'created', String? copiedFrom}) =>
+      into(userWorkouts).insert(
+        UserWorkoutsCompanion.insert(
+          id: json['id'] as String,
+          json: jsonEncode(json),
+          source: source,
+          copiedFrom: Value(copiedFrom),
+          updatedAt: DateTime.now().toUtc(),
+        ),
+        onConflict: DoUpdate(
+          (_) => UserWorkoutsCompanion(json: Value(jsonEncode(json)), updatedAt: Value(DateTime.now().toUtc())),
+        ),
+      );
+
+  /// Newest first.
+  Future<List<Map<String, dynamic>>> myWorkouts() async => [
+        for (final r in await (select(userWorkouts)..orderBy([(w) => OrderingTerm.desc(w.updatedAt)])).get())
+          jsonDecode(r.json) as Map<String, dynamic>,
+      ];
+
+  Future<void> deleteUserWorkout(String id) => (delete(userWorkouts)..where((w) => w.id.equals(id))).go();
 
   Future<bool> setupDone() async => await _get('setup_done') == 'true';
   Future<void> setSetupDone() => _set('setup_done', 'true');

@@ -50,13 +50,13 @@
 
 **Independent test**: copy "Bag intervals", change block 3 repeat 18 → 12, save, run; 12 repetitions.
 
-- [ ] T019 [US4] Test then implement `user_workouts` table in `app/lib/db.dart` (save, list, delete; editing a preset stores a copy with a new id; presets cannot be deleted)
-- [ ] T020 [US4] Test then implement draft operations (add, copy, delete, move up/down of blocks and segments) on the workout JSON map in `packages/player_engine/lib/src/draft.dart`
-- [ ] T021 [US4] `app/lib/screens/editor_screen.dart`: workout and block level; live total time; errors from `validate()` shown at their field; save blocked while invalid
-- [ ] T022 [US4] Segment editor in `app/lib/screens/segment_editor_screen.dart`: all schema fields (kind, duration, equipment, drill, cue mode, interval, timed cues, cue pool, partner, intensity, note, warning)
-- [ ] T023 [US4] Combination picker (tokens from the library by category, spoken text preview) in `app/lib/screens/combo_picker.dart`
-- [ ] T024 [US4] "Copy and edit" on the workout detail and "My workouts" in `app/lib/screens/workouts_screen.dart`
-- [ ] T025 [US4] Widget tests in `app/test/editor_test.dart`
+- [X] T019 [US4] Test then implement `user_workouts` table in `app/lib/db.dart` (save, list, delete; editing a preset stores a copy with a new id; presets cannot be deleted)
+- [X] T020 [US4] Test then implement draft operations (add, copy, delete, move up/down of blocks and segments) on the workout JSON map in `packages/player_engine/lib/src/draft.dart`
+- [X] T021 [US4] `app/lib/screens/editor_screen.dart`: workout and block level; live total time; errors from `validate()` shown at their field; save blocked while invalid
+- [X] T022 [US4] Segment editor in `app/lib/screens/segment_editor_screen.dart`: all schema fields (kind, duration, equipment, drill, cue mode, interval, timed cues, cue pool, partner, intensity, note, warning)
+- [X] T023 [US4] Combination picker (tokens from the library by category, spoken text preview) in `app/lib/screens/combo_picker.dart`
+- [X] T024 [US4] "Copy and edit" on the workout detail and "My workouts" in `app/lib/screens/workouts_screen.dart`
+- [X] T025 [US4] Widget tests in `app/test/editor_test.dart`
 
 ## Phase 7: User Story 5 — First-run setup (P3)
 
@@ -69,7 +69,7 @@
 
 ## Phase 8: Polish
 
-- [ ] T030 Update `README.md`; run all analyzers and tests
+- [X] T030 Update `README.md`; run all analyzers and tests
 - [ ] T031 Run [quickstart.md](quickstart.md) manual steps on a phone (needs the developer's phone)
 - [ ] T032 Coach review of the three programs
 

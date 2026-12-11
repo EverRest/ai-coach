@@ -422,4 +422,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingSetup => 'Training setup';
+
+  @override
+  String get editWorkout => 'Edit workout';
+
+  @override
+  String get newWorkout => 'New workout';
+
+  @override
+  String get copyAndEdit => 'Copy and edit';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get myWorkouts => 'My workouts';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get addBlock => 'Add block';
+
+  @override
+  String get addSegment => 'Add segment';
+
+  @override
+  String get editSegment => 'Edit segment';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldRepeat => 'Repeat';
+
+  @override
+  String get fieldRestBetween => 'Rest between, s';
+
+  @override
+  String get fieldKind => 'Kind';
+
+  @override
+  String get fieldDuration => 'Duration, s';
+
+  @override
+  String get fieldEquipment => 'Equipment';
+
+  @override
+  String get fieldCues => 'Cues';
+
+  @override
+  String get fieldEveryMin => 'Call every, min s';
+
+  @override
+  String get fieldEveryMax => 'Call every, max s';
+
+  @override
+  String get fieldNote => 'Note';
+
+  @override
+  String get fieldWarning => 'Warning, s';
+
+  @override
+  String get fieldPartner => 'Partner needed';
+
+  @override
+  String get fieldIntensityMin => 'Intensity, min';
+
+  @override
+  String get fieldIntensityMax => 'Intensity, max';
+
+  @override
+  String get drillPunches => 'Punches';
+
+  @override
+  String get drillCombos => 'Combinations';
+
+  @override
+  String get drillExercise => 'Exercise';
+
+  @override
+  String get cueScript => 'Timed calls';
+
+  @override
+  String get fieldAt => 'At, s';
+
+  @override
+  String get fieldSay => 'Say';
+
+  @override
+  String get addCall => 'Add call';
+
+  @override
+  String get poolCombos => 'Random combinations';
+
+  @override
+  String get poolDirections => 'Random directions';
+
+  @override
+  String get poolRhythm => 'Random rhythm';
+
+  @override
+  String get addPunch => 'Add punch';
+
+  @override
+  String get addCombination => 'Add combination';
+
+  @override
+  String get addExercise => 'Set exercise';
+
+  @override
+  String get addDirection => 'Add direction';
+
+  @override
+  String get addRhythm => 'Add rhythm';
+
+  @override
+  String get pickMoves => 'Pick moves';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String totalDuration(String time) {
+    return 'Total time $time';
+  }
 }

@@ -8,6 +8,7 @@ Boxing training app for Android and iOS. Specs are in `specs/`, decisions in `do
 - `packages/movement_library/` — pure Dart movement library (items, search, content check). Content: `content/library/*.yaml`; clips: `content/clips/<token>_<front|side>.mp4`.
 - `app/` — Flutter app.
 - `spikes/` — throwaway device experiments. Delete after their gate.
+- `app/assets/programs/` — bundled 4-week programs (schema: `specs/003-programs/contracts/program.schema.json`). The engine tests validate them.
 
 ## Commands
 

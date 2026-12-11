@@ -8,6 +8,9 @@ import '../format.dart';
 import '../l10n/app_localizations.dart';
 import '../services.dart';
 import '../token_chip.dart';
+import 'editor_screen.dart';
+
+import 'package:uuid/uuid.dart';
 
 String levelName(AppLocalizations l, Level level) => switch (level) {
   Level.beginner => l.levelBeginner,
@@ -40,34 +43,74 @@ Future<List<Loaded>> loadBundledWorkouts() async {
   return [for (final path in paths) Loaded(jsonDecode(await rootBundle.loadString(path)) as Map<String, dynamic>)];
 }
 
-class WorkoutsScreen extends StatelessWidget {
+class WorkoutsScreen extends StatefulWidget {
   const WorkoutsScreen(this.services, {super.key});
 
   final AppServices services;
 
   @override
+  State<WorkoutsScreen> createState() => _WorkoutsScreenState();
+}
+
+class _WorkoutsScreenState extends State<WorkoutsScreen> {
+  late final Future<List<Loaded>> _presets = loadBundledWorkouts();
+  List<Loaded> _mine = const [];
+
+  AppServices get services => widget.services;
+
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  Future<void> _reload() async {
+    final mine = await services.db.myWorkouts();
+    if (mounted) setState(() => _mine = [for (final json in mine) Loaded(json)]);
+  }
+
+  Future<void> _open(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+    await _reload();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    Widget tile(Loaded item, {bool mine = false}) => ListTile(
+      title: Text(item.json['title'] as String? ?? '?'),
+      subtitle: Text(_subtitle(l, item)),
+      trailing: mine
+          ? IconButton(
+              tooltip: l.delete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () async {
+                await services.db.deleteUserWorkout(item.json['id'] as String);
+                await _reload();
+              },
+            )
+          : Icon(item.result.isValid ? Icons.chevron_right : Icons.error_outline),
+      onTap: () => _open(WorkoutDetailScreen(services, item, mine: mine)),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(l.workouts)),
+      floatingActionButton: FloatingActionButton.extended(
+        icon: const Icon(Icons.add),
+        label: Text(l.newWorkout),
+        onPressed: () => _open(EditorScreen(services, newWorkoutDraft(const Uuid().v4(), l.newWorkout))),
+      ),
       body: FutureBuilder(
-        future: loadBundledWorkouts(),
-        builder: (context, snapshot) {
-          final items = snapshot.data ?? const <Loaded>[];
-          return ListView(
-            children: [
-              for (final item in items)
-                ListTile(
-                  title: Text(item.json['title'] as String? ?? '?'),
-                  subtitle: Text(_subtitle(l, item)),
-                  trailing: item.result.isValid ? const Icon(Icons.chevron_right) : const Icon(Icons.error_outline),
-                  onTap: () =>
-                      Navigator.of(context)
-                          .push(MaterialPageRoute<void>(builder: (_) => WorkoutDetailScreen(services, item))),
-                ),
+        future: _presets,
+        builder: (context, snapshot) => ListView(
+          padding: const EdgeInsets.only(bottom: 88),
+          children: [
+            for (final item in snapshot.data ?? const <Loaded>[]) tile(item),
+            if (_mine.isNotEmpty) ...[
+              ListTile(title: Text(l.myWorkouts, style: Theme.of(context).textTheme.titleMedium)),
+              for (final item in _mine) tile(item, mine: true),
             ],
-          );
-        },
+          ],
+        ),
       ),
     );
   }
@@ -81,10 +124,30 @@ class WorkoutsScreen extends StatelessWidget {
 }
 
 class WorkoutDetailScreen extends StatelessWidget {
-  const WorkoutDetailScreen(this.services, this.item, {super.key});
+  const WorkoutDetailScreen(this.services, this.item, {this.mine = false, super.key});
 
   final AppServices services;
   final Loaded item;
+
+  /// A user workout is edited in place. A preset is copied first (FR-011).
+  final bool mine;
+
+  Future<void> _edit(BuildContext context) async {
+    final json = {...item.json};
+    if (!mine) json['id'] = const Uuid().v4();
+    final saved = await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => EditorScreen(
+          services,
+          json,
+          source: mine ? 'created' : 'copy',
+          copiedFrom: mine ? null : item.json['id'] as String?,
+        ),
+      ),
+    );
+    // The detail shows the old values, so go back to the list.
+    if ((saved ?? false) && context.mounted && Navigator.of(context).canPop()) Navigator.of(context).pop();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +155,17 @@ class WorkoutDetailScreen extends StatelessWidget {
     final valid = item.result.isValid;
     final w = valid ? item.workout : null;
     return Scaffold(
-      appBar: AppBar(title: Text(item.json['title'] as String? ?? '?')),
+      appBar: AppBar(
+        title: Text(item.json['title'] as String? ?? '?'),
+        actions: [
+          if (w != null)
+            IconButton(
+              tooltip: mine ? l.edit : l.copyAndEdit,
+              icon: Icon(mine ? Icons.edit : Icons.copy),
+              onPressed: () => _edit(context),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

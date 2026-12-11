@@ -2159,6 +2159,369 @@ class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
   }
 }
 
+class $UserWorkoutsTable extends UserWorkouts
+    with TableInfo<$UserWorkoutsTable, UserWorkout> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserWorkoutsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jsonMeta = const VerificationMeta('json');
+  @override
+  late final GeneratedColumn<String> json = GeneratedColumn<String>(
+    'json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _copiedFromMeta = const VerificationMeta(
+    'copiedFrom',
+  );
+  @override
+  late final GeneratedColumn<String> copiedFrom = GeneratedColumn<String>(
+    'copied_from',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    json,
+    source,
+    copiedFrom,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_workouts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserWorkout> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('json')) {
+      context.handle(
+        _jsonMeta,
+        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jsonMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('copied_from')) {
+      context.handle(
+        _copiedFromMeta,
+        copiedFrom.isAcceptableOrUnknown(data['copied_from']!, _copiedFromMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UserWorkout map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserWorkout(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      json: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}json'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      copiedFrom: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}copied_from'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $UserWorkoutsTable createAlias(String alias) {
+    return $UserWorkoutsTable(attachedDatabase, alias);
+  }
+}
+
+class UserWorkout extends DataClass implements Insertable<UserWorkout> {
+  final String id;
+  final String json;
+
+  /// `copy`, `created` or `import`.
+  final String source;
+  final String? copiedFrom;
+  final DateTime updatedAt;
+  const UserWorkout({
+    required this.id,
+    required this.json,
+    required this.source,
+    this.copiedFrom,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['json'] = Variable<String>(json);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || copiedFrom != null) {
+      map['copied_from'] = Variable<String>(copiedFrom);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  UserWorkoutsCompanion toCompanion(bool nullToAbsent) {
+    return UserWorkoutsCompanion(
+      id: Value(id),
+      json: Value(json),
+      source: Value(source),
+      copiedFrom: copiedFrom == null && nullToAbsent
+          ? const Value.absent()
+          : Value(copiedFrom),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory UserWorkout.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserWorkout(
+      id: serializer.fromJson<String>(json['id']),
+      json: serializer.fromJson<String>(json['json']),
+      source: serializer.fromJson<String>(json['source']),
+      copiedFrom: serializer.fromJson<String?>(json['copiedFrom']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'json': serializer.toJson<String>(json),
+      'source': serializer.toJson<String>(source),
+      'copiedFrom': serializer.toJson<String?>(copiedFrom),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  UserWorkout copyWith({
+    String? id,
+    String? json,
+    String? source,
+    Value<String?> copiedFrom = const Value.absent(),
+    DateTime? updatedAt,
+  }) => UserWorkout(
+    id: id ?? this.id,
+    json: json ?? this.json,
+    source: source ?? this.source,
+    copiedFrom: copiedFrom.present ? copiedFrom.value : this.copiedFrom,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  UserWorkout copyWithCompanion(UserWorkoutsCompanion data) {
+    return UserWorkout(
+      id: data.id.present ? data.id.value : this.id,
+      json: data.json.present ? data.json.value : this.json,
+      source: data.source.present ? data.source.value : this.source,
+      copiedFrom: data.copiedFrom.present
+          ? data.copiedFrom.value
+          : this.copiedFrom,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserWorkout(')
+          ..write('id: $id, ')
+          ..write('json: $json, ')
+          ..write('source: $source, ')
+          ..write('copiedFrom: $copiedFrom, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, json, source, copiedFrom, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserWorkout &&
+          other.id == this.id &&
+          other.json == this.json &&
+          other.source == this.source &&
+          other.copiedFrom == this.copiedFrom &&
+          other.updatedAt == this.updatedAt);
+}
+
+class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
+  final Value<String> id;
+  final Value<String> json;
+  final Value<String> source;
+  final Value<String?> copiedFrom;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const UserWorkoutsCompanion({
+    this.id = const Value.absent(),
+    this.json = const Value.absent(),
+    this.source = const Value.absent(),
+    this.copiedFrom = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserWorkoutsCompanion.insert({
+    required String id,
+    required String json,
+    required String source,
+    this.copiedFrom = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       json = Value(json),
+       source = Value(source),
+       updatedAt = Value(updatedAt);
+  static Insertable<UserWorkout> custom({
+    Expression<String>? id,
+    Expression<String>? json,
+    Expression<String>? source,
+    Expression<String>? copiedFrom,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (json != null) 'json': json,
+      if (source != null) 'source': source,
+      if (copiedFrom != null) 'copied_from': copiedFrom,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserWorkoutsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? json,
+    Value<String>? source,
+    Value<String?>? copiedFrom,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return UserWorkoutsCompanion(
+      id: id ?? this.id,
+      json: json ?? this.json,
+      source: source ?? this.source,
+      copiedFrom: copiedFrom ?? this.copiedFrom,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (json.present) {
+      map['json'] = Variable<String>(json.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (copiedFrom.present) {
+      map['copied_from'] = Variable<String>(copiedFrom.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserWorkoutsCompanion(')
+          ..write('id: $id, ')
+          ..write('json: $json, ')
+          ..write('source: $source, ')
+          ..write('copiedFrom: $copiedFrom, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDb extends GeneratedDatabase {
   _$AppDb(QueryExecutor e) : super(e);
   $AppDbManager get managers => $AppDbManager(this);
@@ -2167,6 +2530,7 @@ abstract class _$AppDb extends GeneratedDatabase {
   late final $SavedRunsTable savedRuns = $SavedRunsTable(this);
   late final $MasteryTable mastery = $MasteryTable(this);
   late final $EnrollmentsTable enrollments = $EnrollmentsTable(this);
+  late final $UserWorkoutsTable userWorkouts = $UserWorkoutsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2177,6 +2541,7 @@ abstract class _$AppDb extends GeneratedDatabase {
     savedRuns,
     mastery,
     enrollments,
+    userWorkouts,
   ];
 }
 
@@ -3308,6 +3673,214 @@ typedef $$EnrollmentsTableProcessedTableManager =
       Enrollment,
       PrefetchHooks Function()
     >;
+typedef $$UserWorkoutsTableCreateCompanionBuilder =
+    UserWorkoutsCompanion Function({
+      required String id,
+      required String json,
+      required String source,
+      Value<String?> copiedFrom,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$UserWorkoutsTableUpdateCompanionBuilder =
+    UserWorkoutsCompanion Function({
+      Value<String> id,
+      Value<String> json,
+      Value<String> source,
+      Value<String?> copiedFrom,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$UserWorkoutsTableFilterComposer
+    extends Composer<_$AppDb, $UserWorkoutsTable> {
+  $$UserWorkoutsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get copiedFrom => $composableBuilder(
+    column: $table.copiedFrom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserWorkoutsTableOrderingComposer
+    extends Composer<_$AppDb, $UserWorkoutsTable> {
+  $$UserWorkoutsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get copiedFrom => $composableBuilder(
+    column: $table.copiedFrom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserWorkoutsTableAnnotationComposer
+    extends Composer<_$AppDb, $UserWorkoutsTable> {
+  $$UserWorkoutsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get copiedFrom => $composableBuilder(
+    column: $table.copiedFrom,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$UserWorkoutsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $UserWorkoutsTable,
+          UserWorkout,
+          $$UserWorkoutsTableFilterComposer,
+          $$UserWorkoutsTableOrderingComposer,
+          $$UserWorkoutsTableAnnotationComposer,
+          $$UserWorkoutsTableCreateCompanionBuilder,
+          $$UserWorkoutsTableUpdateCompanionBuilder,
+          (
+            UserWorkout,
+            BaseReferences<_$AppDb, $UserWorkoutsTable, UserWorkout>,
+          ),
+          UserWorkout,
+          PrefetchHooks Function()
+        > {
+  $$UserWorkoutsTableTableManager(_$AppDb db, $UserWorkoutsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserWorkoutsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserWorkoutsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserWorkoutsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> json = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> copiedFrom = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserWorkoutsCompanion(
+                id: id,
+                json: json,
+                source: source,
+                copiedFrom: copiedFrom,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String json,
+                required String source,
+                Value<String?> copiedFrom = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => UserWorkoutsCompanion.insert(
+                id: id,
+                json: json,
+                source: source,
+                copiedFrom: copiedFrom,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserWorkoutsTable, UserWorkout>(table),
+                  BaseReferences<_$AppDb, $UserWorkoutsTable, UserWorkout>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserWorkoutsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $UserWorkoutsTable,
+      UserWorkout,
+      $$UserWorkoutsTableFilterComposer,
+      $$UserWorkoutsTableOrderingComposer,
+      $$UserWorkoutsTableAnnotationComposer,
+      $$UserWorkoutsTableCreateCompanionBuilder,
+      $$UserWorkoutsTableUpdateCompanionBuilder,
+      (UserWorkout, BaseReferences<_$AppDb, $UserWorkoutsTable, UserWorkout>),
+      UserWorkout,
+      PrefetchHooks Function()
+    >;
 
 class $AppDbManager {
   final _$AppDb _db;
@@ -3322,4 +3895,6 @@ class $AppDbManager {
       $$MasteryTableTableManager(_db, _db.mastery);
   $$EnrollmentsTableTableManager get enrollments =>
       $$EnrollmentsTableTableManager(_db, _db.enrollments);
+  $$UserWorkoutsTableTableManager get userWorkouts =>
+      $$UserWorkoutsTableTableManager(_db, _db.userWorkouts);
 }
