@@ -559,4 +559,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String totalDuration(String time) {
     return 'Total time $time';
   }
+
+  @override
+  String get kindPrep => 'Get ready';
+
+  @override
+  String get kindWork => 'Work';
+
+  @override
+  String get kindRest => 'Rest';
+
+  @override
+  String get cuesVoice => 'Voice';
+
+  @override
+  String get cuesBeeps => 'Beeps';
+
+  @override
+  String get cuesSilent => 'Silent';
+
+  @override
+  String get categoryRhythm => 'Rhythm';
+
+  @override
+  String get importTitle => 'Import';
+
+  @override
+  String get importHint => 'Paste a workout description';
+
+  @override
+  String get choosePhoto => 'Choose photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get convert => 'Convert';
+
+  @override
+  String get converting => 'Converting. This can take a minute.';
+
+  @override
+  String get importReview => 'Check the drafts';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get discardDrafts => 'Discard the drafts that are not saved?';
+
+  @override
+  String get keepEditing => 'Stay';
+
+  @override
+  String get serverSettings => 'Import server';
+
+  @override
+  String get serverUrl => 'Server address';
+
+  @override
+  String get serverToken => 'Token';
+
+  @override
+  String get setUpServer => 'Set up the server';
+
+  @override
+  String get errBadUrl => 'Set an https:// server address.';
+
+  @override
+  String get errNetwork => 'The server cannot be reached.';
+
+  @override
+  String get errUnauthorized => 'The server refused the token.';
+
+  @override
+  String get errNoWorkout => 'No workout found.';
+
+  @override
+  String get errUnreadable => 'The photo cannot be read.';
+
+  @override
+  String get errInvalidResult => 'The result was not valid. Try again.';
+
+  @override
+  String get errDailyLimit => 'The daily limit is used up. Try again tomorrow.';
+
+  @override
+  String get errAiUnavailable => 'The AI service did not answer.';
+
+  @override
+  String get errTooLarge => 'The photo is too large.';
+
+  @override
+  String get errBadInput =>
+      'Enter 20 000 characters or less, or choose a photo.';
 }

@@ -4,6 +4,7 @@ import 'package:player_engine/player_engine.dart';
 import '../l10n/app_localizations.dart';
 import 'combo_picker.dart';
 import 'draft_fields.dart';
+import 'editor_labels.dart';
 import 'workouts_screen.dart';
 
 /// Every segment field of the workout schema (FR-009). It edits [segment] inside [draft].
@@ -116,7 +117,7 @@ class _SegmentEditorScreenState extends State<SegmentEditorScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           if (own.isNotEmpty) Text(own.first, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-          _choice('kind', l.fieldKind, SegmentKind.values, (v) => v.name, at('kind')),
+          _choice('kind', l.fieldKind, SegmentKind.values, (v) => kindName(l, v as SegmentKind), at('kind')),
           DraftField(s, 'duration_s', l.fieldDuration, number: true, error: at('duration_s'), onChanged: _changed),
           _choice(
             'equipment',
@@ -125,7 +126,7 @@ class _SegmentEditorScreenState extends State<SegmentEditorScreen> {
             (v) => equipmentName(l, v as Equipment),
             at('equipment'),
           ),
-          _choice('cues', l.fieldCues, CueMode.values, (v) => v.name, at('cues')),
+          _choice('cues', l.fieldCues, CueMode.values, (v) => cueModeName(l, v as CueMode), at('cues')),
           _pair('cue_every_s', l.fieldEveryMin, l.fieldEveryMax, at('cue_every_s')),
           DraftField(s, 'warning_s', l.fieldWarning, number: true, error: at('warning_s'), onChanged: _changed),
           SwitchListTile(

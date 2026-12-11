@@ -277,5 +277,36 @@
         "type": "String"
       }
     }
-  }
+  },
+  "kindPrep": "Get ready",
+  "kindWork": "Work",
+  "kindRest": "Rest",
+  "cuesVoice": "Voice",
+  "cuesBeeps": "Beeps",
+  "cuesSilent": "Silent",
+  "categoryRhythm": "Rhythm",
+  "importTitle": "Import",
+  "importHint": "Paste a workout description",
+  "choosePhoto": "Choose photo",
+  "removePhoto": "Remove photo",
+  "convert": "Convert",
+  "converting": "Converting. This can take a minute.",
+  "importReview": "Check the drafts",
+  "saved": "Saved",
+  "discardDrafts": "Discard the drafts that are not saved?",
+  "keepEditing": "Stay",
+  "serverSettings": "Import server",
+  "serverUrl": "Server address",
+  "serverToken": "Token",
+  "setUpServer": "Set up the server",
+  "errBadUrl": "Set an https:// server address.",
+  "errNetwork": "The server cannot be reached.",
+  "errUnauthorized": "The server refused the token.",
+  "errNoWorkout": "No workout found.",
+  "errUnreadable": "The photo cannot be read.",
+  "errInvalidResult": "The result was not valid. Try again.",
+  "errDailyLimit": "The daily limit is used up. Try again tomorrow.",
+  "errAiUnavailable": "The AI service did not answer.",
+  "errTooLarge": "The photo is too large.",
+  "errBadInput": "Enter 20 000 characters or less, or choose a photo."
 }

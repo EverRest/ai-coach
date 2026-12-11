@@ -81,7 +81,7 @@ void main() {
 
   testWidgets('a segment can be edited with a combination from the picker', (tester) async {
     await show(tester, EditorScreen(services, _preset()));
-    await tester.tap(find.text('work · 0:10'));
+    await tester.tap(find.text('Work · 0:10'));
     await settle(tester);
     await tester.enterText(field('Duration, s'), '30');
     await tester.scrollUntilVisible(find.text('Exercise'), 200, scrollable: find.byType(Scrollable).first);

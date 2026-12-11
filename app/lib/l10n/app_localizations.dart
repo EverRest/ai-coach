@@ -1143,6 +1143,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total time {time}'**
   String totalDuration(String time);
+
+  /// No description provided for @kindPrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get kindPrep;
+
+  /// No description provided for @kindWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get kindWork;
+
+  /// No description provided for @kindRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get kindRest;
+
+  /// No description provided for @cuesVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get cuesVoice;
+
+  /// No description provided for @cuesBeeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Beeps'**
+  String get cuesBeeps;
+
+  /// No description provided for @cuesSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get cuesSilent;
+
+  /// No description provided for @categoryRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhythm'**
+  String get categoryRhythm;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importTitle;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a workout description'**
+  String get importHint;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get choosePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @convert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get convert;
+
+  /// No description provided for @converting.
+  ///
+  /// In en, this message translates to:
+  /// **'Converting. This can take a minute.'**
+  String get converting;
+
+  /// No description provided for @importReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the drafts'**
+  String get importReview;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @discardDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the drafts that are not saved?'**
+  String get discardDrafts;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get keepEditing;
+
+  /// No description provided for @serverSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Import server'**
+  String get serverSettings;
+
+  /// No description provided for @serverUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get serverUrl;
+
+  /// No description provided for @serverToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Token'**
+  String get serverToken;
+
+  /// No description provided for @setUpServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the server'**
+  String get setUpServer;
+
+  /// No description provided for @errBadUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an https:// server address.'**
+  String get errBadUrl;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot be reached.'**
+  String get errNetwork;
+
+  /// No description provided for @errUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the token.'**
+  String get errUnauthorized;
+
+  /// No description provided for @errNoWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'No workout found.'**
+  String get errNoWorkout;
+
+  /// No description provided for @errUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo cannot be read.'**
+  String get errUnreadable;
+
+  /// No description provided for @errInvalidResult.
+  ///
+  /// In en, this message translates to:
+  /// **'The result was not valid. Try again.'**
+  String get errInvalidResult;
+
+  /// No description provided for @errDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily limit is used up. Try again tomorrow.'**
+  String get errDailyLimit;
+
+  /// No description provided for @errAiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI service did not answer.'**
+  String get errAiUnavailable;
+
+  /// No description provided for @errTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too large.'**
+  String get errTooLarge;
+
+  /// No description provided for @errBadInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 20 000 characters or less, or choose a photo.'**
+  String get errBadInput;
 }
 
 class _AppLocalizationsDelegate

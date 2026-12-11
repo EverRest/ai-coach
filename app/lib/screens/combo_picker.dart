@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:player_engine/player_engine.dart';
 
 import '../l10n/app_localizations.dart';
+import 'editor_labels.dart';
 
 /// Pick tokens by category. Returns them joined by "-", or null (US4 scenario 4).
 class ComboPicker extends StatefulWidget {
@@ -42,7 +43,7 @@ class _ComboPickerState extends State<ComboPicker> {
                 for (final c in categories) ...[
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
-                    child: Text(c.replaceAll('_', ' '), style: Theme.of(context).textTheme.titleSmall),
+                    child: Text(tokenCategoryName(l, c), style: Theme.of(context).textTheme.titleSmall),
                   ),
                   Wrap(
                     spacing: 8,
