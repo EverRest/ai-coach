@@ -2214,6 +2214,17 @@ class $UserWorkoutsTable extends UserWorkouts
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _sourceRefMeta = const VerificationMeta(
+    'sourceRef',
+  );
+  @override
+  late final GeneratedColumn<String> sourceRef = GeneratedColumn<String>(
+    'source_ref',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2221,6 +2232,7 @@ class $UserWorkoutsTable extends UserWorkouts
     source,
     copiedFrom,
     updatedAt,
+    sourceRef,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2269,6 +2281,12 @@ class $UserWorkoutsTable extends UserWorkouts
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('source_ref')) {
+      context.handle(
+        _sourceRefMeta,
+        sourceRef.isAcceptableOrUnknown(data['source_ref']!, _sourceRefMeta),
+      );
+    }
     return context;
   }
 
@@ -2298,6 +2316,10 @@ class $UserWorkoutsTable extends UserWorkouts
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
       )!,
+      sourceRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_ref'],
+      ),
     );
   }
 
@@ -2315,12 +2337,16 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
   final String source;
   final String? copiedFrom;
   final DateTime updatedAt;
+
+  /// For an import: the start of the text, or `photo:<file name>` (schema 7).
+  final String? sourceRef;
   const UserWorkout({
     required this.id,
     required this.json,
     required this.source,
     this.copiedFrom,
     required this.updatedAt,
+    this.sourceRef,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2332,6 +2358,9 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
       map['copied_from'] = Variable<String>(copiedFrom);
     }
     map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || sourceRef != null) {
+      map['source_ref'] = Variable<String>(sourceRef);
+    }
     return map;
   }
 
@@ -2344,6 +2373,9 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
           ? const Value.absent()
           : Value(copiedFrom),
       updatedAt: Value(updatedAt),
+      sourceRef: sourceRef == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceRef),
     );
   }
 
@@ -2358,6 +2390,7 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
       source: serializer.fromJson<String>(json['source']),
       copiedFrom: serializer.fromJson<String?>(json['copiedFrom']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      sourceRef: serializer.fromJson<String?>(json['sourceRef']),
     );
   }
   @override
@@ -2369,6 +2402,7 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
       'source': serializer.toJson<String>(source),
       'copiedFrom': serializer.toJson<String?>(copiedFrom),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'sourceRef': serializer.toJson<String?>(sourceRef),
     };
   }
 
@@ -2378,12 +2412,14 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
     String? source,
     Value<String?> copiedFrom = const Value.absent(),
     DateTime? updatedAt,
+    Value<String?> sourceRef = const Value.absent(),
   }) => UserWorkout(
     id: id ?? this.id,
     json: json ?? this.json,
     source: source ?? this.source,
     copiedFrom: copiedFrom.present ? copiedFrom.value : this.copiedFrom,
     updatedAt: updatedAt ?? this.updatedAt,
+    sourceRef: sourceRef.present ? sourceRef.value : this.sourceRef,
   );
   UserWorkout copyWithCompanion(UserWorkoutsCompanion data) {
     return UserWorkout(
@@ -2394,6 +2430,7 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
           ? data.copiedFrom.value
           : this.copiedFrom,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      sourceRef: data.sourceRef.present ? data.sourceRef.value : this.sourceRef,
     );
   }
 
@@ -2404,13 +2441,15 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
           ..write('json: $json, ')
           ..write('source: $source, ')
           ..write('copiedFrom: $copiedFrom, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('sourceRef: $sourceRef')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, json, source, copiedFrom, updatedAt);
+  int get hashCode =>
+      Object.hash(id, json, source, copiedFrom, updatedAt, sourceRef);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2419,7 +2458,8 @@ class UserWorkout extends DataClass implements Insertable<UserWorkout> {
           other.json == this.json &&
           other.source == this.source &&
           other.copiedFrom == this.copiedFrom &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.sourceRef == this.sourceRef);
 }
 
 class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
@@ -2428,6 +2468,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
   final Value<String> source;
   final Value<String?> copiedFrom;
   final Value<DateTime> updatedAt;
+  final Value<String?> sourceRef;
   final Value<int> rowid;
   const UserWorkoutsCompanion({
     this.id = const Value.absent(),
@@ -2435,6 +2476,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
     this.source = const Value.absent(),
     this.copiedFrom = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.sourceRef = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   UserWorkoutsCompanion.insert({
@@ -2443,6 +2485,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
     required String source,
     this.copiedFrom = const Value.absent(),
     required DateTime updatedAt,
+    this.sourceRef = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        json = Value(json),
@@ -2454,6 +2497,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
     Expression<String>? source,
     Expression<String>? copiedFrom,
     Expression<DateTime>? updatedAt,
+    Expression<String>? sourceRef,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2462,6 +2506,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
       if (source != null) 'source': source,
       if (copiedFrom != null) 'copied_from': copiedFrom,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (sourceRef != null) 'source_ref': sourceRef,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2472,6 +2517,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
     Value<String>? source,
     Value<String?>? copiedFrom,
     Value<DateTime>? updatedAt,
+    Value<String?>? sourceRef,
     Value<int>? rowid,
   }) {
     return UserWorkoutsCompanion(
@@ -2480,6 +2526,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
       source: source ?? this.source,
       copiedFrom: copiedFrom ?? this.copiedFrom,
       updatedAt: updatedAt ?? this.updatedAt,
+      sourceRef: sourceRef ?? this.sourceRef,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2502,6 +2549,9 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
+    if (sourceRef.present) {
+      map['source_ref'] = Variable<String>(sourceRef.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2516,6 +2566,7 @@ class UserWorkoutsCompanion extends UpdateCompanion<UserWorkout> {
           ..write('source: $source, ')
           ..write('copiedFrom: $copiedFrom, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('sourceRef: $sourceRef, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3680,6 +3731,7 @@ typedef $$UserWorkoutsTableCreateCompanionBuilder =
       required String source,
       Value<String?> copiedFrom,
       required DateTime updatedAt,
+      Value<String?> sourceRef,
       Value<int> rowid,
     });
 typedef $$UserWorkoutsTableUpdateCompanionBuilder =
@@ -3689,6 +3741,7 @@ typedef $$UserWorkoutsTableUpdateCompanionBuilder =
       Value<String> source,
       Value<String?> copiedFrom,
       Value<DateTime> updatedAt,
+      Value<String?> sourceRef,
       Value<int> rowid,
     });
 
@@ -3723,6 +3776,11 @@ class $$UserWorkoutsTableFilterComposer
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceRef => $composableBuilder(
+    column: $table.sourceRef,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3760,6 +3818,11 @@ class $$UserWorkoutsTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get sourceRef => $composableBuilder(
+    column: $table.sourceRef,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$UserWorkoutsTableAnnotationComposer
@@ -3787,6 +3850,9 @@ class $$UserWorkoutsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceRef =>
+      $composableBuilder(column: $table.sourceRef, builder: (column) => column);
 }
 
 class $$UserWorkoutsTableTableManager
@@ -3825,6 +3891,7 @@ class $$UserWorkoutsTableTableManager
                 Value<String> source = const Value.absent(),
                 Value<String?> copiedFrom = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
+                Value<String?> sourceRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UserWorkoutsCompanion(
                 id: id,
@@ -3832,6 +3899,7 @@ class $$UserWorkoutsTableTableManager
                 source: source,
                 copiedFrom: copiedFrom,
                 updatedAt: updatedAt,
+                sourceRef: sourceRef,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3841,6 +3909,7 @@ class $$UserWorkoutsTableTableManager
                 required String source,
                 Value<String?> copiedFrom = const Value.absent(),
                 required DateTime updatedAt,
+                Value<String?> sourceRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UserWorkoutsCompanion.insert(
                 id: id,
@@ -3848,6 +3917,7 @@ class $$UserWorkoutsTableTableManager
                 source: source,
                 copiedFrom: copiedFrom,
                 updatedAt: updatedAt,
+                sourceRef: sourceRef,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

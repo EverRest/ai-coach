@@ -214,6 +214,14 @@ turn imported programs into bundled presets.
 - Phase 0 has one user. The daily limit protects against bugs and loops.
 - Backup is a full snapshot, not a sync. Last write wins.
 
+## Phase 0 First Version (2026-12-11)
+
+The first version has stories 1 and 2 only, and it makes workout drafts only.
+
+- One personal API token replaces sign-in. FR-008, FR-009, FR-011 and FR-012 are deferred.
+- PDF import, program generation, program drafts and export are deferred.
+- The server runs on the developer Mac and stores no data.
+
 ## Open Questions
 
 - Copyright: PDF import is for the user's own private use. Should the app show a short notice

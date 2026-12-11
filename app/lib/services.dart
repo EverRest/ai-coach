@@ -2,12 +2,17 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:movement_library/movement_library.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:player_engine/player_engine.dart';
 
 import 'db.dart';
+import 'import_client.dart';
 import 'player_controller.dart';
 import 'player_output.dart';
 import 'screens/player_screen.dart';
@@ -24,14 +29,36 @@ class AppServices {
     this.programs = const [],
     this.askSetup = false,
     int Function()? weekday,
+    this.convert = importWorkouts,
+    this.pickPhoto = _pickFromGallery,
+    this.photoDir = _documentsPhotos,
   }) : createClock = createClock ?? StopwatchClock.new,
        library = library ?? Library([]),
        weekday = weekday ?? _today;
 
   static void _ignore(bool _) {}
+
+  /// The picker scales and compresses, so a photo stays far below the server limit.
+  static Future<Uint8List?> _pickFromGallery() async {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 2000,
+      maxHeight: 2000,
+      imageQuality: 85,
+    );
+    return file?.readAsBytes();
+  }
+
+  static Future<Directory> _documentsPhotos() async =>
+      Directory('${(await getApplicationDocumentsDirectory()).path}/import_photos');
   static int _today() => DateTime.now().weekday - 1;
 
   final AppDb db;
+
+  /// Sends text or a photo to the import server.
+  final Future<ImportResult> Function(String url, String token, Map<String, dynamic> body) convert;
+  final Future<Uint8List?> Function() pickPhoto;
+  final Future<Directory> Function() photoDir;
 
   /// Today as 0 (Monday) to 6.
   final int Function() weekday;

@@ -5,17 +5,21 @@ import '../format.dart';
 import '../l10n/app_localizations.dart';
 import '../services.dart';
 import 'draft_fields.dart';
+import 'editor_labels.dart';
 import 'segment_editor_screen.dart';
 import 'workouts_screen.dart';
 
 /// Edits a copy of [workout] and saves it as a user workout (FR-009 to FR-012).
 class EditorScreen extends StatefulWidget {
-  const EditorScreen(this.services, this.workout, {this.source = 'created', this.copiedFrom, super.key});
+  const EditorScreen(this.services, this.workout, {this.source = 'created', this.copiedFrom, this.sourceRef, super.key});
 
   final AppServices services;
   final Map<String, dynamic> workout;
   final String source;
   final String? copiedFrom;
+
+  /// Called at the first save of an import draft, to keep its source.
+  final Future<String> Function()? sourceRef;
 
   @override
   State<EditorScreen> createState() => _EditorScreenState();
@@ -27,7 +31,12 @@ class _EditorScreenState extends State<EditorScreen> {
   void _changed() => setState(() {});
 
   Future<void> _save() async {
-    await widget.services.db.saveUserWorkout(_draft, source: widget.source, copiedFrom: widget.copiedFrom);
+    await widget.services.db.saveUserWorkout(
+      _draft,
+      source: widget.source,
+      copiedFrom: widget.copiedFrom,
+      sourceRef: await widget.sourceRef?.call(),
+    );
     if (mounted) Navigator.of(context).pop(true);
   }
 
@@ -118,7 +127,7 @@ class _EditorScreenState extends State<EditorScreen> {
                         in (block['segments'] as List<dynamic>).cast<Map<String, dynamic>>().indexed)
                       ListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: Text(_summary(segment)),
+                        title: Text(_summary(l, segment)),
                         subtitle: errors.keys.any((k) => k.startsWith('blocks[$b].segments[$i]'))
                             ? Text(
                                 errors.entries.firstWhere((e) => e.key.startsWith('blocks[$b].segments[$i]')).value,
@@ -180,8 +189,9 @@ class _EditorScreenState extends State<EditorScreen> {
     );
   }
 
-  String _summary(Map<String, dynamic> segment) {
+  String _summary(AppLocalizations l, Map<String, dynamic> segment) {
     final d = segment['duration_s'];
-    return '${segment['kind']} · ${d is int ? formatClock(d * 1000) : '?'}';
+    final kind = SegmentKind.values.where((k) => k.name == segment['kind']).firstOrNull;
+    return '${kind == null ? segment['kind'] : kindName(l, kind)} · ${d is int ? formatClock(d * 1000) : '?'}';
   }
 }

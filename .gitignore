@@ -6,3 +6,5 @@ build/
 .idea/
 *.log
 .env*
+!.env.example
+backend/validate

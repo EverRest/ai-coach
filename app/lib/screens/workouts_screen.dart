@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../services.dart';
 import '../token_chip.dart';
 import 'editor_screen.dart';
+import 'import_screen.dart';
 
 import 'package:uuid/uuid.dart';
 
@@ -85,7 +87,11 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
               tooltip: l.delete,
               icon: const Icon(Icons.delete_outline),
               onPressed: () async {
-                await services.db.deleteUserWorkout(item.json['id'] as String);
+                final photo = await services.db.deleteUserWorkout(item.json['id'] as String);
+                if (photo != null) {
+                  final file = File('${(await services.photoDir()).path}/$photo');
+                  if (await file.exists()) await file.delete();
+                }
                 await _reload();
               },
             )
@@ -93,7 +99,16 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
       onTap: () => _open(WorkoutDetailScreen(services, item, mine: mine)),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l.workouts)),
+      appBar: AppBar(
+        title: Text(l.workouts),
+        actions: [
+          IconButton(
+            tooltip: l.importTitle,
+            icon: const Icon(Icons.download),
+            onPressed: () => _open(ImportScreen(services)),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
         label: Text(l.newWorkout),

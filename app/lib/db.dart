@@ -106,6 +106,9 @@ class UserWorkouts extends Table {
   TextColumn get copiedFrom => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
+  /// For an import: the start of the text, or `photo:<file name>` (schema 7).
+  TextColumn get sourceRef => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -120,7 +123,7 @@ class AppDb extends _$AppDb implements RunStore {
   AppDb(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -131,6 +134,8 @@ class AppDb extends _$AppDb implements RunStore {
       if (from < 4) await m.createTable(mastery);
           if (from < 5) await m.createTable(enrollments);
           if (from < 6) await m.createTable(userWorkouts);
+          // A table that this upgrade created has the column already.
+          if (from == 6) await m.addColumn(userWorkouts, userWorkouts.sourceRef);
     },
   );
 
@@ -168,13 +173,19 @@ class AppDb extends _$AppDb implements RunStore {
   );
 
   /// Inserts or replaces the workout with the id inside [json]. The first source and origin stay.
-  Future<void> saveUserWorkout(Map<String, dynamic> json, {String source = 'created', String? copiedFrom}) =>
+  Future<void> saveUserWorkout(
+    Map<String, dynamic> json, {
+    String source = 'created',
+    String? copiedFrom,
+    String? sourceRef,
+  }) =>
       into(userWorkouts).insert(
         UserWorkoutsCompanion.insert(
           id: json['id'] as String,
           json: jsonEncode(json),
           source: source,
           copiedFrom: Value(copiedFrom),
+          sourceRef: Value(sourceRef),
           updatedAt: DateTime.now().toUtc(),
         ),
         onConflict: DoUpdate(
@@ -188,7 +199,24 @@ class AppDb extends _$AppDb implements RunStore {
           jsonDecode(r.json) as Map<String, dynamic>,
       ];
 
-  Future<void> deleteUserWorkout(String id) => (delete(userWorkouts)..where((w) => w.id.equals(id))).go();
+  /// Returns the name of a photo that no workout uses now.
+  Future<String?> deleteUserWorkout(String id) => transaction(() async {
+    final row = await (select(userWorkouts)..where((w) => w.id.equals(id))).getSingleOrNull();
+    await (delete(userWorkouts)..where((w) => w.id.equals(id))).go();
+    final ref = row?.sourceRef;
+    if (ref == null || !ref.startsWith('photo:')) return null;
+    final used = await (select(userWorkouts)..where((w) => w.sourceRef.equals(ref))).get();
+    return used.isEmpty ? ref.substring('photo:'.length) : null;
+  });
+
+  /// The import server (feature 004).
+  Future<({String url, String token})> server() async =>
+      (url: await _get('server_url') ?? '', token: await _get('server_token') ?? '');
+
+  Future<void> setServer(String url, String token) async {
+    await _set('server_url', url);
+    await _set('server_token', token);
+  }
 
   Future<bool> setupDone() async => await _get('setup_done') == 'true';
   Future<void> setSetupDone() => _set('setup_done', 'true');

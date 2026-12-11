@@ -36,3 +36,19 @@ iOS needs Xcode: `sudo xcode-select --switch /Applications/Xcode.app/Contents/De
 then open `app/ios/Runner.xcworkspace` and set a signing team.
 
 Device checks are in `specs/001-workout-player/quickstart.md`.
+
+## Import server (feature 004)
+
+`backend/` is a Laravel for Rust API. It converts a text or a photo to workout drafts.
+
+```sh
+cd packages/player_engine && dart compile exe bin/validate.dart -o ../../backend/validate
+cd ../../backend
+cp .env.example .env   # set APP_KEY, IMPORT_TOKEN, ANTHROPIC_API_KEY
+cargo test
+cargo run              # http://127.0.0.1:8000
+tailscale serve --bg 8000
+```
+
+In the app, open Settings → Import server. Enter the `https://` address and the token.
+Compile the validator again after a change in `packages/player_engine`.

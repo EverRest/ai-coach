@@ -3,6 +3,7 @@ import 'package:player_engine/player_engine.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services.dart';
+import 'server_screen.dart';
 import 'setup_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -79,6 +80,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     setState(() => _awake = v);
                     db.setKeepScreenOn(v);
                   },
+                ),
+                ListTile(
+                  title: Text(l.serverSettings),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => ServerScreen(widget.services))),
                 ),
                 ListTile(
                   title: Text(l.trainingSetup),
