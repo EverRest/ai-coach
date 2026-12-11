@@ -1,0 +1,271 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: slip_lead
+  category: defense
+  name: Slip to lead side
+  aliases: [slip left, slip lead]
+  summary: Move the head a few centimeters to the {lead} side so a straight punch passes.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees slightly and turn the shoulders a little to the {lead} side.
+    - Move the head off the line of the punch. Keep your eyes on the target.
+    - Return to the center. Counter if the chance is there.
+  feel:
+    - The head moves a small distance, but the body stays ready.
+  mistakes:
+    - Moving the head only, with the body upright.
+    - Moving too far and losing the stance.
+    - Closing the eyes or looking down.
+    - Dropping the hands.
+  self_check:
+    - A partner's light jab passes beside the head. You can still see the partner.
+  variants: [slip_rear, duck]
+  related: ["slip_lead-3-2"]
+
+- token: slip_rear
+  category: defense
+  name: Slip to rear side
+  aliases: [slip right, slip rear]
+  summary: Move the head a few centimeters to the {rear} side so a straight punch passes.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees slightly and turn the shoulders a little to the {rear} side.
+    - Move the head off the line of the punch. Keep your eyes on the target.
+    - Return to the center and counter if you can.
+  feel:
+    - The move is small and quick.
+  mistakes:
+    - Leaning with the head and keeping the legs straight.
+    - Moving too far and losing balance.
+    - Looking away from the partner.
+    - Dropping the hands.
+  self_check:
+    - You return to the center with no extra step.
+  variants: [slip_lead, duck]
+  related: ["slip_rear-2-3"]
+
+- token: duck
+  category: defense
+  name: Duck
+  summary: Bend the knees to lower the head under a punch.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees and lower the whole body. Keep the back straight.
+    - Keep your eyes on the target.
+    - Rise back to the stance, with a punch if you can.
+  feel:
+    - You sink with the legs, like sitting back into a chair.
+  mistakes:
+    - Bending at the waist and dropping the head.
+    - Looking at the floor.
+    - Dropping the hands.
+  self_check:
+    - The head moves straight down and your back stays upright.
+  safety:
+    - Do not duck deeply with a rounded back. Keep the movement shallow.
+  variants: [roll_lead, roll_rear]
+
+- token: roll_lead
+  category: defense
+  name: Roll under to lead side
+  aliases: [roll left under, bob and weave lead]
+  summary: Duck and move the head in a U-shape under a hook, ending on the {lead} side.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees and move the head forward and down, then toward the {lead} side.
+    - Let the body turn with the head. Keep the hands up.
+    - Come up on the {lead} side, ready to counter.
+  feel:
+    - The head draws a smooth "U" shape.
+  mistakes:
+    - Rolling toward the punch instead of under it.
+    - Bending at the waist.
+    - Standing up too early.
+  self_check:
+    - The head passes below the level of a partner's shoulder, with your eyes on the target.
+  safety:
+    - Keep the move shallow while you learn it.
+  variants: [roll_rear, duck]
+
+- token: roll_rear
+  category: defense
+  name: Roll under to rear side
+  aliases: [roll right under, bob and weave rear]
+  summary: Duck and move the head in a U-shape under a hook, ending on the {rear} side.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees and move the head forward and down, then toward the {rear} side.
+    - Let the body turn with the head. Keep the hands up.
+    - Come up on the {rear} side, ready to counter.
+  feel:
+    - The head draws a smooth "U" shape.
+  mistakes:
+    - Rolling toward the punch instead of under it.
+    - Bending at the waist.
+    - Standing up too early.
+  self_check:
+    - You come up with your weight balanced and the hands at the chin.
+  safety:
+    - Keep the move shallow while you learn it.
+  variants: [roll_lead, duck]
+  related: ["1-2-roll_rear-2"]
+
+- token: pull
+  category: defense
+  name: Pull back
+  aliases: [pull counter, lean back]
+  summary: Move the head and upper body back to leave the range of a punch.
+  steps:
+    - Start in your stance.
+    - Shift the weight to the {rear} foot and move the head back a short distance.
+    - Keep the hands up and the eyes on the target.
+    - Return forward with a counter.
+  feel:
+    - The body moves back in one piece. The feet do not leave the floor.
+  mistakes:
+    - Leaning back a lot and losing balance.
+    - Dropping the hands.
+    - Staying back and not returning.
+  nuances:
+    - A pull works best when it is small. Then the counter comes quickly.
+  self_check:
+    - You can return to your stance in one beat.
+  variants: [weight_shift_back]
+  related: ["pull-2"]
+
+- token: lean
+  category: defense
+  name: Lean to side
+  summary: Bend the upper body to the side to move the head off the line of a punch.
+  steps:
+    - Start in your stance with the hands up.
+    - Bend the knees a little. Tilt the upper body to the side.
+    - Keep the eyes on the target.
+    - Return to the center.
+  feel:
+    - The ribs fold a little on one side. The hips stay under you.
+  mistakes:
+    - Tilting a lot and losing balance.
+    - Dropping the hands.
+    - Leaning toward the next punch.
+  self_check:
+    - The head moves about one glove width.
+  variants: [slip_lead, slip_rear]
+
+- token: parry_lead
+  category: defense
+  name: Lead-hand parry
+  summary: A small slap with the {lead} hand that pushes a punch off its line.
+  steps:
+    - Start with the hands up.
+    - As the punch comes, tap it with the open {lead} palm. Move only a few centimeters.
+    - Redirect the punch to the side. Keep the elbow near your body.
+    - Return the hand to the chin and counter.
+  feel:
+    - It feels like brushing a fly away. It is a tap, not a push.
+  mistakes:
+    - Reaching far out with the arm.
+    - Pushing hard and leaving the face open.
+    - Closing the eyes.
+  self_check:
+    - After the parry, the hand returns to the chin at once.
+  variants: [parry_rear, catch]
+
+- token: parry_rear
+  category: defense
+  name: Rear-hand parry
+  summary: A small slap with the {rear} hand that pushes a punch off its line.
+  steps:
+    - Start with the hands up.
+    - As the punch comes, tap it with the open {rear} palm. Move only a few centimeters.
+    - Redirect the punch to the side. Keep the elbow near your body.
+    - Return the hand to the chin and counter.
+  feel:
+    - It is a small tap. The {rear} elbow stays near the ribs.
+  mistakes:
+    - Reaching far out with the arm.
+    - Pushing hard and leaving the face open.
+    - Closing the eyes.
+  self_check:
+    - After the parry, the hand returns to the chin at once.
+  variants: [parry_lead, catch]
+  related: ["parry_rear-1-2"]
+
+- token: catch
+  category: defense
+  name: Catch
+  summary: Meet a punch with the glove and hold it for a moment, usually a straight punch.
+  steps:
+    - Start with the hands up.
+    - Raise the glove in front of the face as the punch arrives.
+    - Let the punch land on the glove. Keep the elbow close to your body.
+    - Return to guard and counter.
+  feel:
+    - The glove is firm, and the arm does not move far.
+  mistakes:
+    - Reaching out and letting the glove move away from the face.
+    - Turning the head away from the punch.
+    - Dropping the other hand.
+  self_check:
+    - The glove stays in front of the face the whole time.
+  variants: [parry_lead, block_high]
+
+- token: block_high
+  category: defense
+  name: High block
+  summary: Cover the head with both gloves and forearms against a punch to the head.
+  steps:
+    - Raise both gloves to the head. Press the forearms together in front of the face.
+    - Tuck the chin and keep the elbows close.
+    - Look over the gloves.
+    - Move to a counter or exit when the punch ends.
+  feel:
+    - The arms feel like a wall, with the elbows close to the ribs.
+  mistakes:
+    - Closing the eyes.
+    - Letting the elbows flare away from the body.
+    - Staying in the block and not moving.
+  self_check:
+    - A partner's light hook lands on the glove or forearm.
+  variants: [catch, shoulder_roll]
+
+- token: block_body
+  category: defense
+  name: Body block
+  summary: Lower the elbows to cover the ribs against a punch to the body.
+  steps:
+    - From your stance, bring the elbows down and in toward the ribs.
+    - Keep the gloves near the chin.
+    - Rotate the body a little to turn the punch off the ribs.
+    - Return to guard and counter.
+  feel:
+    - The elbows touch the sides of the body, and the abs stay firm.
+  mistakes:
+    - Dropping the gloves from the face.
+    - Bending far forward over the elbows.
+    - Holding the breath.
+  self_check:
+    - The gloves stay near the chin and the elbows cover the ribs.
+  variants: [block_high]
+
+- token: shoulder_roll
+  category: defense
+  name: Shoulder roll
+  summary: Turn the {lead} shoulder up to take a punch, then counter as you turn back.
+  steps:
+    - Take the shell position with the chin behind the {lead} shoulder.
+    - As the punch comes, turn the torso and lift the {lead} shoulder to cover the chin.
+    - Let the punch slide off the shoulder.
+    - Turn back and throw a counter with the {rear} hand.
+  feel:
+    - The turn is quick and small. It comes from the hips.
+  mistakes:
+    - Lifting the shoulder without turning the body.
+    - Dropping the {rear} glove from the face.
+    - Leaning back with the head.
+  nuances:
+    - Learn it slowly with a partner who throws light punches.
+  self_check:
+    - The chin stays tucked and your counter comes as you turn back.
+  safety:
+    - Practice at low speed until the position is steady.
+  variants: [shell]

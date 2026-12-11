@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "id": "angles",
+ "title": "Angles and rhythm",
+ "author": "editorial",
+ "description": "Four weeks of pivots, shifts and broken rhythm. Three sessions a week.",
+ "level": "intermediate",
+ "goal": "Leave the line and attack from the side",
+ "style_tags": [
+  "angles"
+ ],
+ "equipment": [
+  "shadow",
+  "bag"
+ ],
+ "workouts": {
+  "angles-w1d1": {
+   "version": 1,
+   "id": "angles-w1d1",
+   "title": "Week 1 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Pivot on the ball of the foot and keep your balance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        12,
+        15
+       ],
+       "drill": {
+        "combos": [
+         "pivot_lead_45",
+         "step_fwd-step_back",
+         "1-pivot_lead_45"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w1d2": {
+   "version": 1,
+   "id": "angles-w1d2",
+   "title": "Week 1 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Pivot on the ball of the foot and keep your balance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "1-2-pivot_lead_45",
+         "1-pivot_lead_45",
+         "step_lead_side-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w1d3": {
+   "version": 1,
+   "id": "angles-w1d3",
+   "title": "Week 1 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Pivot on the ball of the foot and keep your balance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "pivot_lead_45",
+         "step_fwd-step_back",
+         "1-pivot_lead_45",
+         "1-2-pivot_lead_45",
+         "1-pivot_lead_45",
+         "step_lead_side-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w2d1": {
+   "version": 1,
+   "id": "angles-w2d1",
+   "title": "Week 2 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Shift your weight to change the distance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        10,
+        13
+       ],
+       "drill": {
+        "combos": [
+         "weight_shift_fwd-weight_shift_back",
+         "pendulum",
+         "pendulum-1"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w2d2": {
+   "version": 1,
+   "id": "angles-w2d2",
+   "title": "Week 2 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Shift your weight to change the distance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "pendulum-1-2",
+         "weight_shift_back-2-3",
+         "1-2-3-angle_out"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w2d3": {
+   "version": 1,
+   "id": "angles-w2d3",
+   "title": "Week 2 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Shift your weight to change the distance"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "weight_shift_fwd-weight_shift_back",
+         "pendulum",
+         "pendulum-1",
+         "pendulum-1-2",
+         "weight_shift_back-2-3",
+         "1-2-3-angle_out"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w3d1": {
+   "version": 1,
+   "id": "angles-w3d1",
+   "title": "Week 3 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Defend, move and counter from the new angle"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "slip_lead-pivot_lead_45",
+         "slip_rear-2",
+         "roll_rear-pivot_lead_45"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w3d2": {
+   "version": 1,
+   "id": "angles-w3d2",
+   "title": "Week 3 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Defend, move and counter from the new angle"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "slip_rear-2-3-pivot_lead_45",
+         "pull-2-pivot_lead_45",
+         "1-2-roll_rear-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w3d3": {
+   "version": 1,
+   "id": "angles-w3d3",
+   "title": "Week 3 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Defend, move and counter from the new angle"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "slip_lead-pivot_lead_45",
+         "slip_rear-2",
+         "roll_rear-pivot_lead_45",
+         "slip_rear-2-3-pivot_lead_45",
+         "pull-2-pivot_lead_45",
+         "1-2-roll_rear-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w4d1": {
+   "version": 1,
+   "id": "angles-w4d1",
+   "title": "Week 4 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Break the rhythm with feints and double jabs"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        8,
+        11
+       ],
+       "drill": {
+        "combos": [
+         "feint_jab-2",
+         "double_jab-pivot_lead_45",
+         "feint_shoulder-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w4d2": {
+   "version": 1,
+   "id": "angles-w4d2",
+   "title": "Week 4 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Break the rhythm with feints and double jabs"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "feint_jab-2-3-angle_out",
+         "1-1-2-pivot_lead_90",
+         "double_jab-2-pivot_lead_45"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "angles-w4d3": {
+   "version": 1,
+   "id": "angles-w4d3",
+   "title": "Week 4 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "angles"
+   ],
+   "tips": [
+    "Break the rhythm with feints and double jabs"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or light footwork. Pendulum and small pivots."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "feint_jab-2",
+         "double_jab-pivot_lead_45",
+         "feint_shoulder-1-2",
+         "feint_jab-2-3-angle_out",
+         "1-1-2-pivot_lead_90",
+         "double_jab-2-pivot_lead_45"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "weeks": [
+  {
+   "focus": "Pivot on the ball of the foot and keep your balance",
+   "criteria": [
+    "8 of 10 lead pivots with no balance loss",
+    "Hands stay up during every pivot"
+   ],
+   "days": [
+    "angles-w1d1",
+    null,
+    "angles-w1d2",
+    null,
+    "angles-w1d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Shift your weight to change the distance",
+   "criteria": [
+    "You can punch right after each shift",
+    "Feet never cross"
+   ],
+   "days": [
+    "angles-w2d1",
+    null,
+    "angles-w2d2",
+    null,
+    "angles-w2d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Defend, move and counter from the new angle",
+   "criteria": [
+    "8 of 10 slips end with a counter",
+    "You finish combinations off the line"
+   ],
+   "days": [
+    "angles-w3d1",
+    null,
+    "angles-w3d2",
+    null,
+    "angles-w3d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Break the rhythm with feints and double jabs",
+   "criteria": [
+    "You change speed at least 3 times a round",
+    "Feints keep your balance"
+   ],
+   "days": [
+    "angles-w4d1",
+    null,
+    "angles-w4d2",
+    null,
+    "angles-w4d3",
+    null,
+    null
+   ]
+  }
+ ]
+}

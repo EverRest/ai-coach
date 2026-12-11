@@ -13,6 +13,9 @@ class FakeClock implements Clock {
 
 class NoOutput implements PlayerOutput {
   @override
+  Stream<void> get interruptions => const Stream.empty();
+
+  @override
   Future<void> start() async {}
   @override
   Future<void> signal(Signal s) async {}
@@ -34,21 +37,36 @@ class FakeStore implements RunStore {
 }
 
 Workout workout() => Workout.fromJson({
-      'version': 1, 'id': 'w', 'title': 'W', 'level': 'beginner',
-      'blocks': [
-        {'title': 'Get ready', 'segments': [{'kind': 'prep', 'duration_s': 5}]},
-        {'title': 'Rounds', 'repeat': 2, 'rest_between_s': 10, 'segments': [{'kind': 'work', 'duration_s': 30}]},
+  'version': 1,
+  'id': 'w',
+  'title': 'W',
+  'level': 'beginner',
+  'blocks': [
+    {
+      'title': 'Get ready',
+      'segments': [
+        {'kind': 'prep', 'duration_s': 5},
       ],
-    });
+    },
+    {
+      'title': 'Rounds',
+      'repeat': 2,
+      'rest_between_s': 10,
+      'segments': [
+        {'kind': 'work', 'duration_s': 30},
+      ],
+    },
+  ],
+});
 
 RunState state({int item = 3, DateTime? startedAt}) => RunState(
-      workout: workout(),
-      itemIndex: item,
-      activeMs: 50000,
-      completed: [0, 1],
-      skipped: [2],
-      startedAt: startedAt ?? DateTime.utc(2026, 12, 6, 10),
-    );
+  workout: workout(),
+  itemIndex: item,
+  activeMs: 50000,
+  completed: [0, 1],
+  skipped: [2],
+  startedAt: startedAt ?? DateTime.utc(2026, 12, 6, 10),
+);
 
 void main() {
   group('database', () {
@@ -92,15 +110,15 @@ void main() {
     });
 
     PlayerController make({RunState? resumeFrom}) => PlayerController(
-          workout: workout(),
-          clock: clock,
-          output: NoOutput(),
-          stance: Stance.orthodox,
-          voiceEnabled: false,
-          store: store,
-          resumeFrom: resumeFrom,
-          autoTick: false,
-        );
+      workout: workout(),
+      clock: clock,
+      output: NoOutput(),
+      stance: Stance.orthodox,
+      voiceEnabled: false,
+      store: store,
+      resumeFrom: resumeFrom,
+      autoTick: false,
+    );
 
     void run(PlayerController c, int ms) {
       for (var t = 0; t < ms; t += 50) {

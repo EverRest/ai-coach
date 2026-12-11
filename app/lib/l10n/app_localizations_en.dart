@@ -180,4 +180,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get holdToUnlock => 'Hold to unlock';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get stance => 'Stance';
+
+  @override
+  String get orthodox => 'Orthodox';
+
+  @override
+  String get southpaw => 'Southpaw';
+
+  @override
+  String get voiceCues => 'Voice cues';
+
+  @override
+  String get keepScreenOn => 'Keep the screen on';
+
+  @override
+  String get library => 'Library';
+
+  @override
+  String get categoryStance => 'Stance and guard';
+
+  @override
+  String get categoryPunches => 'Punches';
+
+  @override
+  String get categoryDefense => 'Defense';
+
+  @override
+  String get categoryFootwork => 'Footwork';
+
+  @override
+  String get categoryPivotsShifts => 'Pivots and shifts';
+
+  @override
+  String get categoryFeints => 'Feints';
+
+  @override
+  String get categoryCombinations => 'Combinations';
+
+  @override
+  String get sectionSteps => 'Steps';
+
+  @override
+  String get sectionFeel => 'What you feel';
+
+  @override
+  String get sectionMistakes => 'Common mistakes';
+
+  @override
+  String get sectionNuances => 'Nuances';
+
+  @override
+  String get sectionSelfCheck => 'Self-check';
+
+  @override
+  String get sectionSafety => 'Safety';
+
+  @override
+  String get sectionVariants => 'Variants';
+
+  @override
+  String get sectionRelated => 'Related combinations';
+
+  @override
+  String get sectionTokens => 'Moves';
+
+  @override
+  String get slowMotion => 'Slow motion';
+
+  @override
+  String get angleFront => 'Front';
+
+  @override
+  String get angleSide => 'Side';
+
+  @override
+  String get trainThis => 'Train this';
+
+  @override
+  String get searchLibrary => 'Search moves';
+
+  @override
+  String get noResults => 'No moves found';
+
+  @override
+  String get masteryLearning => 'Learning';
+
+  @override
+  String get masteryStable => 'Stable';
+
+  @override
+  String get masteryMastered => 'Mastered';
+
+  @override
+  String get masteryNone => 'Not set';
+
+  @override
+  String get masteryTitle => 'Mastery';
+
+  @override
+  String masteredCount(int done, int total) {
+    return '$done / $total mastered';
+  }
+
+  @override
+  String get trainTitle => 'Train';
+
+  @override
+  String get trainRound1 => 'Round 1: slow';
+
+  @override
+  String get trainRound2 => 'Round 2: combinations';
+
+  @override
+  String get trainRound3 => 'Round 3: free';
+
+  @override
+  String get chooseProgram => 'Choose a program';
+
+  @override
+  String weekOf(int week, int count) {
+    return 'Week $week of $count';
+  }
+
+  @override
+  String get restDay => 'Rest day';
+
+  @override
+  String get doneToday => 'Done today';
+
+  @override
+  String get weekDone => 'Week complete';
+
+  @override
+  String missedWorkout(String title) {
+    return 'Missed: $title';
+  }
+
+  @override
+  String get changeProgram => 'Change program';
+
+  @override
+  String get reviewWeek => 'Review week';
+
+  @override
+  String get finishWeek => 'Finish week';
+
+  @override
+  String get repeatWeek => 'Repeat week';
+
+  @override
+  String get continueAnyway => 'Continue anyway';
+
+  @override
+  String startWeek(int week) {
+    return 'Start week $week';
+  }
+
+  @override
+  String get finishProgram => 'Finish program';
+
+  @override
+  String get programComplete => 'Program complete';
+
+  @override
+  String get criteriaTitle => 'Can you do this now?';
+
+  @override
+  String get catalog => 'Catalog';
+
+  @override
+  String get programs => 'Programs';
+
+  @override
+  String get filterLevel => 'Level';
+
+  @override
+  String get filterGoal => 'Goal';
+
+  @override
+  String get filterStyle => 'Style';
+
+  @override
+  String get filterEquipment => 'Equipment';
+
+  @override
+  String get filterDuration => 'Session';
+
+  @override
+  String get filterSessions => 'Per week';
+
+  @override
+  String get filterAny => 'Any';
+
+  @override
+  String upToMinutes(int minutes) {
+    return 'up to $minutes min';
+  }
+
+  @override
+  String perWeek(int count) {
+    return '$count per week';
+  }
+
+  @override
+  String get setCurrent => 'Set as current';
+
+  @override
+  String get currentProgram => 'Current program';
+
+  @override
+  String weekTitle(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get noPrograms => 'No programs match these filters';
+
+  @override
+  String get setupTitle => 'Set up your training';
+
+  @override
+  String get setupEquipment => 'What do you have?';
+
+  @override
+  String get setupSessions => 'Sessions per week';
+
+  @override
+  String get setupStyle => 'Style';
+
+  @override
+  String get showPrograms => 'Show programs';
+
+  @override
+  String get suggested => 'Suggested for you';
+
+  @override
+  String get trainingSetup => 'Training setup';
 }

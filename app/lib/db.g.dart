@@ -1422,12 +1422,751 @@ class SavedRunsCompanion extends UpdateCompanion<SavedRun> {
   }
 }
 
+class $MasteryTable extends Mastery with TableInfo<$MasteryTable, MasteryData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MasteryTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _tokenMeta = const VerificationMeta('token');
+  @override
+  late final GeneratedColumn<String> token = GeneratedColumn<String>(
+    'token',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> changedAt = GeneratedColumn<DateTime>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [token, status, changedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'mastery';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MasteryData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('token')) {
+      context.handle(
+        _tokenMeta,
+        token.isAcceptableOrUnknown(data['token']!, _tokenMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tokenMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_changedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {token};
+  @override
+  MasteryData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MasteryData(
+      token: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}token'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}changed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MasteryTable createAlias(String alias) {
+    return $MasteryTable(attachedDatabase, alias);
+  }
+}
+
+class MasteryData extends DataClass implements Insertable<MasteryData> {
+  final String token;
+
+  /// `learning`, `stable` or `mastered`.
+  final String status;
+  final DateTime changedAt;
+  const MasteryData({
+    required this.token,
+    required this.status,
+    required this.changedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['token'] = Variable<String>(token);
+    map['status'] = Variable<String>(status);
+    map['changed_at'] = Variable<DateTime>(changedAt);
+    return map;
+  }
+
+  MasteryCompanion toCompanion(bool nullToAbsent) {
+    return MasteryCompanion(
+      token: Value(token),
+      status: Value(status),
+      changedAt: Value(changedAt),
+    );
+  }
+
+  factory MasteryData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MasteryData(
+      token: serializer.fromJson<String>(json['token']),
+      status: serializer.fromJson<String>(json['status']),
+      changedAt: serializer.fromJson<DateTime>(json['changedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'token': serializer.toJson<String>(token),
+      'status': serializer.toJson<String>(status),
+      'changedAt': serializer.toJson<DateTime>(changedAt),
+    };
+  }
+
+  MasteryData copyWith({String? token, String? status, DateTime? changedAt}) =>
+      MasteryData(
+        token: token ?? this.token,
+        status: status ?? this.status,
+        changedAt: changedAt ?? this.changedAt,
+      );
+  MasteryData copyWithCompanion(MasteryCompanion data) {
+    return MasteryData(
+      token: data.token.present ? data.token.value : this.token,
+      status: data.status.present ? data.status.value : this.status,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MasteryData(')
+          ..write('token: $token, ')
+          ..write('status: $status, ')
+          ..write('changedAt: $changedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(token, status, changedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MasteryData &&
+          other.token == this.token &&
+          other.status == this.status &&
+          other.changedAt == this.changedAt);
+}
+
+class MasteryCompanion extends UpdateCompanion<MasteryData> {
+  final Value<String> token;
+  final Value<String> status;
+  final Value<DateTime> changedAt;
+  final Value<int> rowid;
+  const MasteryCompanion({
+    this.token = const Value.absent(),
+    this.status = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MasteryCompanion.insert({
+    required String token,
+    required String status,
+    required DateTime changedAt,
+    this.rowid = const Value.absent(),
+  }) : token = Value(token),
+       status = Value(status),
+       changedAt = Value(changedAt);
+  static Insertable<MasteryData> custom({
+    Expression<String>? token,
+    Expression<String>? status,
+    Expression<DateTime>? changedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (token != null) 'token': token,
+      if (status != null) 'status': status,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MasteryCompanion copyWith({
+    Value<String>? token,
+    Value<String>? status,
+    Value<DateTime>? changedAt,
+    Value<int>? rowid,
+  }) {
+    return MasteryCompanion(
+      token: token ?? this.token,
+      status: status ?? this.status,
+      changedAt: changedAt ?? this.changedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (token.present) {
+      map['token'] = Variable<String>(token.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<DateTime>(changedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MasteryCompanion(')
+          ..write('token: $token, ')
+          ..write('status: $status, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnrollmentsTable extends Enrollments
+    with TableInfo<$EnrollmentsTable, Enrollment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnrollmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _programIdMeta = const VerificationMeta(
+    'programId',
+  );
+  @override
+  late final GeneratedColumn<String> programId = GeneratedColumn<String>(
+    'program_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentMeta = const VerificationMeta(
+    'current',
+  );
+  @override
+  late final GeneratedColumn<bool> current = GeneratedColumn<bool>(
+    'current',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("current" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weekMeta = const VerificationMeta('week');
+  @override
+  late final GeneratedColumn<int> week = GeneratedColumn<int>(
+    'week',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<String> done = GeneratedColumn<String>(
+    'done',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _criteriaMeta = const VerificationMeta(
+    'criteria',
+  );
+  @override
+  late final GeneratedColumn<String> criteria = GeneratedColumn<String>(
+    'criteria',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    programId,
+    current,
+    startedAt,
+    week,
+    done,
+    criteria,
+    completedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'enrollments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Enrollment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('program_id')) {
+      context.handle(
+        _programIdMeta,
+        programId.isAcceptableOrUnknown(data['program_id']!, _programIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_programIdMeta);
+    }
+    if (data.containsKey('current')) {
+      context.handle(
+        _currentMeta,
+        current.isAcceptableOrUnknown(data['current']!, _currentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currentMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('week')) {
+      context.handle(
+        _weekMeta,
+        week.isAcceptableOrUnknown(data['week']!, _weekMeta),
+      );
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+        _doneMeta,
+        done.isAcceptableOrUnknown(data['done']!, _doneMeta),
+      );
+    }
+    if (data.containsKey('criteria')) {
+      context.handle(
+        _criteriaMeta,
+        criteria.isAcceptableOrUnknown(data['criteria']!, _criteriaMeta),
+      );
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {programId};
+  @override
+  Enrollment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Enrollment(
+      programId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}program_id'],
+      )!,
+      current: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}current'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      week: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}week'],
+      )!,
+      done: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}done'],
+      )!,
+      criteria: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}criteria'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+    );
+  }
+
+  @override
+  $EnrollmentsTable createAlias(String alias) {
+    return $EnrollmentsTable(attachedDatabase, alias);
+  }
+}
+
+class Enrollment extends DataClass implements Insertable<Enrollment> {
+  final String programId;
+  final bool current;
+  final DateTime startedAt;
+
+  /// 0-based.
+  final int week;
+
+  /// JSON list of done day indexes of this week.
+  final String done;
+
+  /// JSON object: week → checked criteria.
+  final String criteria;
+  final DateTime? completedAt;
+  const Enrollment({
+    required this.programId,
+    required this.current,
+    required this.startedAt,
+    required this.week,
+    required this.done,
+    required this.criteria,
+    this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['program_id'] = Variable<String>(programId);
+    map['current'] = Variable<bool>(current);
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['week'] = Variable<int>(week);
+    map['done'] = Variable<String>(done);
+    map['criteria'] = Variable<String>(criteria);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    return map;
+  }
+
+  EnrollmentsCompanion toCompanion(bool nullToAbsent) {
+    return EnrollmentsCompanion(
+      programId: Value(programId),
+      current: Value(current),
+      startedAt: Value(startedAt),
+      week: Value(week),
+      done: Value(done),
+      criteria: Value(criteria),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+    );
+  }
+
+  factory Enrollment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Enrollment(
+      programId: serializer.fromJson<String>(json['programId']),
+      current: serializer.fromJson<bool>(json['current']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      week: serializer.fromJson<int>(json['week']),
+      done: serializer.fromJson<String>(json['done']),
+      criteria: serializer.fromJson<String>(json['criteria']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'programId': serializer.toJson<String>(programId),
+      'current': serializer.toJson<bool>(current),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'week': serializer.toJson<int>(week),
+      'done': serializer.toJson<String>(done),
+      'criteria': serializer.toJson<String>(criteria),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+    };
+  }
+
+  Enrollment copyWith({
+    String? programId,
+    bool? current,
+    DateTime? startedAt,
+    int? week,
+    String? done,
+    String? criteria,
+    Value<DateTime?> completedAt = const Value.absent(),
+  }) => Enrollment(
+    programId: programId ?? this.programId,
+    current: current ?? this.current,
+    startedAt: startedAt ?? this.startedAt,
+    week: week ?? this.week,
+    done: done ?? this.done,
+    criteria: criteria ?? this.criteria,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+  );
+  Enrollment copyWithCompanion(EnrollmentsCompanion data) {
+    return Enrollment(
+      programId: data.programId.present ? data.programId.value : this.programId,
+      current: data.current.present ? data.current.value : this.current,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      week: data.week.present ? data.week.value : this.week,
+      done: data.done.present ? data.done.value : this.done,
+      criteria: data.criteria.present ? data.criteria.value : this.criteria,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Enrollment(')
+          ..write('programId: $programId, ')
+          ..write('current: $current, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('week: $week, ')
+          ..write('done: $done, ')
+          ..write('criteria: $criteria, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    programId,
+    current,
+    startedAt,
+    week,
+    done,
+    criteria,
+    completedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Enrollment &&
+          other.programId == this.programId &&
+          other.current == this.current &&
+          other.startedAt == this.startedAt &&
+          other.week == this.week &&
+          other.done == this.done &&
+          other.criteria == this.criteria &&
+          other.completedAt == this.completedAt);
+}
+
+class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
+  final Value<String> programId;
+  final Value<bool> current;
+  final Value<DateTime> startedAt;
+  final Value<int> week;
+  final Value<String> done;
+  final Value<String> criteria;
+  final Value<DateTime?> completedAt;
+  final Value<int> rowid;
+  const EnrollmentsCompanion({
+    this.programId = const Value.absent(),
+    this.current = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.week = const Value.absent(),
+    this.done = const Value.absent(),
+    this.criteria = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnrollmentsCompanion.insert({
+    required String programId,
+    required bool current,
+    required DateTime startedAt,
+    this.week = const Value.absent(),
+    this.done = const Value.absent(),
+    this.criteria = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : programId = Value(programId),
+       current = Value(current),
+       startedAt = Value(startedAt);
+  static Insertable<Enrollment> custom({
+    Expression<String>? programId,
+    Expression<bool>? current,
+    Expression<DateTime>? startedAt,
+    Expression<int>? week,
+    Expression<String>? done,
+    Expression<String>? criteria,
+    Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (programId != null) 'program_id': programId,
+      if (current != null) 'current': current,
+      if (startedAt != null) 'started_at': startedAt,
+      if (week != null) 'week': week,
+      if (done != null) 'done': done,
+      if (criteria != null) 'criteria': criteria,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnrollmentsCompanion copyWith({
+    Value<String>? programId,
+    Value<bool>? current,
+    Value<DateTime>? startedAt,
+    Value<int>? week,
+    Value<String>? done,
+    Value<String>? criteria,
+    Value<DateTime?>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return EnrollmentsCompanion(
+      programId: programId ?? this.programId,
+      current: current ?? this.current,
+      startedAt: startedAt ?? this.startedAt,
+      week: week ?? this.week,
+      done: done ?? this.done,
+      criteria: criteria ?? this.criteria,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (programId.present) {
+      map['program_id'] = Variable<String>(programId.value);
+    }
+    if (current.present) {
+      map['current'] = Variable<bool>(current.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (week.present) {
+      map['week'] = Variable<int>(week.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<String>(done.value);
+    }
+    if (criteria.present) {
+      map['criteria'] = Variable<String>(criteria.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnrollmentsCompanion(')
+          ..write('programId: $programId, ')
+          ..write('current: $current, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('week: $week, ')
+          ..write('done: $done, ')
+          ..write('criteria: $criteria, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDb extends GeneratedDatabase {
   _$AppDb(QueryExecutor e) : super(e);
   $AppDbManager get managers => $AppDbManager(this);
   late final $SettingsTable settings = $SettingsTable(this);
   late final $SessionsTable sessions = $SessionsTable(this);
   late final $SavedRunsTable savedRuns = $SavedRunsTable(this);
+  late final $MasteryTable mastery = $MasteryTable(this);
+  late final $EnrollmentsTable enrollments = $EnrollmentsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1436,6 +2175,8 @@ abstract class _$AppDb extends GeneratedDatabase {
     settings,
     sessions,
     savedRuns,
+    mastery,
+    enrollments,
   ];
 }
 
@@ -2163,6 +2904,410 @@ typedef $$SavedRunsTableProcessedTableManager =
       SavedRun,
       PrefetchHooks Function()
     >;
+typedef $$MasteryTableCreateCompanionBuilder = MasteryCompanion Function({
+  required String token,
+  required String status,
+  required DateTime changedAt,
+  Value<int> rowid,
+});
+typedef $$MasteryTableUpdateCompanionBuilder = MasteryCompanion Function({
+  Value<String> token,
+  Value<String> status,
+  Value<DateTime> changedAt,
+  Value<int> rowid,
+});
+
+class $$MasteryTableFilterComposer extends Composer<_$AppDb, $MasteryTable> {
+  $$MasteryTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MasteryTableOrderingComposer extends Composer<_$AppDb, $MasteryTable> {
+  $$MasteryTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MasteryTableAnnotationComposer
+    extends Composer<_$AppDb, $MasteryTable> {
+  $$MasteryTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get token =>
+      $composableBuilder(column: $table.token, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+}
+
+class $$MasteryTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $MasteryTable,
+          MasteryData,
+          $$MasteryTableFilterComposer,
+          $$MasteryTableOrderingComposer,
+          $$MasteryTableAnnotationComposer,
+          $$MasteryTableCreateCompanionBuilder,
+          $$MasteryTableUpdateCompanionBuilder,
+          (MasteryData, BaseReferences<_$AppDb, $MasteryTable, MasteryData>),
+          MasteryData,
+          PrefetchHooks Function()
+        > {
+  $$MasteryTableTableManager(_$AppDb db, $MasteryTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MasteryTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MasteryTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MasteryTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> token = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> changedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MasteryCompanion(
+                token: token,
+                status: status,
+                changedAt: changedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String token,
+                required String status,
+                required DateTime changedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MasteryCompanion.insert(
+                token: token,
+                status: status,
+                changedAt: changedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MasteryTable, MasteryData>(table),
+                  BaseReferences<_$AppDb, $MasteryTable, MasteryData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MasteryTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $MasteryTable,
+      MasteryData,
+      $$MasteryTableFilterComposer,
+      $$MasteryTableOrderingComposer,
+      $$MasteryTableAnnotationComposer,
+      $$MasteryTableCreateCompanionBuilder,
+      $$MasteryTableUpdateCompanionBuilder,
+      (MasteryData, BaseReferences<_$AppDb, $MasteryTable, MasteryData>),
+      MasteryData,
+      PrefetchHooks Function()
+    >;
+typedef $$EnrollmentsTableCreateCompanionBuilder =
+    EnrollmentsCompanion Function({
+      required String programId,
+      required bool current,
+      required DateTime startedAt,
+      Value<int> week,
+      Value<String> done,
+      Value<String> criteria,
+      Value<DateTime?> completedAt,
+      Value<int> rowid,
+    });
+typedef $$EnrollmentsTableUpdateCompanionBuilder =
+    EnrollmentsCompanion Function({
+      Value<String> programId,
+      Value<bool> current,
+      Value<DateTime> startedAt,
+      Value<int> week,
+      Value<String> done,
+      Value<String> criteria,
+      Value<DateTime?> completedAt,
+      Value<int> rowid,
+    });
+
+class $$EnrollmentsTableFilterComposer
+    extends Composer<_$AppDb, $EnrollmentsTable> {
+  $$EnrollmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get programId => $composableBuilder(
+    column: $table.programId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get current => $composableBuilder(
+    column: $table.current,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get week => $composableBuilder(
+    column: $table.week,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get criteria => $composableBuilder(
+    column: $table.criteria,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EnrollmentsTableOrderingComposer
+    extends Composer<_$AppDb, $EnrollmentsTable> {
+  $$EnrollmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get programId => $composableBuilder(
+    column: $table.programId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get current => $composableBuilder(
+    column: $table.current,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get week => $composableBuilder(
+    column: $table.week,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get criteria => $composableBuilder(
+    column: $table.criteria,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EnrollmentsTableAnnotationComposer
+    extends Composer<_$AppDb, $EnrollmentsTable> {
+  $$EnrollmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get programId =>
+      $composableBuilder(column: $table.programId, builder: (column) => column);
+
+  GeneratedColumn<bool> get current =>
+      $composableBuilder(column: $table.current, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get week =>
+      $composableBuilder(column: $table.week, builder: (column) => column);
+
+  GeneratedColumn<String> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+
+  GeneratedColumn<String> get criteria =>
+      $composableBuilder(column: $table.criteria, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$EnrollmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $EnrollmentsTable,
+          Enrollment,
+          $$EnrollmentsTableFilterComposer,
+          $$EnrollmentsTableOrderingComposer,
+          $$EnrollmentsTableAnnotationComposer,
+          $$EnrollmentsTableCreateCompanionBuilder,
+          $$EnrollmentsTableUpdateCompanionBuilder,
+          (Enrollment, BaseReferences<_$AppDb, $EnrollmentsTable, Enrollment>),
+          Enrollment,
+          PrefetchHooks Function()
+        > {
+  $$EnrollmentsTableTableManager(_$AppDb db, $EnrollmentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnrollmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnrollmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnrollmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> programId = const Value.absent(),
+                Value<bool> current = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<int> week = const Value.absent(),
+                Value<String> done = const Value.absent(),
+                Value<String> criteria = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnrollmentsCompanion(
+                programId: programId,
+                current: current,
+                startedAt: startedAt,
+                week: week,
+                done: done,
+                criteria: criteria,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String programId,
+                required bool current,
+                required DateTime startedAt,
+                Value<int> week = const Value.absent(),
+                Value<String> done = const Value.absent(),
+                Value<String> criteria = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnrollmentsCompanion.insert(
+                programId: programId,
+                current: current,
+                startedAt: startedAt,
+                week: week,
+                done: done,
+                criteria: criteria,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EnrollmentsTable, Enrollment>(table),
+                  BaseReferences<_$AppDb, $EnrollmentsTable, Enrollment>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EnrollmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $EnrollmentsTable,
+      Enrollment,
+      $$EnrollmentsTableFilterComposer,
+      $$EnrollmentsTableOrderingComposer,
+      $$EnrollmentsTableAnnotationComposer,
+      $$EnrollmentsTableCreateCompanionBuilder,
+      $$EnrollmentsTableUpdateCompanionBuilder,
+      (Enrollment, BaseReferences<_$AppDb, $EnrollmentsTable, Enrollment>),
+      Enrollment,
+      PrefetchHooks Function()
+    >;
 
 class $AppDbManager {
   final _$AppDb _db;
@@ -2173,4 +3318,8 @@ class $AppDbManager {
       $$SessionsTableTableManager(_db, _db.sessions);
   $$SavedRunsTableTableManager get savedRuns =>
       $$SavedRunsTableTableManager(_db, _db.savedRuns);
+  $$MasteryTableTableManager get mastery =>
+      $$MasteryTableTableManager(_db, _db.mastery);
+  $$EnrollmentsTableTableManager get enrollments =>
+      $$EnrollmentsTableTableManager(_db, _db.enrollments);
 }

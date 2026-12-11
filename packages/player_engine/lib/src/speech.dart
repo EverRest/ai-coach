@@ -8,15 +8,20 @@ const _bodySuffix = ' to the body';
 
 bool _toBody(String id, Token token) => id != token.id;
 
+/// Replaces `{lead}` and `{rear}` with left or right for [stance].
+String resolveSides(String text, Stance stance) {
+  final orthodox = stance == Stance.orthodox;
+  return text
+      .replaceAll('{lead}', orthodox ? 'left' : 'right')
+      .replaceAll('{rear}', orthodox ? 'right' : 'left');
+}
+
 /// Null if the token is unknown or has no spoken phrase.
 String? speakToken(String id, Stance stance) {
   final token = findToken(id);
   final say = token?.say;
   if (token == null || say == null) return null;
-  final orthodox = stance == Stance.orthodox;
-  final text = say
-      .replaceAll('{lead}', orthodox ? 'left' : 'right')
-      .replaceAll('{rear}', orthodox ? 'right' : 'left');
+  final text = resolveSides(say, stance);
   return _toBody(id, token) ? '$text$_bodySuffix' : text;
 }
 

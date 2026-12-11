@@ -28,4 +28,10 @@ void main() {
     final tabata = quickTimerPresets['tabata']!;
     expect((tabata.rounds, tabata.workS, tabata.restS), (8, 20, 10));
   });
+
+  test('block titles can be given in the app language', () {
+    final w = quickTimerWorkout((rounds: 1, workS: 60, restS: 0, prepS: 5, warningS: 0),
+        prepTitle: 'Приготуватись', roundsTitle: 'Раунди');
+    expect(w.blocks.map((b) => b.title), ['Приготуватись', 'Раунди']);
+  });
 }

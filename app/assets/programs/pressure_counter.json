@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "id": "pressure",
+ "title": "Pressure and counter",
+ "author": "editorial",
+ "description": "Four weeks of tight guard, forward steps, body work and counters.",
+ "level": "intermediate",
+ "goal": "Walk the opponent down and counter safely",
+ "style_tags": [
+  "pressure"
+ ],
+ "equipment": [
+  "shadow",
+  "bag"
+ ],
+ "workouts": {
+  "pressure-w1d1": {
+   "version": 1,
+   "id": "pressure-w1d1",
+   "title": "Week 1 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Move forward behind a tight guard"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        12,
+        15
+       ],
+       "drill": {
+        "combos": [
+         "high_guard",
+         "step_fwd-1",
+         "step_fwd-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w1d2": {
+   "version": 1,
+   "id": "pressure-w1d2",
+   "title": "Week 1 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Move forward behind a tight guard"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "step_fwd-1-2",
+         "double_step-1",
+         "push_step-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w1d3": {
+   "version": 1,
+   "id": "pressure-w1d3",
+   "title": "Week 1 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Move forward behind a tight guard"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "high_guard",
+         "step_fwd-1",
+         "step_fwd-1-2",
+         "step_fwd-1-2",
+         "double_step-1",
+         "push_step-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w2d1": {
+   "version": 1,
+   "id": "pressure-w2d1",
+   "title": "Week 2 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Go to the body and come back to the head"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        10,
+        13
+       ],
+       "drill": {
+        "combos": [
+         "1b-2",
+         "3b-3",
+         "6-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w2d2": {
+   "version": 1,
+   "id": "pressure-w2d2",
+   "title": "Week 2 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Go to the body and come back to the head"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "1b-2-3",
+         "3b-3-2",
+         "1-6-3-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w2d3": {
+   "version": 1,
+   "id": "pressure-w2d3",
+   "title": "Week 2 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Go to the body and come back to the head"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "1b-2",
+         "3b-3",
+         "6-3",
+         "1b-2-3",
+         "3b-3-2",
+         "1-6-3-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w3d1": {
+   "version": 1,
+   "id": "pressure-w3d1",
+   "title": "Week 3 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Roll under hooks and keep coming"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "roll_lead-3",
+         "roll_rear-2",
+         "slip_lead-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w3d2": {
+   "version": 1,
+   "id": "pressure-w3d2",
+   "title": "Week 3 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Roll under hooks and keep coming"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "1-2-roll_rear-2",
+         "slip_lead-3-2",
+         "slip_rear-2-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w3d3": {
+   "version": 1,
+   "id": "pressure-w3d3",
+   "title": "Week 3 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Roll under hooks and keep coming"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "roll_lead-3",
+         "roll_rear-2",
+         "slip_lead-3",
+         "1-2-roll_rear-2",
+         "slip_lead-3-2",
+         "slip_rear-2-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w4d1": {
+   "version": 1,
+   "id": "pressure-w4d1",
+   "title": "Week 4 - Technique",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Cut off the exits"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        8,
+        11
+       ],
+       "drill": {
+        "combos": [
+         "step_lead_side-3",
+         "step_rear_side-2",
+         "outside_step-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w4d2": {
+   "version": 1,
+   "id": "pressure-w4d2",
+   "title": "Week 4 - Combinations",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Cut off the exits"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "step_lead_side-1-2-3",
+         "outside_step-2-3",
+         "1-2-3-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "pressure-w4d3": {
+   "version": 1,
+   "id": "pressure-w4d3",
+   "title": "Week 4 - Bag rounds",
+   "level": "intermediate",
+   "style_tags": [
+    "pressure"
+   ],
+   "tips": [
+    "Cut off the exits"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope. Then walk forward in your stance with a high guard."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "step_lead_side-3",
+         "step_rear_side-2",
+         "outside_step-2",
+         "step_lead_side-1-2-3",
+         "outside_step-2-3",
+         "1-2-3-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "weeks": [
+  {
+   "focus": "Move forward behind a tight guard",
+   "criteria": [
+    "Elbows stay near the ribs while you step",
+    "No steps with crossed feet"
+   ],
+   "days": [
+    "pressure-w1d1",
+    null,
+    "pressure-w1d2",
+    null,
+    "pressure-w1d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Go to the body and come back to the head",
+   "criteria": [
+    "You bend the knees for body shots",
+    "Hands return high after body shots"
+   ],
+   "days": [
+    "pressure-w2d1",
+    null,
+    "pressure-w2d2",
+    null,
+    "pressure-w2d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Roll under hooks and keep coming",
+   "criteria": [
+    "8 of 10 rolls end with a punch",
+    "Eyes stay on the target"
+   ],
+   "days": [
+    "pressure-w3d1",
+    null,
+    "pressure-w3d2",
+    null,
+    "pressure-w3d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Cut off the exits",
+   "criteria": [
+    "You step to the side that closes the exit",
+    "You finish each attack balanced"
+   ],
+   "days": [
+    "pressure-w4d1",
+    null,
+    "pressure-w4d2",
+    null,
+    "pressure-w4d3",
+    null,
+    null
+   ]
+  }
+ ]
+}

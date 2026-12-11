@@ -7,6 +7,8 @@ import 'package:player_engine/player_engine.dart';
 import '../format.dart';
 import '../l10n/app_localizations.dart';
 import '../player_controller.dart';
+import '../services.dart';
+import '../token_chip.dart';
 import 'workouts_screen.dart';
 
 const _workColor = Color(0xFF1B5E20);
@@ -15,9 +17,15 @@ const _prepColor = Color(0xFFE65100);
 const _doneColor = Color(0xFF37474F);
 
 class PlayerScreen extends StatefulWidget {
-  const PlayerScreen({super.key, required this.controller});
+  const PlayerScreen({super.key, required this.controller, this.onStanceChanged, required this.services});
 
   final PlayerController controller;
+
+  /// Paused drill chips open the library through it.
+  final AppServices services;
+
+  /// Called when the user changes the stance during the workout, to store it.
+  final ValueChanged<Stance>? onStanceChanged;
 
   @override
   State<PlayerScreen> createState() => _PlayerScreenState();
@@ -103,37 +111,69 @@ class _PlayerScreenState extends State<PlayerScreen> {
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(children: [
-                    Row(children: [
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              v.repCount > 1 ? '${v.blockTitle}  ${l.repCounter(v.rep, v.repCount)}' : v.blockTitle,
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: l.overview,
+                            icon: const Icon(Icons.list, color: Colors.white),
+                            onPressed: () => _showOverview(context, v),
+                          ),
+                        ],
+                      ),
                       Expanded(
-                        child: Text(
-                          v.repCount > 1 ? '${v.blockTitle}  ${l.repCounter(v.rep, v.repCount)}' : v.blockTitle,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              _phaseName(l, v.kind, done),
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(color: Colors.white, letterSpacing: 4),
+                            ),
+                            // The time shrinks and the details scroll, so a small phone or big text still fits.
+                            Flexible(
+                              flex: 3,
+                              child: FittedBox(
+                                child: Text(
+                                  formatClock(v.remainingMs),
+                                  style: const TextStyle(
+                                    fontSize: 160,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    fontFeatures: [FontFeature.tabularFigures()],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (!done)
+                              Flexible(
+                                flex: 2,
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: _details(context, l, v, paused),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
-                      IconButton(
-                        tooltip: l.overview,
-                        icon: const Icon(Icons.list, color: Colors.white),
-                        onPressed: () => _showOverview(context, v),
-                      ),
-                    ]),
-                    Expanded(
-                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(_phaseName(l, v.kind, done),
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white, letterSpacing: 4)),
-                        FittedBox(
-                          child: Text(formatClock(v.remainingMs),
-                              style: const TextStyle(fontSize: 160, fontWeight: FontWeight.w700, color: Colors.white,
-                                  fontFeatures: [FontFeature.tabularFigures()])),
+                      if (!done && v.next != null)
+                        Text(
+                          l.nextUp(_nextName(l, v.next!)),
+                          style: const TextStyle(color: Colors.white70, fontSize: 18),
                         ),
-                        if (!done) ..._details(context, l, v),
-                      ]),
-                    ),
-                    if (!done && v.next != null)
-                      Text(l.nextUp(_nextName(l, v.next!)), style: const TextStyle(color: Colors.white70, fontSize: 18)),
-                    const SizedBox(height: 12),
-                    _controls(l, done, paused),
-                  ]),
+                      const SizedBox(height: 12),
+                      _controls(l, done, paused),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -143,40 +183,66 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 
-  List<Widget> _details(BuildContext context, AppLocalizations l, PlayerView v) => [
-        if (v.equipment != null)
-          Text(equipmentName(l, v.equipment!), style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white)),
-        if (v.drill != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Wrap(spacing: 8, runSpacing: 4, alignment: WrapAlignment.center, children: [
-              for (final label in drillLabels(v.drill!)) Chip(label: Text(label)),
-            ]),
-          ),
-        if (v.partner) Chip(avatar: const Icon(Icons.people), label: Text(l.partnerNeeded)),
-        if (v.note != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(v.note!, textAlign: TextAlign.center)),
-      ];
+  List<Widget> _details(BuildContext context, AppLocalizations l, PlayerView v, bool paused) => [
+    if (v.equipment != null)
+      Text(
+        equipmentName(l, v.equipment!),
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
+      ),
+    if (v.drill != null)
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: DrillChips(widget.services, v.drill!, linked: paused),
+      ),
+    if (v.partner) Chip(avatar: const Icon(Icons.people), label: Text(l.partnerNeeded)),
+    if (v.note != null)
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(v.note!, textAlign: TextAlign.center),
+      ),
+  ];
 
   Widget _controls(AppLocalizations l, bool done, bool paused) {
     if (done) {
-      return FilledButton(onPressed: () => Navigator.of(context).pop(), child: Padding(padding: const EdgeInsets.all(12), child: Text(l.close)));
+      return FilledButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Padding(padding: const EdgeInsets.all(12), child: Text(l.close)),
+      );
     }
     if (!paused && !_unlocked) return _lock(l);
     VoidCallback act(VoidCallback action) => () {
-          _touch();
-          action();
-        };
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-      IconButton.filledTonal(iconSize: 36, tooltip: l.restartSegment, icon: const Icon(Icons.replay), onPressed: act(c.restartSegment)),
-      IconButton.filled(
-        iconSize: 48,
-        tooltip: paused ? l.resume : l.pause,
-        icon: Icon(paused ? Icons.play_arrow : Icons.pause),
-        onPressed: act(paused ? c.resume : c.pause),
-      ),
-      IconButton.filledTonal(iconSize: 36, tooltip: l.skip, icon: const Icon(Icons.skip_next), onPressed: act(c.skip)),
-      IconButton.filledTonal(iconSize: 36, tooltip: l.stop, icon: const Icon(Icons.stop), onPressed: act(_confirmStop)),
-    ]);
+      _touch();
+      action();
+    };
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        IconButton.filledTonal(
+          iconSize: 36,
+          tooltip: l.restartSegment,
+          icon: const Icon(Icons.replay),
+          onPressed: act(c.restartSegment),
+        ),
+        IconButton.filled(
+          iconSize: 48,
+          tooltip: paused ? l.resume : l.pause,
+          icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+          onPressed: act(paused ? c.resume : c.pause),
+        ),
+        IconButton.filledTonal(
+          iconSize: 36,
+          tooltip: l.skip,
+          icon: const Icon(Icons.skip_next),
+          onPressed: act(c.skip),
+        ),
+        IconButton.filledTonal(
+          iconSize: 36,
+          tooltip: l.stop,
+          icon: const Icon(Icons.stop),
+          onPressed: act(_confirmStop),
+        ),
+      ],
+    );
   }
 
   Widget _lock(AppLocalizations l) {
@@ -190,14 +256,21 @@ class _PlayerScreenState extends State<PlayerScreen> {
             (r) => r.onLongPress = _touch,
           ),
         },
-        child: const Padding(padding: EdgeInsets.all(16), child: Icon(Icons.lock, size: 48, color: Colors.white)),
+        child: const Padding(
+          padding: EdgeInsets.all(16),
+          child: Icon(Icons.lock, size: 48, color: Colors.white),
+        ),
       ),
     );
   }
 
   String _phaseName(AppLocalizations l, SegmentKind k, bool done) => done
       ? l.phaseDone
-      : switch (k) { SegmentKind.work => l.phaseWork, SegmentKind.rest => l.phaseRest, SegmentKind.prep => l.phasePrep };
+      : switch (k) {
+          SegmentKind.work => l.phaseWork,
+          SegmentKind.rest => l.phaseRest,
+          SegmentKind.prep => l.phasePrep,
+        };
 
   String _nextName(AppLocalizations l, TimelineItem next) {
     final kind = _phaseName(l, next.segment.kind, false);
@@ -210,20 +283,41 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final t = c.timeline;
     showModalBottomSheet<void>(
       context: context,
-      builder: (context) => ListView(padding: const EdgeInsets.all(16), children: [
-        Text('${l.totalTime} ${formatClock(v.totalMs)} · ${l.timeLeft} ${formatClock(v.totalMs - v.elapsedMs)}',
-            style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        for (final (i, block) in _blocks(t).indexed)
-          ListTile(
-            dense: true,
-            selected: block.index == v.item.blockIndex,
-            leading: Icon(block.index == v.item.blockIndex ? Icons.play_arrow : Icons.circle_outlined, size: 16),
-            title: Text(block.title),
-            subtitle: Text(formatClock(block.durationMs)),
-            key: ValueKey(i),
+      builder: (context) => ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            '${l.totalTime} ${formatClock(v.totalMs)} · ${l.timeLeft} ${formatClock(v.totalMs - v.elapsedMs)}',
+            style: Theme.of(context).textTheme.titleMedium,
           ),
-      ]),
+          const SizedBox(height: 8),
+          const SizedBox(height: 8),
+          ListenableBuilder(
+            listenable: c,
+            builder: (context, _) => SegmentedButton<Stance>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: Stance.orthodox, label: Text(l.orthodox)),
+                ButtonSegment(value: Stance.southpaw, label: Text(l.southpaw)),
+              ],
+              selected: {c.stance},
+              onSelectionChanged: (s) {
+                c.stance = s.first;
+                widget.onStanceChanged?.call(s.first);
+              },
+            ),
+          ),
+          for (final (i, block) in _blocks(t).indexed)
+            ListTile(
+              dense: true,
+              selected: block.index == v.item.blockIndex,
+              leading: Icon(block.index == v.item.blockIndex ? Icons.play_arrow : Icons.circle_outlined, size: 16),
+              title: Text(block.title),
+              subtitle: Text(formatClock(block.durationMs)),
+              key: ValueKey(i),
+            ),
+        ],
+      ),
     );
   }
 

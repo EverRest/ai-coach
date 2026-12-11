@@ -11,15 +11,16 @@ const quickTimerPresets = <String, QuickTimer>{
   'tabata': (rounds: 8, workS: 20, restS: 10, prepS: 10, warningS: 0),
 };
 
-Workout quickTimerWorkout(QuickTimer t) => Workout(
+/// The block titles show in the player. The app passes them in its language.
+Workout quickTimerWorkout(QuickTimer t, {String prepTitle = 'Get ready', String roundsTitle = 'Rounds'}) => Workout(
       id: 'quick-timer',
       title: 'Quick timer',
       level: Level.beginner,
       blocks: [
         if (t.prepS > 0)
-          Block(title: 'Get ready', segments: [Segment(kind: SegmentKind.prep, durationS: t.prepS, warningS: 0)]),
+          Block(title: prepTitle, segments: [Segment(kind: SegmentKind.prep, durationS: t.prepS, warningS: 0)]),
         Block(
-          title: 'Rounds',
+          title: roundsTitle,
           repeat: t.rounds,
           restBetweenS: t.restS > 0 ? t.restS : null,
           segments: [

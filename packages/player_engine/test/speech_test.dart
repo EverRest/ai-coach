@@ -11,6 +11,14 @@ void main() {
     expect(ids.where((id) => findToken(id) == null), isEmpty);
   });
 
+  test('resolveSides replaces placeholders by stance', () {
+    expect(resolveSides('Turn the {lead} foot, keep the {rear} hand up.', Stance.orthodox),
+        'Turn the left foot, keep the right hand up.');
+    expect(resolveSides('Turn the {lead} foot, keep the {rear} hand up.', Stance.southpaw),
+        'Turn the right foot, keep the left hand up.');
+    expect(resolveSides('No sides here.', Stance.southpaw), 'No sides here.');
+  });
+
   test('resolves lead and rear from the stance', () {
     expect(speakToken('3', Stance.orthodox), 'left hook');
     expect(speakToken('3', Stance.southpaw), 'right hook');

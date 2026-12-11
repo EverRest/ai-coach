@@ -1,5 +1,10 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:ai_coach/db.dart';
 import 'package:ai_coach/main.dart';
+import 'package:ai_coach/screens/home_screen.dart';
 import 'package:ai_coach/services.dart';
 import 'package:ai_coach/session.dart';
 import 'package:ai_coach/silent_output.dart';
@@ -63,12 +68,9 @@ void main() {
     final db = AppDb(NativeDatabase.memory());
     addTearDown(db.close);
     final awake = <bool>[];
-    await tester.pumpWidget(App(AppServices(
-      db: db,
-      createOutput: SilentOutput.new,
-      createClock: () => clock,
-      keepAwake: awake.add,
-    )));
+    await tester.pumpWidget(
+      App(AppServices(db: db, createOutput: SilentOutput.new, createClock: () => clock, keepAwake: awake.add)),
+    );
     Future<void> settle() async {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -125,7 +127,7 @@ void main() {
     await tester.tap(find.text('Bag intervals'));
     await tester.pumpAndSettle();
     expect(find.text('Round 3 · Bag, all punches, 10 s / 10 s'), findsOneWidget);
-    expect(find.text('18 × 0:20'), findsNWidgets(3));
+    expect(find.text('18 × 0:20'), findsAtLeastNWidgets(1), reason: 'the list builds only what is in view');
   });
 
   testWidgets('a run longer than a minute is saved, summarized and listed', (tester) async {
@@ -166,9 +168,19 @@ void main() {
 
   group('after the app was closed during a workout', () {
     final workout = Workout.fromJson({
-      'version': 1, 'id': 'w', 'title': 'Saved workout', 'level': 'beginner',
+      'version': 1,
+      'id': 'w',
+      'title': 'Saved workout',
+      'level': 'beginner',
       'blocks': [
-        {'title': 'Rounds', 'repeat': 2, 'rest_between_s': 10, 'segments': [{'kind': 'work', 'duration_s': 30}]},
+        {
+          'title': 'Rounds',
+          'repeat': 2,
+          'rest_between_s': 10,
+          'segments': [
+            {'kind': 'work', 'duration_s': 30},
+          ],
+        },
       ],
     });
     late AppDb db;
@@ -178,8 +190,18 @@ void main() {
       clock = FakeClock();
       db = AppDb(NativeDatabase.memory());
       addTearDown(db.close);
-      await tester.runAsync(() => db.saveRun(RunState(
-            workout: workout, itemIndex: 2, activeMs: 40000, completed: [0, 1], skipped: [], startedAt: DateTime.now())));
+      await tester.runAsync(
+        () => db.saveRun(
+          RunState(
+            workout: workout,
+            itemIndex: 2,
+            activeMs: 40000,
+            completed: [0, 1],
+            skipped: [],
+            startedAt: DateTime.now(),
+          ),
+        ),
+      );
       await tester.pumpWidget(App(AppServices(db: db, createOutput: SilentOutput.new, createClock: () => clock)));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -198,7 +220,7 @@ void main() {
       expect(find.text('2 / 2'), findsNothing, reason: 'the title shows the repetition');
 
       await unlock(tester);
-    await tester.tap(find.byTooltip('Stop'));
+      await tester.tap(find.byTooltip('Stop'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Stop'));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
@@ -214,5 +236,69 @@ void main() {
       expect(await tester.runAsync(db.loadRun), isNull);
       expect(find.text('Resume the workout?'), findsNothing);
     });
+  });
+
+  testWidgets('settings: stance, voice and screen on are stored', (tester) async {
+    final db = AppDb(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.pumpWidget(App(AppServices(db: db, createOutput: SilentOutput.new)));
+    Future<void> settle() async {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    }
+
+    await tester.tap(find.byTooltip('Settings'));
+    await settle();
+    await tester.tap(find.text('Southpaw'));
+    await settle();
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Voice cues'));
+    await settle();
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Keep the screen on'));
+    await settle();
+
+    expect(await tester.runAsync(db.stance), Stance.southpaw);
+    expect(await tester.runAsync(db.voiceEnabled), isFalse);
+    expect(await tester.runAsync(db.keepScreenOn), isFalse);
+  });
+
+  testWidgets('the player fits a small phone at 1.5x text', (tester) async {
+    tester.view.physicalSize = const Size(360 * 3, 640 * 3);
+    tester.view.devicePixelRatio = 3;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(() {
+      tester.view.reset();
+      tester.platformDispatcher.clearAllTestValues();
+    });
+    final clock = FakeClock();
+    final db = AppDb(NativeDatabase.memory());
+    addTearDown(db.close);
+    final services = AppServices(db: db, createOutput: SilentOutput.new, createClock: () => clock);
+    final json = jsonDecode(File('assets/workouts/angles_rhythm.json').readAsStringSync()) as Map<String, dynamic>;
+    final workout = Workout.fromJson(json);
+    final bag = expand(workout).items.firstWhere((i) => i.segment.equipment == Equipment.bag && i.rep == 1);
+
+    await tester.pumpWidget(App(services));
+    unawaited(services.run(tester.element(find.byType(HomeScreen)), workout));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('GET READY'), findsOneWidget);
+
+    clock.nowMs = bag.startMs + 1000;
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('WORK'), findsOneWidget);
+    expect(find.text('Heavy bag'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'no overflow');
+
+    await tester.tap(find.byTooltip('Overview'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await unlock(tester);
+    await tester.tap(find.byTooltip('Stop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Stop'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
   });
 }

@@ -1,0 +1,299 @@
+# Status: AI draft, not yet reviewed by a coach. Block lists only: "{lead}" breaks flow lists.
+- token: "1"
+  category: punches
+  name: Jab
+  aliases: [lead straight, straight lead]
+  summary: A fast straight punch with the lead hand.
+  steps:
+    - Start in your stance. Keep both hands up near the chin.
+    - Push off the rear foot a little. Let the {lead} hand travel straight to the target.
+    - Turn the {lead} fist so the palm faces down as the arm straightens.
+    - Raise the {lead} shoulder to cover the chin.
+    - Return the hand along the same line. Do not drop it.
+  feel:
+    - The shoulder and arm feel loose and fast, not tight.
+    - Your weight stays balanced between both feet.
+  mistakes:
+    - Pulling the hand back first (a "wind-up") before the punch.
+    - Dropping the {lead} hand after the punch.
+    - Leaning forward with the head instead of moving the hand.
+    - Locking the elbow hard at full reach.
+  nuances:
+    - A jab can be light to measure range, or sharp to hurt.
+    - Small steps with the jab change the distance without a big move.
+  self_check:
+    - Stand beside a mirror. The fist travels in a straight line and comes back to the chin.
+    - The {rear} hand stays at the chin during the whole punch.
+  safety:
+    - Keep a slight bend in the elbow at the end. Do not snap the joint into full lock.
+  variants: [double_jab, step_jab, power_jab]
+  related: ["1-2", "1-1-2", "1-2-3", "1b-2"]
+
+- token: "2"
+  category: punches
+  name: Cross
+  aliases: [rear straight, straight right, straight rear]
+  summary: A straight power punch with the rear hand.
+  steps:
+    - Start in your stance with the hands up.
+    - Push the {rear} heel into the floor. Turn the {rear} foot and hip toward the target.
+    - Let the shoulder follow the hip. The {rear} fist travels straight from the chin.
+    - Finish with the chin tucked behind the {lead} shoulder.
+    - Bring the hand back to the chin and reset your stance.
+  feel:
+    - The power starts from the floor and rises through the leg, hip and shoulder.
+    - The arm is the last part to move.
+  mistakes:
+    - Throwing only with the arm and keeping the hips still.
+    - Dropping the {lead} hand when the {rear} hand goes out.
+    - Leaning far over the front foot and losing balance.
+    - Letting the {rear} heel stay flat, so the hip cannot turn.
+  nuances:
+    - Do not over-rotate. Your chest should still point mostly at the target.
+    - A cross works best after a jab that hides it.
+  self_check:
+    - After the punch, the {rear} heel is up and the {rear} knee points to the target.
+    - You can stop right after the punch and stay balanced.
+  safety:
+    - Keep the wrist straight at impact on a bag or pads.
+  variants: [overhand]
+  related: ["1-2", "1-2-3-2", "pull-2", "feint_jab-2"]
+
+- token: "3"
+  category: punches
+  name: Lead hook
+  aliases: [left hook, lead hook]
+  summary: A curved punch with the lead hand to the side of the target.
+  steps:
+    - Start in your stance. Keep the {lead} elbow bent at about 90 degrees.
+    - Turn the {lead} foot, knee and hip toward the target. The hip leads.
+    - Let the elbow rise to the height of the fist. The fist stays in line with the elbow.
+    - The arm moves as one block with the body turn.
+    - Return the hand to the chin as you turn back.
+  feel:
+    - The turn comes from the {lead} foot, like turning a door.
+    - The arm stays firm and does not swing like a rope.
+  mistakes:
+    - Swinging the arm wide with a large arc and no body turn.
+    - Dropping the elbow below the fist.
+    - Dropping the {rear} hand from the chin.
+    - Stepping back or leaning away as you punch.
+  nuances:
+    - Tight hooks work at close range. Wider hooks work at mid range.
+    - Change the angle of the fist for the head or the body.
+  self_check:
+    - The elbow, forearm and fist are on one level at the end.
+    - After the punch you still see your target over the {rear} glove.
+  safety:
+    - Turn the foot with the hip. Do not twist the knee with a planted foot.
+  variants: [check_hook, shovel_hook]
+  related: ["1-2-3", "1-2-3-2", "3b-3"]
+
+- token: "4"
+  category: punches
+  name: Rear hook
+  aliases: [right hook, rear hook]
+  summary: A curved punch with the rear hand. It is slower and stronger than the lead hook.
+  steps:
+    - Start in your stance with the hands up.
+    - Push off the {rear} foot and turn the hip and shoulder to the {lead} side.
+    - Bring the {rear} elbow up and across. The fist stays in line with the elbow.
+    - Keep the {lead} hand at the chin for cover.
+    - Turn back and return the hand to the chin.
+  feel:
+    - The whole body rotates as one piece.
+    - The weight moves from the back foot toward the front foot.
+  mistakes:
+    - Starting the punch from far outside the body, so it is easy to see.
+    - Dropping the {lead} hand as you turn.
+    - Losing balance forward after the punch.
+  nuances:
+    - The rear hook is most useful as a follow-up when the opponent moves into it.
+    - Keep the range short. A long rear hook leaves you open.
+  self_check:
+    - You can throw it and return to your stance with no extra step.
+  safety:
+    - Keep the rear heel turning with the hip. Do not lock the knee.
+
+- token: "5"
+  category: punches
+  name: Lead uppercut
+  aliases: [left uppercut, lead upper]
+  summary: A rising punch with the lead hand, thrown at close range.
+  steps:
+    - Bend the knees a little. Lower the {lead} shoulder slightly.
+    - Drive up with the legs and turn the {lead} hip.
+    - Let the {lead} fist travel up in a short arc, palm toward you.
+    - Keep the {rear} hand at the chin.
+    - Return the hand to the chin and stand tall again.
+  feel:
+    - The power comes from the legs lifting you, not from the arm lifting.
+  mistakes:
+    - Dropping the hand far down before the punch.
+    - Throwing it from long range where it cannot land.
+    - Leaning back as the punch rises.
+  nuances:
+    - A small dip before the punch makes it harder to read.
+  self_check:
+    - The punch is short and the fist does not go lower than the belt line before the rise.
+  safety:
+    - Keep the chin down so you do not stand up into a counter.
+  related: ["5-2"]
+
+- token: "6"
+  category: punches
+  name: Rear uppercut
+  aliases: [right uppercut, rear upper]
+  summary: A rising punch with the rear hand, thrown at close range.
+  steps:
+    - Bend the knees and lower the {rear} shoulder a little.
+    - Push off the {rear} foot and turn the hip to the {lead} side.
+    - Let the {rear} fist rise in a short arc, palm toward you.
+    - Keep the {lead} hand at the chin.
+    - Return the hand to the chin and reset.
+  feel:
+    - Your whole body rises with the punch.
+  mistakes:
+    - Dropping the elbow far back and creating a long wind-up.
+    - Leaning back and losing the range.
+    - Dropping the {lead} hand from the face.
+  nuances:
+    - It works well after a {lead} body shot lowers the guard.
+  self_check:
+    - The fist moves up the centerline and the chin stays covered.
+  safety:
+    - Do not throw at long range. You will overreach and lose balance.
+  related: ["1-6-3-2"]
+
+- token: double_jab
+  category: punches
+  name: Double jab
+  summary: Two jabs in a row. The second one is a little stronger or at a different level.
+  steps:
+    - Throw a normal jab.
+    - Bring the hand back only to the shoulder line, not all the way.
+    - Throw a second jab at once, with a small step if you need range.
+    - Return the hand to the chin.
+  feel:
+    - The rhythm is "one-two" with the same hand.
+  mistakes:
+    - The second jab is much slower than the first.
+    - The hand drops between the two punches.
+    - Both jabs land at the same speed with no change.
+  nuances:
+    - Vary the pace. A slow first jab and a fast second one is hard to read.
+  self_check:
+    - A mirror shows the hand returning to the chin line between jabs.
+  variants: ["1"]
+  related: ["1-1-2"]
+
+- token: step_jab
+  category: punches
+  name: Step jab
+  summary: A jab that starts with a short step forward, to close the distance.
+  steps:
+    - Start in your stance.
+    - Push with the {rear} foot and slide the {lead} foot forward a short way.
+    - Throw the jab as the {lead} foot lands.
+    - Bring the {rear} foot up so you return to your stance width.
+  feel:
+    - The step and the punch land at the same moment.
+  mistakes:
+    - Stepping first and punching after, so the step is easy to see.
+    - Taking a large step and crossing the feet.
+    - Standing up tall during the step.
+  nuances:
+    - A small step is enough. Move the body, not just the arm.
+  self_check:
+    - After the move, your feet are shoulder-width apart again.
+  variants: ["1"]
+  related: ["step_jab-2"]
+
+- token: power_jab
+  category: punches
+  name: Power jab
+  summary: A jab with the full body weight behind it.
+  steps:
+    - Start in your stance.
+    - Step forward a little and shift weight onto the {lead} foot.
+    - Turn the {lead} shoulder in as the arm goes straight.
+    - Keep the {rear} hand at the chin.
+    - Return to your stance.
+  feel:
+    - The jab feels heavy and pushing, not snapping.
+  mistakes:
+    - Leaning forward with the head over the front knee.
+    - Dropping the {rear} hand.
+    - Staying on the front foot and not recovering.
+  nuances:
+    - Use it to stop an opponent who comes forward.
+  self_check:
+    - You return to balance in one beat after the punch.
+  variants: ["1"]
+
+- token: overhand
+  category: punches
+  name: Overhand
+  summary: A looping punch with the rear hand that travels over the top.
+  steps:
+    - Start in your stance.
+    - Turn the {rear} foot and hip, and dip the head slightly to the {lead} side.
+    - Throw the {rear} fist in an arc over the top of the target.
+    - Let the shoulder follow the punch. Keep the {lead} hand up.
+    - Return the hand to the chin.
+  feel:
+    - It feels like a cross that curves, with a bit more shoulder.
+  mistakes:
+    - Arcing the arm far out to the side.
+    - Dropping the head down and looking at the floor.
+    - Falling forward after the punch.
+  nuances:
+    - It lands well when the opponent ducks or slips to the outside.
+  self_check:
+    - You can see the target through the whole punch.
+  safety:
+    - Keep the chin tucked. This punch leaves the head exposed if you miss.
+
+- token: shovel_hook
+  category: punches
+  name: Shovel hook
+  summary: A short punch between a hook and an uppercut, used at close range.
+  steps:
+    - Bend the knees slightly and lower the shoulder on the punching side.
+    - Turn the hip and bring the elbow in near the body.
+    - Let the fist travel in a short diagonal arc, rising toward the target.
+    - Keep the other hand at the chin.
+    - Return to your stance.
+  feel:
+    - It feels like scooping upward and across at the same time.
+  mistakes:
+    - Starting the punch with a big drop of the hand.
+    - Using it from far away.
+    - Standing too tall and losing the angle.
+  nuances:
+    - It works well to the body and to the chin in a clinch range.
+  self_check:
+    - The elbow stays close to the ribs through the punch.
+  variants: ["3", "5"]
+
+- token: check_hook
+  category: punches
+  name: Check hook
+  summary: A lead hook with a pivot, used to counter an opponent who steps forward.
+  steps:
+    - Start in your stance as the opponent steps in.
+    - Throw the {lead} hook as you turn on the {lead} foot.
+    - Pivot away to the {rear} side with the turn, so your body leaves the line.
+    - Keep the {rear} hand at the chin.
+    - Settle in your new angle.
+  feel:
+    - The hook and the pivot are one move.
+  mistakes:
+    - Hooking but staying on the line, so the opponent walks into you.
+    - Stepping back in a straight line instead of turning.
+    - Dropping the {rear} hand.
+  nuances:
+    - Time it when the opponent commits forward, not before.
+  self_check:
+    - After the move you face the opponent from a new angle.
+  variants: ["3"]

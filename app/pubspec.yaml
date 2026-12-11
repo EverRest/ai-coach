@@ -41,12 +41,15 @@ dependencies:
   path_provider: ^2.1.6
   path: ^1.9.1
   wakelock_plus: ^1.8.2
+  video_player: ^2.10.0
   uuid: ^4.6.0
   intl: ^0.20.3
   flutter_localizations:
     sdk: flutter
   player_engine:
     path: ../packages/player_engine
+  movement_library:
+    path: ../packages/movement_library
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +78,9 @@ flutter:
   assets:
     - assets/sounds/
     - assets/workouts/
+    - assets/programs/
+    - assets/library/
+    - assets/clips/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

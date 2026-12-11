@@ -75,12 +75,12 @@ stop and report (plan.md Risks).
 
 - [X] T022 Create the drift database in `app/lib/db.dart` with table `settings` (key text PK, value text) and typed getters/setters for `stance` (default `orthodox`), `voice_enabled` (true), `keep_screen_on` (true), `quick_timer` (JSON, default `{rounds: 3, work_s: 180, rest_s: 60, prep_s: 10, warning_s: 10}`); run `build_runner`
 - [X] T023 [P] Write a DB test in `app/test/db_test.dart` with an in-memory database: defaults are returned; set and get each setting
-- [ ] T024 Implement `app/lib/audio.dart`: configure the session (category `playback`, `mixWithOthers`), start and stop the silent loop, play a signal by type (`work`, `rest`, `warning`, `finish`) with a separate `just_audio` player per sound, preloaded; use the setup that passed the spike
-- [ ] T025 Implement `app/lib/background.dart`: an `audio_service` handler that holds the foreground service and publishes a media item (title = phase + block, duration and position = current segment) (research R5)
+- [X] T024 (code from the spike design; unproven on a device until T011-T012) Implement `app/lib/audio.dart`: configure the session (category `playback`, `mixWithOthers`), start and stop the silent loop, play a signal by type (`work`, `rest`, `warning`, `finish`) with a separate `just_audio` player per sound, preloaded; use the setup that passed the spike
+- [X] T025 Implement `app/lib/background.dart`: an `audio_service` handler that holds the foreground service and publishes a media item (title = phase + block, duration and position = current segment) (research R5)
 - [X] T026 Write controller tests in `app/test/player_controller_test.dart` with `FakeClock` and fake audio: the controller polls every 50 ms, plays each engine event once, never twice after pause/resume, and exposes `PlayerView {phase, block_title, remaining_ms, rep, rep_count, next, drill, equipment, note, partner}`
 - [X] T027 Implement `app/lib/player_controller.dart` as a `ChangeNotifier` that joins `Player`, `StopwatchClock`, `audio.dart` and `background.dart` (make T026 pass)
 - [X] T028 Implement the player screen shell in `app/lib/screens/player_screen.dart`: large remaining time (readable at 2 m), background color per phase (work, rest, prep), block title, Start; use only `PlayerView`
-- [ ] T029 Implement the app shell in `app/lib/main.dart` and `app/lib/screens/home_screen.dart`: open the DB, start `audio_service`, home with buttons "Quick timer" and "Workouts", plain `Navigator` routes
+- [X] T029 Implement the app shell in `app/lib/main.dart` and `app/lib/screens/home_screen.dart`: open the DB, start `audio_service`, home with buttons "Quick timer" and "Workouts", plain `Navigator` routes
 
 **Checkpoint**: the engine tests pass; a hard-coded workout runs on a device with signals in the background.
 
@@ -96,7 +96,7 @@ stop and report (plan.md Risks).
 - [X] T031 [US1] Implement `quickTimerWorkout(values)` and `quickTimerPresets` in `packages/player_engine/lib/src/quick_timer.dart` (make T030 pass); export it
 - [X] T032 [US1] Implement `app/lib/screens/quick_timer_screen.dart`: preset chips, steppers for rounds, work, rest, prep, warning; Start opens the player; load and save the last values through `db.dart` (FR-001–FR-003)
 - [X] T033 [US1] Make the home "Quick timer" button start the last quick timer values in 2 taps or fewer: tap 1 opens the screen with the last values, tap 2 Start (FR-004) in `app/lib/screens/home_screen.dart`
-- [ ] T034 [US1] Show the lock screen status (FR-021) by publishing the media item on each item change and each pause in `app/lib/player_controller.dart`
+- [X] T034 [US1] Show the lock screen status (FR-021) by publishing the media item on each item change and each pause in `app/lib/player_controller.dart`
 - [ ] T035 [US1] Run quickstart Q1, Q2, Q3 on both phones and record results in `specs/001-workout-player/quickstart.md` (append a "Results" table)
 
 **Checkpoint**: the developer can train with the quick timer.
@@ -132,8 +132,8 @@ stop and report (plan.md Risks).
 - [X] T045 [US3] Implement `packages/player_engine/lib/src/vocabulary.dart` (const list from `docs/seed/tokens.yaml`: id, category, name, say) and `packages/player_engine/lib/src/speech.dart` (make T044 pass)
 - [X] T046 [P] [US3] Write tests in `packages/player_engine/test/cues_test.dart` with fixed seeds: gaps within `cue_every_s`; source order `cue_pool` → `drill.combos` → `drill.punches` → none; no call starts in the last 2 s; a call within 1.5 s of a timed cue or a phase signal is dropped; timed cues at `at_s`; `cues = beeps` or `silent` → no speech; a segment shorter than the minimum gap → no call; 180 s with 4–7 s gives 25–45 calls (SC-005)
 - [X] T047 [US3] Implement `buildCues(item, seed, stance)` in `packages/player_engine/lib/src/cues.dart` and merge cue events into `Player.events()` in `packages/player_engine/lib/src/player.dart` (make T046 pass)
-- [ ] T048 [US3] Add TTS to `app/lib/audio.dart`: preload `flutter_tts` with the app locale before Start, warm-up phrase, `speak(text)` with ducking around each phrase (research R3); skip speech when `voice_enabled = false`
-- [ ] T049 [US3] Add a settings screen `app/lib/screens/settings_screen.dart`: stance (orthodox/southpaw), voice on/off, keep screen on; the controller reads stance at each segment start (edge case: stance change during pause)
+- [X] T048 [US3] Add TTS to `app/lib/audio.dart`: preload `flutter_tts` with the app locale before Start, warm-up phrase, `speak(text)` with ducking around each phrase (research R3); skip speech when `voice_enabled = false`
+- [X] T049 [US3] Add a settings screen `app/lib/screens/settings_screen.dart`: stance (orthodox/southpaw), voice on/off, keep screen on; the controller reads stance at each segment start (edge case: stance change during pause)
 - [ ] T050 [US3] Run quickstart Q5 and Q6 on both phones and record the results in `specs/001-workout-player/quickstart.md`
 
 ---
@@ -149,7 +149,7 @@ stop and report (plan.md Risks).
 - [X] T053 [US4] Implement snapshot save, the resume offer and resume in `app/lib/player_controller.dart` and a resume dialog in `app/lib/screens/home_screen.dart` (make T052 pass; FR-023)
 - [X] T054 [US4] Add controls in `app/lib/screens/player_screen.dart`: pause/resume, skip, restart segment, stop with a confirmation (FR-019)
 - [X] T055 [US4] Add the touch lock in `app/lib/screens/player_screen.dart`: locked by default during a workout; a 1 s long press on the lock icon unlocks the controls for 5 s (FR-024, research R12)
-- [ ] T056 [US4] Pause on audio interruption start, no auto-resume (FR-022, research R6) in `app/lib/player_controller.dart`; keep the workout running and route sound to the speaker when headphones disconnect
+- [X] T056 [US4] Pause on audio interruption start, no auto-resume (FR-022, research R6) in `app/lib/player_controller.dart`; keep the workout running and route sound to the speaker when headphones disconnect
 - [X] T057 [US4] Keep the screen on with `wakelock_plus` while a workout runs and `keep_screen_on = true` (FR-025) in `app/lib/player_controller.dart`
 - [ ] T058 [US4] Warn before Start when the phone is in silent mode (iOS ring switch: show a hint; Android: check ringer mode) in `app/lib/screens/player_screen.dart`
 - [ ] T059 [US4] Run quickstart Q7, Q8, Q9 on both phones and record the results in `specs/001-workout-player/quickstart.md`
@@ -173,11 +173,11 @@ stop and report (plan.md Risks).
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T066 [P] Move every UI string of `app/lib/screens/*.dart` to `app/lib/l10n/app_en.arb`; verify no hard-coded user-visible string remains (FR-018)
-- [ ] T067 [P] Add basic accessibility: semantic labels on controls, minimum touch target 48 dp, text scale up to 1.5× on the player screen in `app/lib/screens/*.dart`
+- [X] T066 [P] Move every UI string of `app/lib/screens/*.dart` to `app/lib/l10n/app_en.arb`; verify no hard-coded user-visible string remains (FR-018)
+- [X] T067 [P] Add basic accessibility: semantic labels on controls, minimum touch target 48 dp, text scale up to 1.5× on the player screen in `app/lib/screens/*.dart`
 - [ ] T068 Run quickstart Q12 (2-hour drift < 0.5 s) and Q13 (battery < 10%/h) on both phones and record the results
-- [ ] T069 Run `dart test` in `packages/player_engine`, `flutter test` and `flutter analyze` in `app`; fix all failures and warnings
-- [ ] T070 Update `README.md` with run, test and release-build commands; tick the done items in `specs/001-workout-player/checklists/requirements.md` notes
+- [X] T069 Run `dart test` in `packages/player_engine`, `flutter test` and `flutter analyze` in `app`; fix all failures and warnings
+- [X] T070 Update `README.md` with run, test and release-build commands; tick the done items in `specs/001-workout-player/checklists/requirements.md` notes
 - [ ] T071 Start SC-004: the developer logs 10 real sessions; record any lost session as a bug in `specs/001-workout-player/quickstart.md` (Results table)
 
 ---

@@ -1,0 +1,260 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: "1-2"
+  category: combinations
+  name: Jab, cross
+  aliases: [one two]
+  summary: The basic two-punch combination. The jab opens the way for the cross.
+  steps:
+    - Throw the jab with the {lead} hand.
+    - As the jab returns, turn the {rear} hip and foot and throw the cross.
+    - Bring the {rear} hand back to the chin and reset your stance.
+  mistakes:
+    - Throwing the cross before the hip turns.
+    - Dropping the {lead} hand when the cross goes out.
+    - Leaning past the front foot on the cross.
+  tokens: ["1", "2"]
+
+- token: "1-1-2"
+  category: combinations
+  name: Double jab, cross
+  summary: Two jabs close the distance and hide the cross.
+  steps:
+    - Throw the first jab.
+    - Bring the hand back part of the way and jab again. Add a small step if you need range.
+    - Throw the cross while the second jab returns.
+    - Reset your stance with both hands up.
+  mistakes:
+    - Making both jabs slow and equal.
+    - Dropping the {lead} hand between the jabs.
+    - Reaching for the cross when you are too far away.
+  tokens: ["1", "1", "2"]
+
+- token: "1-2-3"
+  category: combinations
+  name: Jab, cross, lead hook
+  summary: Two straight punches and then a hook around the guard.
+  steps:
+    - Throw the jab and the cross.
+    - The cross leaves your weight forward and your hips turned. Turn them back to drive the {lead} hook.
+    - Return the {lead} hand to the chin and reset.
+  mistakes:
+    - Winding up the hook by pulling the {lead} hand back.
+    - Dropping the {rear} hand during the hook.
+    - Throwing the hook with the arm only.
+  tokens: ["1", "2", "3"]
+
+- token: "1-2-3-2"
+  category: combinations
+  name: Jab, cross, lead hook, cross
+  summary: A four-punch combination that alternates hands.
+  steps:
+    - Throw the jab and the cross.
+    - Turn back and throw the {lead} hook.
+    - Use the turn from the hook to load the {rear} hip. Throw the cross.
+    - Bring both hands to the chin and move.
+  mistakes:
+    - Rushing the punches and losing balance.
+    - Letting the punches get wider as you go.
+    - Standing still in front of the target after the last cross.
+  tokens: ["1", "2", "3", "2"]
+
+- token: "1-6-3-2"
+  category: combinations
+  name: Jab, rear uppercut, lead hook, cross
+  summary: Straight, up, around and straight again, to move the guard.
+  steps:
+    - Throw the jab from a close mid range.
+    - Bend the knees a little and drive the {rear} uppercut up the middle.
+    - Turn into the {lead} hook.
+    - Finish with the cross and bring the hands home.
+  mistakes:
+    - Dropping the {rear} hand low before the uppercut.
+    - Throwing the uppercut from long range.
+    - Standing up tall during the uppercut.
+  tokens: ["1", "6", "3", "2"]
+
+- token: "5-2"
+  category: combinations
+  name: Lead uppercut, cross
+  summary: A close-range pair. The uppercut lifts the chin for the cross.
+  steps:
+    - Start at close range with the knees soft.
+    - Dip a little to the {lead} side and drive the {lead} uppercut up with your legs.
+    - Turn the {rear} hip and throw the cross.
+    - Return both hands to the chin.
+  mistakes:
+    - Dropping the {lead} hand far down before the uppercut.
+    - Leaning back as the uppercut rises.
+    - Using it from long range.
+  tokens: ["5", "2"]
+
+- token: "1b-2"
+  category: combinations
+  name: Body jab, cross
+  summary: A jab to the body draws the guard down. The cross goes to the head.
+  steps:
+    - Bend the knees to lower your level. Jab to the body.
+    - Keep your eyes on the target and the {rear} hand at the chin.
+    - Come up as you turn the hip and throw the cross to the head.
+  mistakes:
+    - Bending at the waist to reach the body.
+    - Dropping the {rear} hand during the body jab.
+    - Staying low and throwing the cross upward without hip turn.
+  tokens: ["1b", "2"]
+
+- token: "3b-3"
+  category: combinations
+  name: Lead hook to body, lead hook to head
+  summary: The same hand hits low and then high.
+  steps:
+    - Bend the knees and shift your weight a little to the {lead} side.
+    - Hook to the body with the {lead} hand.
+    - Bring the hand back close to you and keep your weight loaded.
+    - Rise a little and hook to the head.
+    - Return the hand to the chin.
+  mistakes:
+    - Dropping the hand without bending the knees.
+    - Swinging the second hook wide.
+    - Leaving the {rear} hand away from the chin.
+  tokens: ["3b", "3"]
+
+- token: "step_jab-2"
+  category: combinations
+  name: Step jab, cross
+  summary: Close the distance with the jab and follow with the cross.
+  steps:
+    - Start just out of range.
+    - Step in with the {lead} foot and jab as it lands.
+    - Bring the {rear} foot up to restore your stance as you turn into the cross.
+  mistakes:
+    - Stepping first and punching after.
+    - Leaving the {rear} foot behind, so the stance is too long.
+    - Falling forward over the front knee on the cross.
+  tokens: ["step_jab", "2"]
+
+- token: "feint_jab-2"
+  category: combinations
+  name: Jab feint, cross
+  summary: A false jab draws a reaction and the cross uses the opening.
+  steps:
+    - Show a short, sharp start of the jab.
+    - Watch what the opponent does with the hands.
+    - Throw the cross at once into the opening.
+    - Return the hand and reset.
+  mistakes:
+    - Making the feint so small that nobody sees it.
+    - Waiting too long between the feint and the cross.
+    - Pulling the {lead} hand back wide after the feint.
+  tokens: ["feint_jab", "2"]
+
+- token: "slip_rear-2-3"
+  category: combinations
+  name: Slip, cross, lead hook
+  summary: Slip outside a jab to the {rear} side and counter.
+  steps:
+    - As the jab comes, slip to the {rear} side.
+    - Your weight is now loaded on the {rear} leg. Turn the hip and throw the cross.
+    - Follow with the {lead} hook.
+    - Return the hands to the chin and move out.
+  mistakes:
+    - Slipping too far to punch back.
+    - Dropping the hands during the slip.
+    - Waiting at the end of the slip before you counter.
+  safety:
+    - Drill with a partner at low speed first.
+  tokens: ["slip_rear", "2", "3"]
+
+- token: "slip_lead-3-2"
+  category: combinations
+  name: Slip, lead hook, cross
+  summary: Slip outside a cross to the {lead} side and counter.
+  steps:
+    - As the cross comes, slip to the {lead} side.
+    - Your weight is now on the {lead} leg. Turn the hip to throw the {lead} hook.
+    - Follow with the cross.
+    - Reset with your hands up.
+  mistakes:
+    - Bending at the waist in the slip.
+    - Pulling the hand back before the hook.
+    - Looking down while you slip.
+  safety:
+    - Drill with a partner at low speed first.
+  tokens: ["slip_lead", "3", "2"]
+
+- token: "1-2-roll_rear-2"
+  category: combinations
+  name: Jab, cross, roll, cross
+  summary: Punch, roll under the hook that answers, and punch again.
+  steps:
+    - Throw the jab and the cross.
+    - As the opponent hooks with the {lead} hand, bend the knees and roll under to the {rear} side.
+    - Come up with your weight on the {rear} leg.
+    - Throw the cross and reset.
+  mistakes:
+    - Bending at the waist instead of the knees.
+    - Rolling before the cross is back.
+    - Dropping the hands in the roll.
+  safety:
+    - Practice the roll with a slow, light hook first.
+  tokens: ["1", "2", "roll_rear", "2"]
+
+- token: "pull-2"
+  category: combinations
+  name: Pull, cross
+  summary: Move just out of reach of a straight punch and answer at once.
+  steps:
+    - As the punch comes, shift your weight to the {rear} foot and pull the head back a little.
+    - Let the punch fall short.
+    - Drive off the {rear} foot and throw the cross.
+    - Return to your stance.
+  mistakes:
+    - Leaning far back from the waist.
+    - Staying back, so the counter comes late.
+    - Lifting the chin during the pull.
+  tokens: ["pull", "2"]
+
+- token: "parry_rear-1-2"
+  category: combinations
+  name: Parry, jab, cross
+  summary: Push a jab off line with the {rear} hand and answer with two straight punches.
+  steps:
+    - As the jab comes, tap it with the {rear} palm.
+    - Jab back at once while the opponent is still extended.
+    - Follow with the cross and return to guard.
+  mistakes:
+    - Reaching out to meet the jab.
+    - Swatting hard and moving the hand far from the chin.
+    - Pausing after the parry.
+  tokens: ["parry_rear", "1", "2"]
+
+- token: "1-2-3-angle_out"
+  category: combinations
+  name: Jab, cross, lead hook, angle out
+  summary: Three punches and then a diagonal exit.
+  steps:
+    - Throw the jab, the cross and the {lead} hook.
+    - Bring the hands to the chin.
+    - Step back and to the side, then slide the other foot to rebuild your stance.
+    - Look at the target again.
+  mistakes:
+    - Admiring the punches and leaving late.
+    - Stepping straight back.
+    - Crossing the feet on the exit.
+  tokens: ["1", "2", "3", "angle_out"]
+
+- token: "1-2-pivot_lead_45"
+  category: combinations
+  name: Jab, cross, pivot
+  summary: Punch and then turn off the line.
+  steps:
+    - Throw the jab and the cross.
+    - Bring the {rear} hand back to the chin.
+    - Turn on the ball of the {lead} foot and let the {rear} foot follow.
+    - Settle in your stance at the new angle.
+  mistakes:
+    - Starting the pivot before the cross is finished.
+    - Turning on a flat foot.
+    - Dropping the hands in the turn.
+  safety:
+    - Turn on the ball of the foot to protect the knee.
+  tokens: ["1", "2", "pivot_lead_45"]

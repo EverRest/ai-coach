@@ -15,9 +15,24 @@
   "phasePrep": "GET READY",
   "phaseDone": "DONE",
   "repCounter": "{rep} / {count}",
-  "@repCounter": { "placeholders": { "rep": { "type": "int" }, "count": { "type": "int" } } },
+  "@repCounter": {
+    "placeholders": {
+      "rep": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nextUp": "Next: {what}",
-  "@nextUp": { "placeholders": { "what": { "type": "String" } } },
+  "@nextUp": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "pause": "Pause",
   "resume": "Resume",
   "skip": "Skip",
@@ -39,13 +54,28 @@
   "levelIntermediate": "Intermediate",
   "levelAdvanced": "Advanced",
   "invalidWorkout": "This workout is not valid: {problem}",
-  "@invalidWorkout": { "placeholders": { "problem": { "type": "String" } } },
+  "@invalidWorkout": {
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
   "tips": "Tips",
   "blocks": "Blocks",
   "summary": "Summary",
   "sessionTime": "Time",
   "roundsOf": "{done} of {total}",
-  "@roundsOf": { "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } } },
+  "@roundsOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "skippedCount": "Skipped",
   "effort": "Effort",
   "notSet": "Not set",
@@ -56,7 +86,144 @@
   "noSessions": "No sessions yet.",
   "resumeTitle": "Resume the workout?",
   "resumeBody": "{title} was interrupted. It continues at the start of the segment.",
-  "@resumeBody": { "placeholders": { "title": { "type": "String" } } },
+  "@resumeBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "discard": "Discard",
-  "holdToUnlock": "Hold to unlock"
+  "holdToUnlock": "Hold to unlock",
+  "settings": "Settings",
+  "stance": "Stance",
+  "orthodox": "Orthodox",
+  "southpaw": "Southpaw",
+  "voiceCues": "Voice cues",
+  "keepScreenOn": "Keep the screen on",
+  "library": "Library",
+  "categoryStance": "Stance and guard",
+  "categoryPunches": "Punches",
+  "categoryDefense": "Defense",
+  "categoryFootwork": "Footwork",
+  "categoryPivotsShifts": "Pivots and shifts",
+  "categoryFeints": "Feints",
+  "categoryCombinations": "Combinations",
+  "sectionSteps": "Steps",
+  "sectionFeel": "What you feel",
+  "sectionMistakes": "Common mistakes",
+  "sectionNuances": "Nuances",
+  "sectionSelfCheck": "Self-check",
+  "sectionSafety": "Safety",
+  "sectionVariants": "Variants",
+  "sectionRelated": "Related combinations",
+  "sectionTokens": "Moves",
+  "slowMotion": "Slow motion",
+  "angleFront": "Front",
+  "angleSide": "Side",
+  "trainThis": "Train this",
+  "searchLibrary": "Search moves",
+  "noResults": "No moves found",
+  "masteryLearning": "Learning",
+  "masteryStable": "Stable",
+  "masteryMastered": "Mastered",
+  "masteryNone": "Not set",
+  "masteryTitle": "Mastery",
+  "masteredCount": "{done} / {total} mastered",
+  "@masteredCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trainTitle": "Train",
+  "trainRound1": "Round 1: slow",
+  "trainRound2": "Round 2: combinations",
+  "trainRound3": "Round 3: free",
+  "chooseProgram": "Choose a program",
+  "weekOf": "Week {week} of {count}",
+  "@weekOf": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restDay": "Rest day",
+  "doneToday": "Done today",
+  "weekDone": "Week complete",
+  "missedWorkout": "Missed: {title}",
+  "@missedWorkout": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "changeProgram": "Change program",
+  "reviewWeek": "Review week",
+  "finishWeek": "Finish week",
+  "repeatWeek": "Repeat week",
+  "continueAnyway": "Continue anyway",
+  "startWeek": "Start week {week}",
+  "@startWeek": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "finishProgram": "Finish program",
+  "programComplete": "Program complete",
+  "criteriaTitle": "Can you do this now?",
+  "catalog": "Catalog",
+  "programs": "Programs",
+  "filterLevel": "Level",
+  "filterGoal": "Goal",
+  "filterStyle": "Style",
+  "filterEquipment": "Equipment",
+  "filterDuration": "Session",
+  "filterSessions": "Per week",
+  "filterAny": "Any",
+  "upToMinutes": "up to {minutes} min",
+  "@upToMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "perWeek": "{count} per week",
+  "@perWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setCurrent": "Set as current",
+  "currentProgram": "Current program",
+  "weekTitle": "Week {week}",
+  "@weekTitle": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "noPrograms": "No programs match these filters",
+  "setupTitle": "Set up your training",
+  "setupEquipment": "What do you have?",
+  "setupSessions": "Sessions per week",
+  "setupStyle": "Style",
+  "showPrograms": "Show programs",
+  "suggested": "Suggested for you",
+  "trainingSetup": "Training setup"
 }

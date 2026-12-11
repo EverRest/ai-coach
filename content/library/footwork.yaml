@@ -1,0 +1,256 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: step_fwd
+  category: footwork
+  name: Step forward
+  aliases: [step in, advance]
+  summary: Move forward with the {lead} foot first, then bring the {rear} foot to follow.
+  steps:
+    - Start in your stance on the balls of the feet.
+    - Push with the {rear} foot and slide the {lead} foot forward a short way.
+    - Bring the {rear} foot forward the same distance.
+    - Keep the stance width the same. Hold the hands up.
+  feel:
+    - The feet slide close to the floor and never cross.
+  mistakes:
+    - Stepping so far that the stance becomes too wide.
+    - Crossing the feet.
+    - Lifting the feet high and hopping.
+  self_check:
+    - After the step, your feet are shoulder-width apart again.
+  variants: [step_back, double_step]
+
+- token: step_back
+  category: footwork
+  name: Step back
+  aliases: [retreat]
+  summary: Move backward with the {rear} foot first, then bring the {lead} foot to follow.
+  steps:
+    - Start in your stance on the balls of the feet.
+    - Push with the {lead} foot and slide the {rear} foot back a short way.
+    - Bring the {lead} foot back the same distance.
+    - Keep the hands up and the eyes on the target.
+  feel:
+    - The move is smooth. You never lean back.
+  mistakes:
+    - Taking big steps and breaking the stance.
+    - Leaning back with the upper body.
+    - Dropping the hands.
+  self_check:
+    - You can stop at any moment and throw a punch with balance.
+  variants: [step_fwd]
+
+- token: step_lead_side
+  category: footwork
+  name: Step to lead side
+  summary: Move sideways toward your {lead} side. The {lead} foot goes first.
+  steps:
+    - Start in your stance.
+    - Push with the {rear} foot and step the {lead} foot sideways.
+    - Slide the {rear} foot the same distance.
+    - Keep the stance width and the hands up.
+  feel:
+    - The feet move like a slide. The hips stay level.
+  mistakes:
+    - Crossing the {rear} foot over the {lead} foot.
+    - Hopping and lifting the feet high.
+    - Taking a step that is too wide.
+  self_check:
+    - After the step, the feet are shoulder-width apart again.
+  variants: [step_rear_side, circle_lead]
+
+- token: step_rear_side
+  category: footwork
+  name: Step to rear side
+  summary: Move sideways toward your {rear} side. The {rear} foot goes first.
+  steps:
+    - Start in your stance.
+    - Push with the {lead} foot and step the {rear} foot sideways.
+    - Slide the {lead} foot the same distance.
+    - Keep the stance width and the hands up.
+  feel:
+    - The feet slide. The upper body stays steady.
+  mistakes:
+    - Crossing the feet.
+    - Hopping.
+    - Taking a step that is too wide.
+  self_check:
+    - After the step, the feet are shoulder-width apart again.
+  variants: [step_lead_side, circle_rear]
+
+- token: double_step
+  category: footwork
+  name: Double step
+  summary: Two short steps in a row to close the distance fast.
+  steps:
+    - Start in your stance.
+    - Take a short step forward and follow it with the other foot.
+    - Without stopping, take a second short step the same way.
+    - Hold the hands up. Be ready to punch on the last step.
+  feel:
+    - It is one smooth move, with two beats.
+  mistakes:
+    - Taking big steps and breaking the stance.
+    - Standing up tall.
+    - Stopping between the steps.
+  self_check:
+    - You end balanced and in range.
+  variants: [step_fwd, push_step]
+
+- token: push_step
+  category: footwork
+  name: Push step
+  aliases: [push-off step]
+  summary: A fast step that starts with a strong push from the {rear} foot.
+  steps:
+    - Start in your stance on the balls of the feet.
+    - Push hard with the {rear} foot. Let the {lead} foot slide forward.
+    - Bring the {rear} foot up so you return to your stance width.
+    - Keep the hands up and throw your punch as the {lead} foot lands.
+  feel:
+    - The push is quick, like a spring.
+  mistakes:
+    - Jumping instead of sliding.
+    - Standing up tall during the move.
+    - Landing with the feet too far apart.
+  self_check:
+    - The feet barely leave the floor.
+  variants: [step_fwd, drop_step]
+
+- token: drop_step
+  category: footwork
+  name: Drop step
+  summary: A quick step back or aside with the lead foot that drops the weight into the punch.
+  steps:
+    - Start in your stance.
+    - Move the {lead} foot back or aside in a short quick step.
+    - Let the weight drop into the {rear} leg as you throw the punch.
+    - Keep your hands up and recover your stance.
+  feel:
+    - The weight drops like a stamp. The punch adds to it.
+  mistakes:
+    - Stepping too far and losing balance.
+    - Leaning with the head.
+    - Dropping the hands.
+  nuances:
+    - Learn it slowly without a punch first.
+  self_check:
+    - After the step, you can move in any direction with no adjustment.
+  variants: [push_step]
+
+- token: circle_lead
+  category: footwork
+  name: Circle to lead side
+  summary: Move in a curve around the target toward your {lead} side.
+  steps:
+    - Start in your stance with the target in front.
+    - Step the {lead} foot sideways and slightly forward.
+    - Follow with the {rear} foot so the stance stays the same.
+    - Repeat in small steps to make a curve. Keep facing the target.
+  feel:
+    - You move around the target like a car around a corner.
+  mistakes:
+    - Turning your back toward the target.
+    - Crossing the feet.
+    - Dropping the hands as you move.
+  self_check:
+    - After each step the target is in front of you.
+  variants: [circle_rear, step_lead_side]
+
+- token: circle_rear
+  category: footwork
+  name: Circle to rear side
+  summary: Move in a curve around the target toward your {rear} side.
+  steps:
+    - Start in your stance with the target in front.
+    - Step the {rear} foot sideways and slightly forward.
+    - Follow with the {lead} foot so the stance stays the same.
+    - Repeat in small steps to make a curve. Keep facing the target.
+  feel:
+    - You keep a steady distance from the target.
+  mistakes:
+    - Turning your back toward the target.
+    - Crossing the feet.
+    - Dropping the hands as you move.
+  self_check:
+    - After each step the target is in front of you.
+  variants: [circle_lead, step_rear_side]
+
+- token: l_step
+  category: footwork
+  name: L-step
+  summary: A step forward then a step to the side that draws the shape of the letter L.
+  steps:
+    - Start in your stance.
+    - Step the {lead} foot forward a short way.
+    - Step the {rear} foot to the side and a little behind so you face the target from an angle.
+    - Keep your hands up and be ready to punch.
+  feel:
+    - You enter in a straight line and leave the line on the second step.
+  mistakes:
+    - Stopping after the forward step.
+    - Making the side step too wide.
+    - Dropping the hands.
+  self_check:
+    - After the move, you are at an angle to the target and still within range.
+  variants: [angle_out, outside_step]
+
+- token: outside_step
+  category: footwork
+  name: Step outside lead foot
+  aliases: [outside]
+  summary: Place the {lead} foot on the outside of the opponent's front foot to gain an angle.
+  steps:
+    - Start in your stance at mid range.
+    - Step the {lead} foot forward and slightly out, beside the opponent's front foot.
+    - Follow with the {rear} foot and turn the hips toward the target.
+    - Keep your hands up and throw a punch from the new angle.
+  feel:
+    - The step puts your body beside the target, not in front.
+  mistakes:
+    - Stepping on or too close to the opponent's foot without control.
+    - Stepping too wide and leaving the range.
+    - Dropping the hands.
+  nuances:
+    - Practice on a bag or a marker first, then with a partner.
+  self_check:
+    - After the step, your {lead} foot is beyond the opponent's front foot.
+  variants: [l_step, angle_out]
+
+- token: angle_out
+  category: footwork
+  name: Diagonal exit
+  summary: Step diagonally out of range after a combination.
+  steps:
+    - Finish your last punch and keep the hands up.
+    - Step back and to the side with one foot.
+    - Slide the other foot to rebuild the stance.
+    - Look at the target again and be ready to continue.
+  feel:
+    - You leave at an angle, not straight back.
+  mistakes:
+    - Stepping straight back on the line of the punches.
+    - Turning the back toward the target.
+    - Dropping the hands.
+  self_check:
+    - After the exit, you are no longer in line with the target.
+  variants: [exit, l_step]
+  related: ["1-2-3-angle_out"]
+
+- token: exit
+  category: footwork
+  name: Exit
+  summary: Leave the range after a combination. Pick any safe direction.
+  steps:
+    - Finish your last punch and bring the hands back to the chin.
+    - Choose a direction. Go back, to the side or at an angle.
+    - Step with small slides and keep the stance width.
+    - Look at the target again and reset.
+  feel:
+    - You move quickly out, then you are calm again.
+  mistakes:
+    - Staying in range after the last punch.
+    - Turning the back.
+    - Taking large steps and losing the stance.
+  self_check:
+    - After the exit, you could start a new combination at once.
+  variants: [angle_out, step_back]

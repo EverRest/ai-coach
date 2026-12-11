@@ -1,0 +1,2196 @@
+{
+ "version": 1,
+ "locale": "en",
+ "items": [
+  {
+   "token": "1-2",
+   "category": "combinations",
+   "name": "Jab, cross",
+   "aliases": [
+    "one two"
+   ],
+   "summary": "The basic two-punch combination. The jab opens the way for the cross.",
+   "steps": [
+    "Throw the jab with the {lead} hand.",
+    "As the jab returns, turn the {rear} hip and foot and throw the cross.",
+    "Bring the {rear} hand back to the chin and reset your stance."
+   ],
+   "mistakes": [
+    "Throwing the cross before the hip turns.",
+    "Dropping the {lead} hand when the cross goes out.",
+    "Leaning past the front foot on the cross."
+   ],
+   "tokens": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "token": "1-1-2",
+   "category": "combinations",
+   "name": "Double jab, cross",
+   "summary": "Two jabs close the distance and hide the cross.",
+   "steps": [
+    "Throw the first jab.",
+    "Bring the hand back part of the way and jab again. Add a small step if you need range.",
+    "Throw the cross while the second jab returns.",
+    "Reset your stance with both hands up."
+   ],
+   "mistakes": [
+    "Making both jabs slow and equal.",
+    "Dropping the {lead} hand between the jabs.",
+    "Reaching for the cross when you are too far away."
+   ],
+   "tokens": [
+    "1",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "token": "1-2-3",
+   "category": "combinations",
+   "name": "Jab, cross, lead hook",
+   "summary": "Two straight punches and then a hook around the guard.",
+   "steps": [
+    "Throw the jab and the cross.",
+    "The cross leaves your weight forward and your hips turned. Turn them back to drive the {lead} hook.",
+    "Return the {lead} hand to the chin and reset."
+   ],
+   "mistakes": [
+    "Winding up the hook by pulling the {lead} hand back.",
+    "Dropping the {rear} hand during the hook.",
+    "Throwing the hook with the arm only."
+   ],
+   "tokens": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "token": "1-2-3-2",
+   "category": "combinations",
+   "name": "Jab, cross, lead hook, cross",
+   "summary": "A four-punch combination that alternates hands.",
+   "steps": [
+    "Throw the jab and the cross.",
+    "Turn back and throw the {lead} hook.",
+    "Use the turn from the hook to load the {rear} hip. Throw the cross.",
+    "Bring both hands to the chin and move."
+   ],
+   "mistakes": [
+    "Rushing the punches and losing balance.",
+    "Letting the punches get wider as you go.",
+    "Standing still in front of the target after the last cross."
+   ],
+   "tokens": [
+    "1",
+    "2",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "token": "1-6-3-2",
+   "category": "combinations",
+   "name": "Jab, rear uppercut, lead hook, cross",
+   "summary": "Straight, up, around and straight again, to move the guard.",
+   "steps": [
+    "Throw the jab from a close mid range.",
+    "Bend the knees a little and drive the {rear} uppercut up the middle.",
+    "Turn into the {lead} hook.",
+    "Finish with the cross and bring the hands home."
+   ],
+   "mistakes": [
+    "Dropping the {rear} hand low before the uppercut.",
+    "Throwing the uppercut from long range.",
+    "Standing up tall during the uppercut."
+   ],
+   "tokens": [
+    "1",
+    "6",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "token": "5-2",
+   "category": "combinations",
+   "name": "Lead uppercut, cross",
+   "summary": "A close-range pair. The uppercut lifts the chin for the cross.",
+   "steps": [
+    "Start at close range with the knees soft.",
+    "Dip a little to the {lead} side and drive the {lead} uppercut up with your legs.",
+    "Turn the {rear} hip and throw the cross.",
+    "Return both hands to the chin."
+   ],
+   "mistakes": [
+    "Dropping the {lead} hand far down before the uppercut.",
+    "Leaning back as the uppercut rises.",
+    "Using it from long range."
+   ],
+   "tokens": [
+    "5",
+    "2"
+   ]
+  },
+  {
+   "token": "1b-2",
+   "category": "combinations",
+   "name": "Body jab, cross",
+   "summary": "A jab to the body draws the guard down. The cross goes to the head.",
+   "steps": [
+    "Bend the knees to lower your level. Jab to the body.",
+    "Keep your eyes on the target and the {rear} hand at the chin.",
+    "Come up as you turn the hip and throw the cross to the head."
+   ],
+   "mistakes": [
+    "Bending at the waist to reach the body.",
+    "Dropping the {rear} hand during the body jab.",
+    "Staying low and throwing the cross upward without hip turn."
+   ],
+   "tokens": [
+    "1b",
+    "2"
+   ]
+  },
+  {
+   "token": "3b-3",
+   "category": "combinations",
+   "name": "Lead hook to body, lead hook to head",
+   "summary": "The same hand hits low and then high.",
+   "steps": [
+    "Bend the knees and shift your weight a little to the {lead} side.",
+    "Hook to the body with the {lead} hand.",
+    "Bring the hand back close to you and keep your weight loaded.",
+    "Rise a little and hook to the head.",
+    "Return the hand to the chin."
+   ],
+   "mistakes": [
+    "Dropping the hand without bending the knees.",
+    "Swinging the second hook wide.",
+    "Leaving the {rear} hand away from the chin."
+   ],
+   "tokens": [
+    "3b",
+    "3"
+   ]
+  },
+  {
+   "token": "step_jab-2",
+   "category": "combinations",
+   "name": "Step jab, cross",
+   "summary": "Close the distance with the jab and follow with the cross.",
+   "steps": [
+    "Start just out of range.",
+    "Step in with the {lead} foot and jab as it lands.",
+    "Bring the {rear} foot up to restore your stance as you turn into the cross."
+   ],
+   "mistakes": [
+    "Stepping first and punching after.",
+    "Leaving the {rear} foot behind, so the stance is too long.",
+    "Falling forward over the front knee on the cross."
+   ],
+   "tokens": [
+    "step_jab",
+    "2"
+   ]
+  },
+  {
+   "token": "feint_jab-2",
+   "category": "combinations",
+   "name": "Jab feint, cross",
+   "summary": "A false jab draws a reaction and the cross uses the opening.",
+   "steps": [
+    "Show a short, sharp start of the jab.",
+    "Watch what the opponent does with the hands.",
+    "Throw the cross at once into the opening.",
+    "Return the hand and reset."
+   ],
+   "mistakes": [
+    "Making the feint so small that nobody sees it.",
+    "Waiting too long between the feint and the cross.",
+    "Pulling the {lead} hand back wide after the feint."
+   ],
+   "tokens": [
+    "feint_jab",
+    "2"
+   ]
+  },
+  {
+   "token": "slip_rear-2-3",
+   "category": "combinations",
+   "name": "Slip, cross, lead hook",
+   "summary": "Slip outside a jab to the {rear} side and counter.",
+   "steps": [
+    "As the jab comes, slip to the {rear} side.",
+    "Your weight is now loaded on the {rear} leg. Turn the hip and throw the cross.",
+    "Follow with the {lead} hook.",
+    "Return the hands to the chin and move out."
+   ],
+   "mistakes": [
+    "Slipping too far to punch back.",
+    "Dropping the hands during the slip.",
+    "Waiting at the end of the slip before you counter."
+   ],
+   "safety": [
+    "Drill with a partner at low speed first."
+   ],
+   "tokens": [
+    "slip_rear",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "token": "slip_lead-3-2",
+   "category": "combinations",
+   "name": "Slip, lead hook, cross",
+   "summary": "Slip outside a cross to the {lead} side and counter.",
+   "steps": [
+    "As the cross comes, slip to the {lead} side.",
+    "Your weight is now on the {lead} leg. Turn the hip to throw the {lead} hook.",
+    "Follow with the cross.",
+    "Reset with your hands up."
+   ],
+   "mistakes": [
+    "Bending at the waist in the slip.",
+    "Pulling the hand back before the hook.",
+    "Looking down while you slip."
+   ],
+   "safety": [
+    "Drill with a partner at low speed first."
+   ],
+   "tokens": [
+    "slip_lead",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "token": "1-2-roll_rear-2",
+   "category": "combinations",
+   "name": "Jab, cross, roll, cross",
+   "summary": "Punch, roll under the hook that answers, and punch again.",
+   "steps": [
+    "Throw the jab and the cross.",
+    "As the opponent hooks with the {lead} hand, bend the knees and roll under to the {rear} side.",
+    "Come up with your weight on the {rear} leg.",
+    "Throw the cross and reset."
+   ],
+   "mistakes": [
+    "Bending at the waist instead of the knees.",
+    "Rolling before the cross is back.",
+    "Dropping the hands in the roll."
+   ],
+   "safety": [
+    "Practice the roll with a slow, light hook first."
+   ],
+   "tokens": [
+    "1",
+    "2",
+    "roll_rear",
+    "2"
+   ]
+  },
+  {
+   "token": "pull-2",
+   "category": "combinations",
+   "name": "Pull, cross",
+   "summary": "Move just out of reach of a straight punch and answer at once.",
+   "steps": [
+    "As the punch comes, shift your weight to the {rear} foot and pull the head back a little.",
+    "Let the punch fall short.",
+    "Drive off the {rear} foot and throw the cross.",
+    "Return to your stance."
+   ],
+   "mistakes": [
+    "Leaning far back from the waist.",
+    "Staying back, so the counter comes late.",
+    "Lifting the chin during the pull."
+   ],
+   "tokens": [
+    "pull",
+    "2"
+   ]
+  },
+  {
+   "token": "parry_rear-1-2",
+   "category": "combinations",
+   "name": "Parry, jab, cross",
+   "summary": "Push a jab off line with the {rear} hand and answer with two straight punches.",
+   "steps": [
+    "As the jab comes, tap it with the {rear} palm.",
+    "Jab back at once while the opponent is still extended.",
+    "Follow with the cross and return to guard."
+   ],
+   "mistakes": [
+    "Reaching out to meet the jab.",
+    "Swatting hard and moving the hand far from the chin.",
+    "Pausing after the parry."
+   ],
+   "tokens": [
+    "parry_rear",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "token": "1-2-3-angle_out",
+   "category": "combinations",
+   "name": "Jab, cross, lead hook, angle out",
+   "summary": "Three punches and then a diagonal exit.",
+   "steps": [
+    "Throw the jab, the cross and the {lead} hook.",
+    "Bring the hands to the chin.",
+    "Step back and to the side, then slide the other foot to rebuild your stance.",
+    "Look at the target again."
+   ],
+   "mistakes": [
+    "Admiring the punches and leaving late.",
+    "Stepping straight back.",
+    "Crossing the feet on the exit."
+   ],
+   "tokens": [
+    "1",
+    "2",
+    "3",
+    "angle_out"
+   ]
+  },
+  {
+   "token": "1-2-pivot_lead_45",
+   "category": "combinations",
+   "name": "Jab, cross, pivot",
+   "summary": "Punch and then turn off the line.",
+   "steps": [
+    "Throw the jab and the cross.",
+    "Bring the {rear} hand back to the chin.",
+    "Turn on the ball of the {lead} foot and let the {rear} foot follow.",
+    "Settle in your stance at the new angle."
+   ],
+   "mistakes": [
+    "Starting the pivot before the cross is finished.",
+    "Turning on a flat foot.",
+    "Dropping the hands in the turn."
+   ],
+   "safety": [
+    "Turn on the ball of the foot to protect the knee."
+   ],
+   "tokens": [
+    "1",
+    "2",
+    "pivot_lead_45"
+   ]
+  },
+  {
+   "token": "slip_lead",
+   "category": "defense",
+   "name": "Slip to lead side",
+   "aliases": [
+    "slip left",
+    "slip lead"
+   ],
+   "summary": "Move the head a few centimeters to the {lead} side so a straight punch passes.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees slightly and turn the shoulders a little to the {lead} side.",
+    "Move the head off the line of the punch. Keep your eyes on the target.",
+    "Return to the center. Counter if the chance is there."
+   ],
+   "feel": [
+    "The head moves a small distance, but the body stays ready."
+   ],
+   "mistakes": [
+    "Moving the head only, with the body upright.",
+    "Moving too far and losing the stance.",
+    "Closing the eyes or looking down.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "A partner's light jab passes beside the head. You can still see the partner."
+   ],
+   "variants": [
+    "slip_rear",
+    "duck"
+   ],
+   "related": [
+    "slip_lead-3-2"
+   ]
+  },
+  {
+   "token": "slip_rear",
+   "category": "defense",
+   "name": "Slip to rear side",
+   "aliases": [
+    "slip right",
+    "slip rear"
+   ],
+   "summary": "Move the head a few centimeters to the {rear} side so a straight punch passes.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees slightly and turn the shoulders a little to the {rear} side.",
+    "Move the head off the line of the punch. Keep your eyes on the target.",
+    "Return to the center and counter if you can."
+   ],
+   "feel": [
+    "The move is small and quick."
+   ],
+   "mistakes": [
+    "Leaning with the head and keeping the legs straight.",
+    "Moving too far and losing balance.",
+    "Looking away from the partner.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "You return to the center with no extra step."
+   ],
+   "variants": [
+    "slip_lead",
+    "duck"
+   ],
+   "related": [
+    "slip_rear-2-3"
+   ]
+  },
+  {
+   "token": "duck",
+   "category": "defense",
+   "name": "Duck",
+   "summary": "Bend the knees to lower the head under a punch.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees and lower the whole body. Keep the back straight.",
+    "Keep your eyes on the target.",
+    "Rise back to the stance, with a punch if you can."
+   ],
+   "feel": [
+    "You sink with the legs, like sitting back into a chair."
+   ],
+   "mistakes": [
+    "Bending at the waist and dropping the head.",
+    "Looking at the floor.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "The head moves straight down and your back stays upright."
+   ],
+   "safety": [
+    "Do not duck deeply with a rounded back. Keep the movement shallow."
+   ],
+   "variants": [
+    "roll_lead",
+    "roll_rear"
+   ]
+  },
+  {
+   "token": "roll_lead",
+   "category": "defense",
+   "name": "Roll under to lead side",
+   "aliases": [
+    "roll left under",
+    "bob and weave lead"
+   ],
+   "summary": "Duck and move the head in a U-shape under a hook, ending on the {lead} side.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees and move the head forward and down, then toward the {lead} side.",
+    "Let the body turn with the head. Keep the hands up.",
+    "Come up on the {lead} side, ready to counter."
+   ],
+   "feel": [
+    "The head draws a smooth \"U\" shape."
+   ],
+   "mistakes": [
+    "Rolling toward the punch instead of under it.",
+    "Bending at the waist.",
+    "Standing up too early."
+   ],
+   "self_check": [
+    "The head passes below the level of a partner's shoulder, with your eyes on the target."
+   ],
+   "safety": [
+    "Keep the move shallow while you learn it."
+   ],
+   "variants": [
+    "roll_rear",
+    "duck"
+   ]
+  },
+  {
+   "token": "roll_rear",
+   "category": "defense",
+   "name": "Roll under to rear side",
+   "aliases": [
+    "roll right under",
+    "bob and weave rear"
+   ],
+   "summary": "Duck and move the head in a U-shape under a hook, ending on the {rear} side.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees and move the head forward and down, then toward the {rear} side.",
+    "Let the body turn with the head. Keep the hands up.",
+    "Come up on the {rear} side, ready to counter."
+   ],
+   "feel": [
+    "The head draws a smooth \"U\" shape."
+   ],
+   "mistakes": [
+    "Rolling toward the punch instead of under it.",
+    "Bending at the waist.",
+    "Standing up too early."
+   ],
+   "self_check": [
+    "You come up with your weight balanced and the hands at the chin."
+   ],
+   "safety": [
+    "Keep the move shallow while you learn it."
+   ],
+   "variants": [
+    "roll_lead",
+    "duck"
+   ],
+   "related": [
+    "1-2-roll_rear-2"
+   ]
+  },
+  {
+   "token": "pull",
+   "category": "defense",
+   "name": "Pull back",
+   "aliases": [
+    "pull counter",
+    "lean back"
+   ],
+   "summary": "Move the head and upper body back to leave the range of a punch.",
+   "steps": [
+    "Start in your stance.",
+    "Shift the weight to the {rear} foot and move the head back a short distance.",
+    "Keep the hands up and the eyes on the target.",
+    "Return forward with a counter."
+   ],
+   "feel": [
+    "The body moves back in one piece. The feet do not leave the floor."
+   ],
+   "mistakes": [
+    "Leaning back a lot and losing balance.",
+    "Dropping the hands.",
+    "Staying back and not returning."
+   ],
+   "nuances": [
+    "A pull works best when it is small. Then the counter comes quickly."
+   ],
+   "self_check": [
+    "You can return to your stance in one beat."
+   ],
+   "variants": [
+    "weight_shift_back"
+   ],
+   "related": [
+    "pull-2"
+   ]
+  },
+  {
+   "token": "lean",
+   "category": "defense",
+   "name": "Lean to side",
+   "summary": "Bend the upper body to the side to move the head off the line of a punch.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Bend the knees a little. Tilt the upper body to the side.",
+    "Keep the eyes on the target.",
+    "Return to the center."
+   ],
+   "feel": [
+    "The ribs fold a little on one side. The hips stay under you."
+   ],
+   "mistakes": [
+    "Tilting a lot and losing balance.",
+    "Dropping the hands.",
+    "Leaning toward the next punch."
+   ],
+   "self_check": [
+    "The head moves about one glove width."
+   ],
+   "variants": [
+    "slip_lead",
+    "slip_rear"
+   ]
+  },
+  {
+   "token": "parry_lead",
+   "category": "defense",
+   "name": "Lead-hand parry",
+   "summary": "A small slap with the {lead} hand that pushes a punch off its line.",
+   "steps": [
+    "Start with the hands up.",
+    "As the punch comes, tap it with the open {lead} palm. Move only a few centimeters.",
+    "Redirect the punch to the side. Keep the elbow near your body.",
+    "Return the hand to the chin and counter."
+   ],
+   "feel": [
+    "It feels like brushing a fly away. It is a tap, not a push."
+   ],
+   "mistakes": [
+    "Reaching far out with the arm.",
+    "Pushing hard and leaving the face open.",
+    "Closing the eyes."
+   ],
+   "self_check": [
+    "After the parry, the hand returns to the chin at once."
+   ],
+   "variants": [
+    "parry_rear",
+    "catch"
+   ]
+  },
+  {
+   "token": "parry_rear",
+   "category": "defense",
+   "name": "Rear-hand parry",
+   "summary": "A small slap with the {rear} hand that pushes a punch off its line.",
+   "steps": [
+    "Start with the hands up.",
+    "As the punch comes, tap it with the open {rear} palm. Move only a few centimeters.",
+    "Redirect the punch to the side. Keep the elbow near your body.",
+    "Return the hand to the chin and counter."
+   ],
+   "feel": [
+    "It is a small tap. The {rear} elbow stays near the ribs."
+   ],
+   "mistakes": [
+    "Reaching far out with the arm.",
+    "Pushing hard and leaving the face open.",
+    "Closing the eyes."
+   ],
+   "self_check": [
+    "After the parry, the hand returns to the chin at once."
+   ],
+   "variants": [
+    "parry_lead",
+    "catch"
+   ],
+   "related": [
+    "parry_rear-1-2"
+   ]
+  },
+  {
+   "token": "catch",
+   "category": "defense",
+   "name": "Catch",
+   "summary": "Meet a punch with the glove and hold it for a moment, usually a straight punch.",
+   "steps": [
+    "Start with the hands up.",
+    "Raise the glove in front of the face as the punch arrives.",
+    "Let the punch land on the glove. Keep the elbow close to your body.",
+    "Return to guard and counter."
+   ],
+   "feel": [
+    "The glove is firm, and the arm does not move far."
+   ],
+   "mistakes": [
+    "Reaching out and letting the glove move away from the face.",
+    "Turning the head away from the punch.",
+    "Dropping the other hand."
+   ],
+   "self_check": [
+    "The glove stays in front of the face the whole time."
+   ],
+   "variants": [
+    "parry_lead",
+    "block_high"
+   ]
+  },
+  {
+   "token": "block_high",
+   "category": "defense",
+   "name": "High block",
+   "summary": "Cover the head with both gloves and forearms against a punch to the head.",
+   "steps": [
+    "Raise both gloves to the head. Press the forearms together in front of the face.",
+    "Tuck the chin and keep the elbows close.",
+    "Look over the gloves.",
+    "Move to a counter or exit when the punch ends."
+   ],
+   "feel": [
+    "The arms feel like a wall, with the elbows close to the ribs."
+   ],
+   "mistakes": [
+    "Closing the eyes.",
+    "Letting the elbows flare away from the body.",
+    "Staying in the block and not moving."
+   ],
+   "self_check": [
+    "A partner's light hook lands on the glove or forearm."
+   ],
+   "variants": [
+    "catch",
+    "shoulder_roll"
+   ]
+  },
+  {
+   "token": "block_body",
+   "category": "defense",
+   "name": "Body block",
+   "summary": "Lower the elbows to cover the ribs against a punch to the body.",
+   "steps": [
+    "From your stance, bring the elbows down and in toward the ribs.",
+    "Keep the gloves near the chin.",
+    "Rotate the body a little to turn the punch off the ribs.",
+    "Return to guard and counter."
+   ],
+   "feel": [
+    "The elbows touch the sides of the body, and the abs stay firm."
+   ],
+   "mistakes": [
+    "Dropping the gloves from the face.",
+    "Bending far forward over the elbows.",
+    "Holding the breath."
+   ],
+   "self_check": [
+    "The gloves stay near the chin and the elbows cover the ribs."
+   ],
+   "variants": [
+    "block_high"
+   ]
+  },
+  {
+   "token": "shoulder_roll",
+   "category": "defense",
+   "name": "Shoulder roll",
+   "summary": "Turn the {lead} shoulder up to take a punch, then counter as you turn back.",
+   "steps": [
+    "Take the shell position with the chin behind the {lead} shoulder.",
+    "As the punch comes, turn the torso and lift the {lead} shoulder to cover the chin.",
+    "Let the punch slide off the shoulder.",
+    "Turn back and throw a counter with the {rear} hand."
+   ],
+   "feel": [
+    "The turn is quick and small. It comes from the hips."
+   ],
+   "mistakes": [
+    "Lifting the shoulder without turning the body.",
+    "Dropping the {rear} glove from the face.",
+    "Leaning back with the head."
+   ],
+   "nuances": [
+    "Learn it slowly with a partner who throws light punches."
+   ],
+   "self_check": [
+    "The chin stays tucked and your counter comes as you turn back."
+   ],
+   "safety": [
+    "Practice at low speed until the position is steady."
+   ],
+   "variants": [
+    "shell"
+   ]
+  },
+  {
+   "token": "feint_jab",
+   "category": "feints",
+   "name": "Jab feint",
+   "summary": "Show a jab with a small move of the {lead} hand and shoulder, without throwing it fully.",
+   "steps": [
+    "Start in your stance.",
+    "Push the {lead} hand and shoulder forward a little, as if starting a jab.",
+    "Stop the move before the arm is straight. Keep the {rear} hand at the chin.",
+    "Pull back or follow with a real punch."
+   ],
+   "feel": [
+    "The move looks real, but your balance stays in the middle."
+   ],
+   "mistakes": [
+    "Moving the head so far that you cannot recover.",
+    "Dropping the {rear} hand.",
+    "Making the feint so small that nobody sees it."
+   ],
+   "self_check": [
+    "You can follow the feint with a real punch with no pause."
+   ],
+   "variants": [
+    "feint_shoulder"
+   ],
+   "related": [
+    "feint_jab-2"
+   ]
+  },
+  {
+   "token": "feint_shoulder",
+   "category": "feints",
+   "name": "Shoulder feint",
+   "summary": "A quick dip of the shoulder that looks like the start of an attack.",
+   "steps": [
+    "Start in your stance.",
+    "Dip the {lead} shoulder forward and down a little.",
+    "Return it to the center at once.",
+    "Keep the hands up and throw a punch if the opponent reacts."
+   ],
+   "feel": [
+    "The shoulder moves fast, and the feet stay in place."
+   ],
+   "mistakes": [
+    "Dropping the head with the shoulder.",
+    "Using only the arm, with no shoulder move.",
+    "Moving so far that you cannot recover."
+   ],
+   "self_check": [
+    "The chin stays tucked through the move."
+   ],
+   "variants": [
+    "feint_jab",
+    "feint_hip"
+   ]
+  },
+  {
+   "token": "feint_hip",
+   "category": "feints",
+   "name": "Hip feint",
+   "summary": "A quick turn of the hips that looks like the start of a power punch.",
+   "steps": [
+    "Start in your stance.",
+    "Turn the {rear} hip in a small, quick move, as if starting a cross.",
+    "Return the hip to the center.",
+    "Keep the hands up. Follow with a punch if the opponent reacts."
+   ],
+   "feel": [
+    "The hip moves, but the arms stay quiet."
+   ],
+   "mistakes": [
+    "Turning the hips so far that you lose balance.",
+    "Dropping the {lead} hand.",
+    "Making a big move that is slow to recover from."
+   ],
+   "self_check": [
+    "You can return to the stance in one beat."
+   ],
+   "variants": [
+    "feint_shoulder"
+   ]
+  },
+  {
+   "token": "feint_foot",
+   "category": "feints",
+   "name": "Foot stomp feint",
+   "aliases": [
+    "stomp"
+   ],
+   "summary": "A quick stamp of the {lead} foot to draw a reaction.",
+   "steps": [
+    "Start in your stance.",
+    "Lift the {lead} foot a few centimeters and put it down firmly.",
+    "Keep the upper body quiet and the hands up.",
+    "Follow with a punch or a step."
+   ],
+   "feel": [
+    "The sound and the move draw attention. The balance stays steady."
+   ],
+   "mistakes": [
+    "Lifting the foot high and losing balance.",
+    "Leaning forward during the stomp.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "You can step or punch right after the stomp."
+   ],
+   "variants": [
+    "feint_jab"
+   ]
+  },
+  {
+   "token": "feint_level",
+   "category": "feints",
+   "name": "Level-change feint",
+   "summary": "A quick dip of the knees that looks like the start of a duck or a drive.",
+   "steps": [
+    "Start in your stance.",
+    "Bend the knees and lower the body a short way.",
+    "Return to the normal height at once.",
+    "Keep the hands up. Follow with a punch if the opponent reacts."
+   ],
+   "feel": [
+    "The dip is small and quick, like a bounce."
+   ],
+   "mistakes": [
+    "Bending at the waist instead of the knees.",
+    "Dropping the hands during the dip.",
+    "Making it slow and easy to read."
+   ],
+   "self_check": [
+    "Your back stays upright during the dip."
+   ],
+   "variants": [
+    "duck"
+   ]
+  },
+  {
+   "token": "step_fwd",
+   "category": "footwork",
+   "name": "Step forward",
+   "aliases": [
+    "step in",
+    "advance"
+   ],
+   "summary": "Move forward with the {lead} foot first, then bring the {rear} foot to follow.",
+   "steps": [
+    "Start in your stance on the balls of the feet.",
+    "Push with the {rear} foot and slide the {lead} foot forward a short way.",
+    "Bring the {rear} foot forward the same distance.",
+    "Keep the stance width the same. Hold the hands up."
+   ],
+   "feel": [
+    "The feet slide close to the floor and never cross."
+   ],
+   "mistakes": [
+    "Stepping so far that the stance becomes too wide.",
+    "Crossing the feet.",
+    "Lifting the feet high and hopping."
+   ],
+   "self_check": [
+    "After the step, your feet are shoulder-width apart again."
+   ],
+   "variants": [
+    "step_back",
+    "double_step"
+   ]
+  },
+  {
+   "token": "step_back",
+   "category": "footwork",
+   "name": "Step back",
+   "aliases": [
+    "retreat"
+   ],
+   "summary": "Move backward with the {rear} foot first, then bring the {lead} foot to follow.",
+   "steps": [
+    "Start in your stance on the balls of the feet.",
+    "Push with the {lead} foot and slide the {rear} foot back a short way.",
+    "Bring the {lead} foot back the same distance.",
+    "Keep the hands up and the eyes on the target."
+   ],
+   "feel": [
+    "The move is smooth. You never lean back."
+   ],
+   "mistakes": [
+    "Taking big steps and breaking the stance.",
+    "Leaning back with the upper body.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "You can stop at any moment and throw a punch with balance."
+   ],
+   "variants": [
+    "step_fwd"
+   ]
+  },
+  {
+   "token": "step_lead_side",
+   "category": "footwork",
+   "name": "Step to lead side",
+   "summary": "Move sideways toward your {lead} side. The {lead} foot goes first.",
+   "steps": [
+    "Start in your stance.",
+    "Push with the {rear} foot and step the {lead} foot sideways.",
+    "Slide the {rear} foot the same distance.",
+    "Keep the stance width and the hands up."
+   ],
+   "feel": [
+    "The feet move like a slide. The hips stay level."
+   ],
+   "mistakes": [
+    "Crossing the {rear} foot over the {lead} foot.",
+    "Hopping and lifting the feet high.",
+    "Taking a step that is too wide."
+   ],
+   "self_check": [
+    "After the step, the feet are shoulder-width apart again."
+   ],
+   "variants": [
+    "step_rear_side",
+    "circle_lead"
+   ]
+  },
+  {
+   "token": "step_rear_side",
+   "category": "footwork",
+   "name": "Step to rear side",
+   "summary": "Move sideways toward your {rear} side. The {rear} foot goes first.",
+   "steps": [
+    "Start in your stance.",
+    "Push with the {lead} foot and step the {rear} foot sideways.",
+    "Slide the {lead} foot the same distance.",
+    "Keep the stance width and the hands up."
+   ],
+   "feel": [
+    "The feet slide. The upper body stays steady."
+   ],
+   "mistakes": [
+    "Crossing the feet.",
+    "Hopping.",
+    "Taking a step that is too wide."
+   ],
+   "self_check": [
+    "After the step, the feet are shoulder-width apart again."
+   ],
+   "variants": [
+    "step_lead_side",
+    "circle_rear"
+   ]
+  },
+  {
+   "token": "double_step",
+   "category": "footwork",
+   "name": "Double step",
+   "summary": "Two short steps in a row to close the distance fast.",
+   "steps": [
+    "Start in your stance.",
+    "Take a short step forward and follow it with the other foot.",
+    "Without stopping, take a second short step the same way.",
+    "Hold the hands up. Be ready to punch on the last step."
+   ],
+   "feel": [
+    "It is one smooth move, with two beats."
+   ],
+   "mistakes": [
+    "Taking big steps and breaking the stance.",
+    "Standing up tall.",
+    "Stopping between the steps."
+   ],
+   "self_check": [
+    "You end balanced and in range."
+   ],
+   "variants": [
+    "step_fwd",
+    "push_step"
+   ]
+  },
+  {
+   "token": "push_step",
+   "category": "footwork",
+   "name": "Push step",
+   "aliases": [
+    "push-off step"
+   ],
+   "summary": "A fast step that starts with a strong push from the {rear} foot.",
+   "steps": [
+    "Start in your stance on the balls of the feet.",
+    "Push hard with the {rear} foot. Let the {lead} foot slide forward.",
+    "Bring the {rear} foot up so you return to your stance width.",
+    "Keep the hands up and throw your punch as the {lead} foot lands."
+   ],
+   "feel": [
+    "The push is quick, like a spring."
+   ],
+   "mistakes": [
+    "Jumping instead of sliding.",
+    "Standing up tall during the move.",
+    "Landing with the feet too far apart."
+   ],
+   "self_check": [
+    "The feet barely leave the floor."
+   ],
+   "variants": [
+    "step_fwd",
+    "drop_step"
+   ]
+  },
+  {
+   "token": "drop_step",
+   "category": "footwork",
+   "name": "Drop step",
+   "summary": "A quick step back or aside with the lead foot that drops the weight into the punch.",
+   "steps": [
+    "Start in your stance.",
+    "Move the {lead} foot back or aside in a short quick step.",
+    "Let the weight drop into the {rear} leg as you throw the punch.",
+    "Keep your hands up and recover your stance."
+   ],
+   "feel": [
+    "The weight drops like a stamp. The punch adds to it."
+   ],
+   "mistakes": [
+    "Stepping too far and losing balance.",
+    "Leaning with the head.",
+    "Dropping the hands."
+   ],
+   "nuances": [
+    "Learn it slowly without a punch first."
+   ],
+   "self_check": [
+    "After the step, you can move in any direction with no adjustment."
+   ],
+   "variants": [
+    "push_step"
+   ]
+  },
+  {
+   "token": "circle_lead",
+   "category": "footwork",
+   "name": "Circle to lead side",
+   "summary": "Move in a curve around the target toward your {lead} side.",
+   "steps": [
+    "Start in your stance with the target in front.",
+    "Step the {lead} foot sideways and slightly forward.",
+    "Follow with the {rear} foot so the stance stays the same.",
+    "Repeat in small steps to make a curve. Keep facing the target."
+   ],
+   "feel": [
+    "You move around the target like a car around a corner."
+   ],
+   "mistakes": [
+    "Turning your back toward the target.",
+    "Crossing the feet.",
+    "Dropping the hands as you move."
+   ],
+   "self_check": [
+    "After each step the target is in front of you."
+   ],
+   "variants": [
+    "circle_rear",
+    "step_lead_side"
+   ]
+  },
+  {
+   "token": "circle_rear",
+   "category": "footwork",
+   "name": "Circle to rear side",
+   "summary": "Move in a curve around the target toward your {rear} side.",
+   "steps": [
+    "Start in your stance with the target in front.",
+    "Step the {rear} foot sideways and slightly forward.",
+    "Follow with the {lead} foot so the stance stays the same.",
+    "Repeat in small steps to make a curve. Keep facing the target."
+   ],
+   "feel": [
+    "You keep a steady distance from the target."
+   ],
+   "mistakes": [
+    "Turning your back toward the target.",
+    "Crossing the feet.",
+    "Dropping the hands as you move."
+   ],
+   "self_check": [
+    "After each step the target is in front of you."
+   ],
+   "variants": [
+    "circle_lead",
+    "step_rear_side"
+   ]
+  },
+  {
+   "token": "l_step",
+   "category": "footwork",
+   "name": "L-step",
+   "summary": "A step forward then a step to the side that draws the shape of the letter L.",
+   "steps": [
+    "Start in your stance.",
+    "Step the {lead} foot forward a short way.",
+    "Step the {rear} foot to the side and a little behind so you face the target from an angle.",
+    "Keep your hands up and be ready to punch."
+   ],
+   "feel": [
+    "You enter in a straight line and leave the line on the second step."
+   ],
+   "mistakes": [
+    "Stopping after the forward step.",
+    "Making the side step too wide.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "After the move, you are at an angle to the target and still within range."
+   ],
+   "variants": [
+    "angle_out",
+    "outside_step"
+   ]
+  },
+  {
+   "token": "outside_step",
+   "category": "footwork",
+   "name": "Step outside lead foot",
+   "aliases": [
+    "outside"
+   ],
+   "summary": "Place the {lead} foot on the outside of the opponent's front foot to gain an angle.",
+   "steps": [
+    "Start in your stance at mid range.",
+    "Step the {lead} foot forward and slightly out, beside the opponent's front foot.",
+    "Follow with the {rear} foot and turn the hips toward the target.",
+    "Keep your hands up and throw a punch from the new angle."
+   ],
+   "feel": [
+    "The step puts your body beside the target, not in front."
+   ],
+   "mistakes": [
+    "Stepping on or too close to the opponent's foot without control.",
+    "Stepping too wide and leaving the range.",
+    "Dropping the hands."
+   ],
+   "nuances": [
+    "Practice on a bag or a marker first, then with a partner."
+   ],
+   "self_check": [
+    "After the step, your {lead} foot is beyond the opponent's front foot."
+   ],
+   "variants": [
+    "l_step",
+    "angle_out"
+   ]
+  },
+  {
+   "token": "angle_out",
+   "category": "footwork",
+   "name": "Diagonal exit",
+   "summary": "Step diagonally out of range after a combination.",
+   "steps": [
+    "Finish your last punch and keep the hands up.",
+    "Step back and to the side with one foot.",
+    "Slide the other foot to rebuild the stance.",
+    "Look at the target again and be ready to continue."
+   ],
+   "feel": [
+    "You leave at an angle, not straight back."
+   ],
+   "mistakes": [
+    "Stepping straight back on the line of the punches.",
+    "Turning the back toward the target.",
+    "Dropping the hands."
+   ],
+   "self_check": [
+    "After the exit, you are no longer in line with the target."
+   ],
+   "variants": [
+    "exit",
+    "l_step"
+   ],
+   "related": [
+    "1-2-3-angle_out"
+   ]
+  },
+  {
+   "token": "exit",
+   "category": "footwork",
+   "name": "Exit",
+   "summary": "Leave the range after a combination. Pick any safe direction.",
+   "steps": [
+    "Finish your last punch and bring the hands back to the chin.",
+    "Choose a direction. Go back, to the side or at an angle.",
+    "Step with small slides and keep the stance width.",
+    "Look at the target again and reset."
+   ],
+   "feel": [
+    "You move quickly out, then you are calm again."
+   ],
+   "mistakes": [
+    "Staying in range after the last punch.",
+    "Turning the back.",
+    "Taking large steps and losing the stance."
+   ],
+   "self_check": [
+    "After the exit, you could start a new combination at once."
+   ],
+   "variants": [
+    "angle_out",
+    "step_back"
+   ]
+  },
+  {
+   "token": "pivot_lead_45",
+   "category": "pivots_shifts",
+   "name": "Lead-foot pivot 45°",
+   "aliases": [
+    "pivot",
+    "lead pivot"
+   ],
+   "summary": "Turn on the ball of the {lead} foot by about 45 degrees to change your angle.",
+   "steps": [
+    "Start in your stance. Put your weight on the ball of the {lead} foot.",
+    "Lift the {lead} heel a little. Turn on the ball of the foot about 45 degrees.",
+    "Let the {rear} foot step or slide to keep your stance width.",
+    "Keep the hands up and the chin down during the turn.",
+    "Stop and settle. You now face the target from a new angle."
+   ],
+   "feel": [
+    "The {lead} foot is a hinge. The body turns around it.",
+    "Your balance stays in the middle, not on one side."
+   ],
+   "mistakes": [
+    "Lifting the whole foot and stepping instead of turning.",
+    "Turning more than needed and losing your target.",
+    "Standing up tall during the turn.",
+    "Dropping the hands as you move."
+   ],
+   "nuances": [
+    "A small pivot is enough to leave the line of a straight punch.",
+    "Throw a punch from the new angle for the best result."
+   ],
+   "self_check": [
+    "Place a mark on the floor under the {lead} foot. It stays on the mark.",
+    "After the turn, your feet are still shoulder-width apart."
+   ],
+   "safety": [
+    "Turn on the ball of the foot, not on a flat foot. A flat foot twists the knee."
+   ],
+   "variants": [
+    "pivot_lead_90",
+    "pivot_rear"
+   ],
+   "related": [
+    "1-2-pivot_lead_45"
+   ]
+  },
+  {
+   "token": "pivot_lead_90",
+   "category": "pivots_shifts",
+   "name": "Lead-foot pivot 90°",
+   "aliases": [
+    "big pivot",
+    "90 degree pivot"
+   ],
+   "summary": "A larger turn on the {lead} foot that takes you to the side of the target.",
+   "steps": [
+    "Start in your stance with the weight on the ball of the {lead} foot.",
+    "Turn on the {lead} foot about 90 degrees.",
+    "Move the {rear} foot around to rebuild your stance.",
+    "Keep your hands up and your eyes on the target.",
+    "Settle and be ready to punch from the side."
+   ],
+   "feel": [
+    "The turn is quick and smooth, like closing a door."
+   ],
+   "mistakes": [
+    "Spinning too far and turning your back.",
+    "Taking the {rear} foot too wide, so the stance is too wide.",
+    "Losing the hands during the turn."
+   ],
+   "nuances": [
+    "Use it after a punch to leave the line and score from a side angle."
+   ],
+   "self_check": [
+    "After the turn, you can still hit with both hands without a step."
+   ],
+   "safety": [
+    "Keep the weight on the ball of the foot to protect the knee."
+   ],
+   "variants": [
+    "pivot_lead_45"
+   ]
+  },
+  {
+   "token": "pivot_rear",
+   "category": "pivots_shifts",
+   "name": "Rear-foot pivot",
+   "aliases": [
+    "back pivot"
+   ],
+   "summary": "Turn on the ball of the {rear} foot to change the angle toward the {lead} side.",
+   "steps": [
+    "Start in your stance with the weight on the ball of the {rear} foot.",
+    "Turn on the {rear} foot. The {lead} foot moves around it.",
+    "Keep your stance width and your balance.",
+    "Hold your hands up. Settle in the new angle."
+   ],
+   "feel": [
+    "The {rear} foot is the hinge. The front foot swings around."
+   ],
+   "mistakes": [
+    "Lifting the {rear} foot off the floor.",
+    "Letting the stance become too narrow.",
+    "Dropping the hands."
+   ],
+   "nuances": [
+    "It follows a cross when the {rear} foot already turns."
+   ],
+   "self_check": [
+    "The {rear} foot stays in the same spot on the floor."
+   ],
+   "safety": [
+    "Turn on the ball of the foot, not a flat foot."
+   ],
+   "variants": [
+    "pivot_lead_45"
+   ]
+  },
+  {
+   "token": "weight_shift_fwd",
+   "category": "pivots_shifts",
+   "name": "Weight shift forward",
+   "aliases": [
+    "shift forward"
+   ],
+   "summary": "Move your weight to the front foot without a step, to add power or reach.",
+   "steps": [
+    "Start in your stance with the weight even.",
+    "Push gently off the {rear} foot.",
+    "Move the hips forward over the {lead} foot. Keep the chest tall.",
+    "Throw your punch as the weight arrives.",
+    "Return your weight to the center."
+   ],
+   "feel": [
+    "The hips move first. The head stays level with them."
+   ],
+   "mistakes": [
+    "Leaning with the head and shoulders only.",
+    "Staying on the front foot after the move.",
+    "Lifting the {rear} heel too high."
+   ],
+   "nuances": [
+    "A small shift is enough to add reach to a jab."
+   ],
+   "self_check": [
+    "You can come back to a balanced stance with no step."
+   ],
+   "variants": [
+    "weight_shift_back"
+   ]
+  },
+  {
+   "token": "weight_shift_back",
+   "category": "pivots_shifts",
+   "name": "Weight shift back",
+   "aliases": [
+    "shift back"
+   ],
+   "summary": "Move your weight to the rear foot without a step, to leave the range of a punch.",
+   "steps": [
+    "Start in your stance.",
+    "Push the hips back over the {rear} foot.",
+    "Keep the hands up and the eyes on the target.",
+    "Come forward again with a counter or return to the center."
+   ],
+   "feel": [
+    "The head moves back a little while the feet stay in place."
+   ],
+   "mistakes": [
+    "Leaning back from the waist with the feet planted.",
+    "Dropping the hands.",
+    "Staying on the back foot and not countering."
+   ],
+   "nuances": [
+    "It pairs well with a counter as the weight returns forward."
+   ],
+   "self_check": [
+    "The {lead} foot stays light but on the floor."
+   ],
+   "variants": [
+    "weight_shift_fwd"
+   ]
+  },
+  {
+   "token": "pendulum",
+   "category": "pivots_shifts",
+   "name": "Pendulum shift",
+   "summary": "Swing the weight from the back foot to the front foot and back in one smooth rhythm.",
+   "steps": [
+    "Start in your stance.",
+    "Shift your weight back onto the {rear} foot.",
+    "Swing it forward onto the {lead} foot as you throw a punch.",
+    "Swing back to the center and repeat."
+   ],
+   "feel": [
+    "The body moves like a swing, with a steady beat."
+   ],
+   "mistakes": [
+    "Moving the head more than the hips.",
+    "Making each swing bigger than the last.",
+    "Dropping the hands during the swing."
+   ],
+   "nuances": [
+    "Use it to build rhythm and to hide the moment of the punch."
+   ],
+   "self_check": [
+    "The swing is small and the feet barely move."
+   ],
+   "variants": [
+    "weight_shift_fwd",
+    "weight_shift_back"
+   ]
+  },
+  {
+   "token": "pos_shift",
+   "category": "pivots_shifts",
+   "name": "Positional shift",
+   "aliases": [
+    "shift"
+   ],
+   "summary": "A small step to a new position that gives you a better angle.",
+   "steps": [
+    "Start in your stance.",
+    "Step with the foot nearest the new position. Let the other foot follow.",
+    "Keep your stance width the same as before.",
+    "Raise your hands and settle at the new position."
+   ],
+   "feel": [
+    "The move is short and quiet. You never cross your feet."
+   ],
+   "mistakes": [
+    "Crossing the feet.",
+    "Taking a large step and breaking the stance.",
+    "Dropping the guard to move."
+   ],
+   "nuances": [
+    "Pair it with a punch so you hit from the new angle."
+   ],
+   "self_check": [
+    "Your feet are still shoulder-width apart after the move."
+   ],
+   "variants": [
+    "pivot_lead_45"
+   ]
+  },
+  {
+   "token": "switch",
+   "category": "pivots_shifts",
+   "name": "Stance switch",
+   "summary": "Change from orthodox to southpaw, or back, by switching the feet.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Take a small hop. Move the {lead} foot back and the {rear} foot forward at the same time.",
+    "Land on the balls of both feet.",
+    "Now the old rear side is the new lead. Keep the hands up."
+   ],
+   "feel": [
+    "The hop is small. You land balanced and ready to move."
+   ],
+   "mistakes": [
+    "Hopping too high.",
+    "Landing flat and heavy.",
+    "Dropping the hands during the hop.",
+    "Landing with the feet too close or crossed."
+   ],
+   "nuances": [
+    "Practice slowly in both directions before you use it with punches.",
+    "After the switch, your {lead} and {rear} sides are swapped for the next moves."
+   ],
+   "self_check": [
+    "After the hop, you can throw a jab with the new lead hand at once."
+   ],
+   "safety": [
+    "Land on the balls of the feet to avoid a hard jolt to the knees."
+   ]
+  },
+  {
+   "token": "step_through",
+   "category": "pivots_shifts",
+   "name": "Step-through shift",
+   "summary": "Step the {rear} foot past the {lead} foot to change sides, then continue.",
+   "steps": [
+    "Start in your stance.",
+    "Step the {rear} foot forward past the {lead} foot, in a small step.",
+    "Turn the hips as you step so you face the target.",
+    "Plant the foot and settle. The old lead foot is now behind.",
+    "Keep the hands up and rebuild your stance width."
+   ],
+   "feel": [
+    "The step flows into the turn. You do not stop between them."
+   ],
+   "mistakes": [
+    "Crossing the feet and tripping.",
+    "Taking a long step and losing balance.",
+    "Dropping the hands as you step."
+   ],
+   "nuances": [
+    "Use it to change from one stance to the other while moving forward."
+   ],
+   "self_check": [
+    "After the step, you can throw a punch with no extra adjustment."
+   ],
+   "safety": [
+    "Use small steps at first. Speed comes after balance."
+   ]
+  },
+  {
+   "token": "1",
+   "category": "punches",
+   "name": "Jab",
+   "aliases": [
+    "lead straight",
+    "straight lead"
+   ],
+   "summary": "A fast straight punch with the lead hand.",
+   "steps": [
+    "Start in your stance. Keep both hands up near the chin.",
+    "Push off the rear foot a little. Let the {lead} hand travel straight to the target.",
+    "Turn the {lead} fist so the palm faces down as the arm straightens.",
+    "Raise the {lead} shoulder to cover the chin.",
+    "Return the hand along the same line. Do not drop it."
+   ],
+   "feel": [
+    "The shoulder and arm feel loose and fast, not tight.",
+    "Your weight stays balanced between both feet."
+   ],
+   "mistakes": [
+    "Pulling the hand back first (a \"wind-up\") before the punch.",
+    "Dropping the {lead} hand after the punch.",
+    "Leaning forward with the head instead of moving the hand.",
+    "Locking the elbow hard at full reach."
+   ],
+   "nuances": [
+    "A jab can be light to measure range, or sharp to hurt.",
+    "Small steps with the jab change the distance without a big move."
+   ],
+   "self_check": [
+    "Stand beside a mirror. The fist travels in a straight line and comes back to the chin.",
+    "The {rear} hand stays at the chin during the whole punch."
+   ],
+   "safety": [
+    "Keep a slight bend in the elbow at the end. Do not snap the joint into full lock."
+   ],
+   "variants": [
+    "double_jab",
+    "step_jab",
+    "power_jab"
+   ],
+   "related": [
+    "1-2",
+    "1-1-2",
+    "1-2-3",
+    "1b-2"
+   ]
+  },
+  {
+   "token": "2",
+   "category": "punches",
+   "name": "Cross",
+   "aliases": [
+    "rear straight",
+    "straight right",
+    "straight rear"
+   ],
+   "summary": "A straight power punch with the rear hand.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Push the {rear} heel into the floor. Turn the {rear} foot and hip toward the target.",
+    "Let the shoulder follow the hip. The {rear} fist travels straight from the chin.",
+    "Finish with the chin tucked behind the {lead} shoulder.",
+    "Bring the hand back to the chin and reset your stance."
+   ],
+   "feel": [
+    "The power starts from the floor and rises through the leg, hip and shoulder.",
+    "The arm is the last part to move."
+   ],
+   "mistakes": [
+    "Throwing only with the arm and keeping the hips still.",
+    "Dropping the {lead} hand when the {rear} hand goes out.",
+    "Leaning far over the front foot and losing balance.",
+    "Letting the {rear} heel stay flat, so the hip cannot turn."
+   ],
+   "nuances": [
+    "Do not over-rotate. Your chest should still point mostly at the target.",
+    "A cross works best after a jab that hides it."
+   ],
+   "self_check": [
+    "After the punch, the {rear} heel is up and the {rear} knee points to the target.",
+    "You can stop right after the punch and stay balanced."
+   ],
+   "safety": [
+    "Keep the wrist straight at impact on a bag or pads."
+   ],
+   "variants": [
+    "overhand"
+   ],
+   "related": [
+    "1-2",
+    "1-2-3-2",
+    "pull-2",
+    "feint_jab-2"
+   ]
+  },
+  {
+   "token": "3",
+   "category": "punches",
+   "name": "Lead hook",
+   "aliases": [
+    "left hook",
+    "lead hook"
+   ],
+   "summary": "A curved punch with the lead hand to the side of the target.",
+   "steps": [
+    "Start in your stance. Keep the {lead} elbow bent at about 90 degrees.",
+    "Turn the {lead} foot, knee and hip toward the target. The hip leads.",
+    "Let the elbow rise to the height of the fist. The fist stays in line with the elbow.",
+    "The arm moves as one block with the body turn.",
+    "Return the hand to the chin as you turn back."
+   ],
+   "feel": [
+    "The turn comes from the {lead} foot, like turning a door.",
+    "The arm stays firm and does not swing like a rope."
+   ],
+   "mistakes": [
+    "Swinging the arm wide with a large arc and no body turn.",
+    "Dropping the elbow below the fist.",
+    "Dropping the {rear} hand from the chin.",
+    "Stepping back or leaning away as you punch."
+   ],
+   "nuances": [
+    "Tight hooks work at close range. Wider hooks work at mid range.",
+    "Change the angle of the fist for the head or the body."
+   ],
+   "self_check": [
+    "The elbow, forearm and fist are on one level at the end.",
+    "After the punch you still see your target over the {rear} glove."
+   ],
+   "safety": [
+    "Turn the foot with the hip. Do not twist the knee with a planted foot."
+   ],
+   "variants": [
+    "check_hook",
+    "shovel_hook"
+   ],
+   "related": [
+    "1-2-3",
+    "1-2-3-2",
+    "3b-3"
+   ]
+  },
+  {
+   "token": "4",
+   "category": "punches",
+   "name": "Rear hook",
+   "aliases": [
+    "right hook",
+    "rear hook"
+   ],
+   "summary": "A curved punch with the rear hand. It is slower and stronger than the lead hook.",
+   "steps": [
+    "Start in your stance with the hands up.",
+    "Push off the {rear} foot and turn the hip and shoulder to the {lead} side.",
+    "Bring the {rear} elbow up and across. The fist stays in line with the elbow.",
+    "Keep the {lead} hand at the chin for cover.",
+    "Turn back and return the hand to the chin."
+   ],
+   "feel": [
+    "The whole body rotates as one piece.",
+    "The weight moves from the back foot toward the front foot."
+   ],
+   "mistakes": [
+    "Starting the punch from far outside the body, so it is easy to see.",
+    "Dropping the {lead} hand as you turn.",
+    "Losing balance forward after the punch."
+   ],
+   "nuances": [
+    "The rear hook is most useful as a follow-up when the opponent moves into it.",
+    "Keep the range short. A long rear hook leaves you open."
+   ],
+   "self_check": [
+    "You can throw it and return to your stance with no extra step."
+   ],
+   "safety": [
+    "Keep the rear heel turning with the hip. Do not lock the knee."
+   ]
+  },
+  {
+   "token": "5",
+   "category": "punches",
+   "name": "Lead uppercut",
+   "aliases": [
+    "left uppercut",
+    "lead upper"
+   ],
+   "summary": "A rising punch with the lead hand, thrown at close range.",
+   "steps": [
+    "Bend the knees a little. Lower the {lead} shoulder slightly.",
+    "Drive up with the legs and turn the {lead} hip.",
+    "Let the {lead} fist travel up in a short arc, palm toward you.",
+    "Keep the {rear} hand at the chin.",
+    "Return the hand to the chin and stand tall again."
+   ],
+   "feel": [
+    "The power comes from the legs lifting you, not from the arm lifting."
+   ],
+   "mistakes": [
+    "Dropping the hand far down before the punch.",
+    "Throwing it from long range where it cannot land.",
+    "Leaning back as the punch rises."
+   ],
+   "nuances": [
+    "A small dip before the punch makes it harder to read."
+   ],
+   "self_check": [
+    "The punch is short and the fist does not go lower than the belt line before the rise."
+   ],
+   "safety": [
+    "Keep the chin down so you do not stand up into a counter."
+   ],
+   "related": [
+    "5-2"
+   ]
+  },
+  {
+   "token": "6",
+   "category": "punches",
+   "name": "Rear uppercut",
+   "aliases": [
+    "right uppercut",
+    "rear upper"
+   ],
+   "summary": "A rising punch with the rear hand, thrown at close range.",
+   "steps": [
+    "Bend the knees and lower the {rear} shoulder a little.",
+    "Push off the {rear} foot and turn the hip to the {lead} side.",
+    "Let the {rear} fist rise in a short arc, palm toward you.",
+    "Keep the {lead} hand at the chin.",
+    "Return the hand to the chin and reset."
+   ],
+   "feel": [
+    "Your whole body rises with the punch."
+   ],
+   "mistakes": [
+    "Dropping the elbow far back and creating a long wind-up.",
+    "Leaning back and losing the range.",
+    "Dropping the {lead} hand from the face."
+   ],
+   "nuances": [
+    "It works well after a {lead} body shot lowers the guard."
+   ],
+   "self_check": [
+    "The fist moves up the centerline and the chin stays covered."
+   ],
+   "safety": [
+    "Do not throw at long range. You will overreach and lose balance."
+   ],
+   "related": [
+    "1-6-3-2"
+   ]
+  },
+  {
+   "token": "double_jab",
+   "category": "punches",
+   "name": "Double jab",
+   "summary": "Two jabs in a row. The second one is a little stronger or at a different level.",
+   "steps": [
+    "Throw a normal jab.",
+    "Bring the hand back only to the shoulder line, not all the way.",
+    "Throw a second jab at once, with a small step if you need range.",
+    "Return the hand to the chin."
+   ],
+   "feel": [
+    "The rhythm is \"one-two\" with the same hand."
+   ],
+   "mistakes": [
+    "The second jab is much slower than the first.",
+    "The hand drops between the two punches.",
+    "Both jabs land at the same speed with no change."
+   ],
+   "nuances": [
+    "Vary the pace. A slow first jab and a fast second one is hard to read."
+   ],
+   "self_check": [
+    "A mirror shows the hand returning to the chin line between jabs."
+   ],
+   "variants": [
+    "1"
+   ],
+   "related": [
+    "1-1-2"
+   ]
+  },
+  {
+   "token": "step_jab",
+   "category": "punches",
+   "name": "Step jab",
+   "summary": "A jab that starts with a short step forward, to close the distance.",
+   "steps": [
+    "Start in your stance.",
+    "Push with the {rear} foot and slide the {lead} foot forward a short way.",
+    "Throw the jab as the {lead} foot lands.",
+    "Bring the {rear} foot up so you return to your stance width."
+   ],
+   "feel": [
+    "The step and the punch land at the same moment."
+   ],
+   "mistakes": [
+    "Stepping first and punching after, so the step is easy to see.",
+    "Taking a large step and crossing the feet.",
+    "Standing up tall during the step."
+   ],
+   "nuances": [
+    "A small step is enough. Move the body, not just the arm."
+   ],
+   "self_check": [
+    "After the move, your feet are shoulder-width apart again."
+   ],
+   "variants": [
+    "1"
+   ],
+   "related": [
+    "step_jab-2"
+   ]
+  },
+  {
+   "token": "power_jab",
+   "category": "punches",
+   "name": "Power jab",
+   "summary": "A jab with the full body weight behind it.",
+   "steps": [
+    "Start in your stance.",
+    "Step forward a little and shift weight onto the {lead} foot.",
+    "Turn the {lead} shoulder in as the arm goes straight.",
+    "Keep the {rear} hand at the chin.",
+    "Return to your stance."
+   ],
+   "feel": [
+    "The jab feels heavy and pushing, not snapping."
+   ],
+   "mistakes": [
+    "Leaning forward with the head over the front knee.",
+    "Dropping the {rear} hand.",
+    "Staying on the front foot and not recovering."
+   ],
+   "nuances": [
+    "Use it to stop an opponent who comes forward."
+   ],
+   "self_check": [
+    "You return to balance in one beat after the punch."
+   ],
+   "variants": [
+    "1"
+   ]
+  },
+  {
+   "token": "overhand",
+   "category": "punches",
+   "name": "Overhand",
+   "summary": "A looping punch with the rear hand that travels over the top.",
+   "steps": [
+    "Start in your stance.",
+    "Turn the {rear} foot and hip, and dip the head slightly to the {lead} side.",
+    "Throw the {rear} fist in an arc over the top of the target.",
+    "Let the shoulder follow the punch. Keep the {lead} hand up.",
+    "Return the hand to the chin."
+   ],
+   "feel": [
+    "It feels like a cross that curves, with a bit more shoulder."
+   ],
+   "mistakes": [
+    "Arcing the arm far out to the side.",
+    "Dropping the head down and looking at the floor.",
+    "Falling forward after the punch."
+   ],
+   "nuances": [
+    "It lands well when the opponent ducks or slips to the outside."
+   ],
+   "self_check": [
+    "You can see the target through the whole punch."
+   ],
+   "safety": [
+    "Keep the chin tucked. This punch leaves the head exposed if you miss."
+   ]
+  },
+  {
+   "token": "shovel_hook",
+   "category": "punches",
+   "name": "Shovel hook",
+   "summary": "A short punch between a hook and an uppercut, used at close range.",
+   "steps": [
+    "Bend the knees slightly and lower the shoulder on the punching side.",
+    "Turn the hip and bring the elbow in near the body.",
+    "Let the fist travel in a short diagonal arc, rising toward the target.",
+    "Keep the other hand at the chin.",
+    "Return to your stance."
+   ],
+   "feel": [
+    "It feels like scooping upward and across at the same time."
+   ],
+   "mistakes": [
+    "Starting the punch with a big drop of the hand.",
+    "Using it from far away.",
+    "Standing too tall and losing the angle."
+   ],
+   "nuances": [
+    "It works well to the body and to the chin in a clinch range."
+   ],
+   "self_check": [
+    "The elbow stays close to the ribs through the punch."
+   ],
+   "variants": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "token": "check_hook",
+   "category": "punches",
+   "name": "Check hook",
+   "summary": "A lead hook with a pivot, used to counter an opponent who steps forward.",
+   "steps": [
+    "Start in your stance as the opponent steps in.",
+    "Throw the {lead} hook as you turn on the {lead} foot.",
+    "Pivot away to the {rear} side with the turn, so your body leaves the line.",
+    "Keep the {rear} hand at the chin.",
+    "Settle in your new angle."
+   ],
+   "feel": [
+    "The hook and the pivot are one move."
+   ],
+   "mistakes": [
+    "Hooking but staying on the line, so the opponent walks into you.",
+    "Stepping back in a straight line instead of turning.",
+    "Dropping the {rear} hand."
+   ],
+   "nuances": [
+    "Time it when the opponent commits forward, not before."
+   ],
+   "self_check": [
+    "After the move you face the opponent from a new angle."
+   ],
+   "variants": [
+    "3"
+   ]
+  },
+  {
+   "token": "orthodox",
+   "category": "stance",
+   "name": "Orthodox stance",
+   "summary": "The left foot and left hand are in front. The right side is the power side.",
+   "steps": [
+    "Stand with the feet a little wider than the shoulders.",
+    "Put the left foot forward and turn it slightly in. Keep the right foot back and turned out.",
+    "Rest your weight on the balls of both feet. Keep the knees soft.",
+    "Hold both hands near the chin. The left hand is a little forward.",
+    "Tuck the chin and keep the elbows near the ribs."
+   ],
+   "feel": [
+    "You feel ready to move in any direction."
+   ],
+   "mistakes": [
+    "Standing with the feet in one line, so you lose side balance.",
+    "Standing too wide and being slow to move.",
+    "Keeping the weight on the heels."
+   ],
+   "self_check": [
+    "A light push on the shoulder does not move you."
+   ],
+   "variants": [
+    "southpaw"
+   ]
+  },
+  {
+   "token": "southpaw",
+   "category": "stance",
+   "name": "Southpaw stance",
+   "summary": "The right foot and right hand are in front. The left side is the power side.",
+   "steps": [
+    "Stand with the feet a little wider than the shoulders.",
+    "Put the right foot forward and turn it slightly in. Keep the left foot back and turned out.",
+    "Rest your weight on the balls of both feet. Keep the knees soft.",
+    "Hold both hands near the chin. The right hand is a little forward.",
+    "Tuck the chin and keep the elbows near the ribs."
+   ],
+   "feel": [
+    "You feel ready to move in any direction."
+   ],
+   "mistakes": [
+    "Standing with the feet in one line.",
+    "Standing too wide and being slow to move.",
+    "Keeping the weight on the heels."
+   ],
+   "nuances": [
+    "In the app, all \"lead\" and \"rear\" words follow this stance."
+   ],
+   "self_check": [
+    "A light push on the shoulder does not move you."
+   ],
+   "variants": [
+    "orthodox"
+   ]
+  },
+  {
+   "token": "high_guard",
+   "category": "stance",
+   "name": "High guard",
+   "aliases": [
+    "guard up",
+    "peek-a-boo"
+   ],
+   "summary": "Both hands high, with the gloves close to the face.",
+   "steps": [
+    "From your stance, raise both gloves to the cheeks.",
+    "Keep the elbows low and close to the body.",
+    "Look over the top of the gloves.",
+    "Hold the chin down."
+   ],
+   "feel": [
+    "The shoulders are relaxed. Only the hands are held up."
+   ],
+   "mistakes": [
+    "Pushing the gloves against the face so you cannot see.",
+    "Letting the elbows flare out to the sides.",
+    "Raising the shoulders up to the ears."
+   ],
+   "self_check": [
+    "You can see the target through the gap between the gloves."
+   ],
+   "variants": [
+    "long_guard",
+    "shell"
+   ]
+  },
+  {
+   "token": "long_guard",
+   "category": "stance",
+   "name": "Long guard",
+   "summary": "The {lead} arm is extended to control the range. The {rear} hand stays at the chin.",
+   "steps": [
+    "From your stance, reach the {lead} hand out at shoulder height.",
+    "Keep the elbow slightly bent and the palm soft.",
+    "Hold the {rear} hand at the chin.",
+    "Use the {lead} hand to feel the distance to the target."
+   ],
+   "feel": [
+    "The front arm acts like an antenna. It stays loose."
+   ],
+   "mistakes": [
+    "Locking the front elbow completely.",
+    "Letting the {rear} hand drop from the chin.",
+    "Holding the front arm too low."
+   ],
+   "self_check": [
+    "You can reach the target with a jab with no extra step."
+   ],
+   "safety": [
+    "Keep a slight bend in the elbow to protect the joint."
+   ],
+   "variants": [
+    "high_guard"
+   ]
+  },
+  {
+   "token": "shell",
+   "category": "stance",
+   "name": "Shoulder shell",
+   "aliases": [
+    "philly shell",
+    "cross guard"
+   ],
+   "summary": "The {lead} arm lies across the body. The {rear} hand covers the chin. The {lead} shoulder protects the face.",
+   "steps": [
+    "From your stance, turn the {lead} shoulder toward the target a little.",
+    "Lay the {lead} forearm across the belly.",
+    "Put the {rear} glove on the cheek. Tuck the chin behind the {lead} shoulder.",
+    "Keep the knees soft and ready to turn."
+   ],
+   "feel": [
+    "The shoulder takes the punch. The head stays hidden."
+   ],
+   "mistakes": [
+    "Leaning back with the head and losing balance.",
+    "Dropping the {rear} glove from the cheek.",
+    "Staying still. Move the shoulder with each punch."
+   ],
+   "nuances": [
+    "Learn the shoulder roll before you use the shell with partners."
+   ],
+   "self_check": [
+    "The chin touches the {lead} shoulder, and the {rear} glove stays on the face."
+   ],
+   "safety": [
+    "Use it with light drills first. Add speed after the position is stable."
+   ],
+   "variants": [
+    "shoulder_roll"
+   ]
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ai_coach/player_controller.dart';
 import 'package:ai_coach/player_output.dart';
 import 'package:ai_coach/session.dart';
@@ -10,6 +12,9 @@ class FakeClock implements Clock {
 }
 
 class FakeOutput implements PlayerOutput {
+  final interrupt = StreamController<void>.broadcast();
+  @override
+  Stream<void> get interruptions => interrupt.stream;
   final log = <String>[];
   final statuses = <PlayerStatus>[];
 
@@ -26,34 +31,45 @@ class FakeOutput implements PlayerOutput {
 }
 
 Workout workout({Map<String, dynamic> workExtra = const {}}) => Workout.fromJson({
-      'version': 1, 'id': 'w', 'title': 'W', 'level': 'beginner',
-      'blocks': [
-        {'title': 'Get ready', 'segments': [{'kind': 'prep', 'duration_s': 5}]},
-        {
-          'title': 'Rounds',
-          'repeat': 2,
-          'rest_between_s': 10,
-          'segments': [
-            {'kind': 'work', 'duration_s': 30, 'equipment': 'bag', 'note': 'n', 'warning_s': 5, ...workExtra},
-          ],
-        },
+  'version': 1,
+  'id': 'w',
+  'title': 'W',
+  'level': 'beginner',
+  'blocks': [
+    {
+      'title': 'Get ready',
+      'segments': [
+        {'kind': 'prep', 'duration_s': 5},
       ],
-    });
+    },
+    {
+      'title': 'Rounds',
+      'repeat': 2,
+      'rest_between_s': 10,
+      'segments': [
+        {'kind': 'work', 'duration_s': 30, 'equipment': 'bag', 'note': 'n', 'warning_s': 5, ...workExtra},
+      ],
+    },
+  ],
+});
 
 void main() {
   late FakeClock clock;
   late FakeOutput out;
 
-  PlayerController make({Map<String, dynamic> workExtra = const {}, bool voice = true, Stance stance = Stance.orthodox}) =>
-      PlayerController(
-        workout: workout(workExtra: workExtra),
-        clock: clock,
-        output: out,
-        stance: stance,
-        voiceEnabled: voice,
-        seed: 1,
-        autoTick: false,
-      );
+  PlayerController make({
+    Map<String, dynamic> workExtra = const {},
+    bool voice = true,
+    Stance stance = Stance.orthodox,
+  }) => PlayerController(
+    workout: workout(workExtra: workExtra),
+    clock: clock,
+    output: out,
+    stance: stance,
+    voiceEnabled: voice,
+    seed: 1,
+    autoTick: false,
+  );
 
   setUp(() {
     clock = FakeClock();
@@ -109,7 +125,14 @@ void main() {
   });
 
   test('speaks calls with the stance, and not when voice is off', () async {
-    final extra = {'cues': 'voice', 'cue_every_s': [4, 7], 'drill': {'punches': ['3']}, 'warning_s': 0};
+    final extra = {
+      'cues': 'voice',
+      'cue_every_s': [4, 7],
+      'drill': {
+        'punches': ['3'],
+      },
+      'warning_s': 0,
+    };
     var c = make(workExtra: extra, stance: Stance.southpaw);
     await c.start();
     expect(run(c, 5000 + 7000).where((l) => l.startsWith('say:')), ['say:right hook']);
@@ -121,7 +144,14 @@ void main() {
   });
 
   test('drops a call that is late after a stall, but keeps the signal', () async {
-    final extra = {'cues': 'voice', 'cue_every_s': [4, 7], 'drill': {'punches': ['2']}, 'warning_s': 0};
+    final extra = {
+      'cues': 'voice',
+      'cue_every_s': [4, 7],
+      'drill': {
+        'punches': ['2'],
+      },
+      'warning_s': 0,
+    };
     final c = make(workExtra: extra);
     await c.start();
     final log = advance(c, 5000 + 12000);
@@ -175,5 +205,47 @@ void main() {
     run(c, 75000);
     expect(c.sessionDraft().stopReason, StopReason.finished);
     expect(c.sessionDraft().completed, [0, 1, 2, 3]);
+  });
+
+  test('a stance change during a pause applies to the next call', () async {
+    final extra = {
+      'cues': 'voice',
+      'cue_every_s': [4, 7],
+      'drill': {
+        'punches': ['3'],
+      },
+      'warning_s': 0,
+    };
+    final c = make(workExtra: extra);
+    await c.start();
+    expect(run(c, 5000 + 7000).where((l) => l.startsWith('say:')), ['say:left hook']);
+    c.pause();
+    c.stance = Stance.southpaw;
+    c.resume();
+    expect(c.stance, Stance.southpaw);
+    final said = run(c, 8000).where((l) => l.startsWith('say:'));
+    expect(said, isNotEmpty);
+    expect(said.toSet(), {'say:right hook'});
+  });
+
+  test('an audio interruption pauses and does not resume by itself', () async {
+    final c = make();
+    await c.start();
+    run(c, 7000);
+    out.interrupt.add(null);
+    await Future<void>.delayed(Duration.zero);
+    expect(c.state, PlayerState.paused);
+    final at = c.player.elapsedMs;
+    run(c, 20000);
+    expect(c.state, PlayerState.paused);
+    expect(c.player.elapsedMs, at);
+    expect(out.statuses.last.playing, isFalse);
+    c.resume();
+    expect(c.state, PlayerState.running);
+
+    c.stop();
+    out.interrupt.add(null);
+    await Future<void>.delayed(Duration.zero);
+    expect(c.state, PlayerState.stopped, reason: 'an interruption after the end does nothing');
   });
 }

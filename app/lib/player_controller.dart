@@ -47,9 +47,9 @@ class PlayerController extends ChangeNotifier {
     this.autoTick = true,
     this.store,
     this.resumeFrom,
-  })  : _out = output,
-        _workout = workout,
-        player = Player(expand(workout), clock, stance: stance, seed: seed ?? Random().nextInt(1 << 30));
+  }) : _out = output,
+       _workout = workout,
+       player = Player(expand(workout), clock, stance: stance, seed: seed ?? Random().nextInt(1 << 30));
 
   final Player player;
   final PlayerOutput _out;
@@ -66,12 +66,21 @@ class PlayerController extends ChangeNotifier {
   final bool autoTick;
 
   Timer? _timer;
+  StreamSubscription<void>? _interruptions;
   int _shownItem = -1;
   DateTime? _startedAt;
   DateTime? _endedAt;
   int _lastSaveMs = 0;
 
   PlayerState get state => player.state;
+
+  /// A change applies to the next call, also during a pause.
+  Stance get stance => player.stance;
+  set stance(Stance value) {
+    player.stance = value;
+    notifyListeners();
+  }
+
   Timeline get timeline => player.timeline;
 
   PlayerView get view {
@@ -88,6 +97,10 @@ class PlayerController extends ChangeNotifier {
 
   Future<void> start() async {
     await _out.start();
+    // The user resumes by hand; a call may leave the user not ready.
+    _interruptions = _out.interruptions.listen((_) {
+      if (player.state == PlayerState.running) pause();
+    });
     final r = resumeFrom;
     _startedAt = r?.startedAt ?? DateTime.now();
     if (r == null) {
@@ -161,38 +174,44 @@ class PlayerController extends ChangeNotifier {
 
   /// The run as it is now. Call it after the run ends.
   SessionDraft sessionDraft() => SessionDraft(
-        workout: _workout,
-        startedAt: _startedAt ?? DateTime.now(),
-        endedAt: _endedAt ?? DateTime.now(),
-        activeMs: player.activeMs,
-        completed: player.completed,
-        skipped: player.skipped,
-        stopReason: player.state == PlayerState.finished ? StopReason.finished : StopReason.stopped,
-      );
+    workout: _workout,
+    startedAt: _startedAt ?? DateTime.now(),
+    endedAt: _endedAt ?? DateTime.now(),
+    activeMs: player.activeMs,
+    completed: player.completed,
+    skipped: player.skipped,
+    stopReason: player.state == PlayerState.finished ? StopReason.finished : StopReason.stopped,
+  );
 
   void _save() {
     if (_closed) return;
     _lastSaveMs = player.elapsedMs;
-    unawaited(store?.saveRun(RunState(
-      workout: _workout,
-      itemIndex: player.position.item.index,
-      activeMs: player.activeMs,
-      completed: player.completed,
-      skipped: player.skipped,
-      startedAt: _startedAt ?? DateTime.now(),
-    )));
+    unawaited(
+      store?.saveRun(
+        RunState(
+          workout: _workout,
+          itemIndex: player.position.item.index,
+          activeMs: player.activeMs,
+          completed: player.completed,
+          skipped: player.skipped,
+          startedAt: _startedAt ?? DateTime.now(),
+        ),
+      ),
+    );
   }
 
   void _publish() {
     final v = view;
     _shownItem = v.item.index;
     final durationMs = v.item.segment.durationS * 1000;
-    _out.status(PlayerStatus(
-      title: '${v.kind.name.toUpperCase()} · ${v.blockTitle}',
-      playing: player.state == PlayerState.running,
-      durationMs: durationMs,
-      positionMs: durationMs - v.remainingMs,
-    ));
+    _out.status(
+      PlayerStatus(
+        title: '${v.kind.name.toUpperCase()} · ${v.blockTitle}',
+        playing: player.state == PlayerState.running,
+        durationMs: durationMs,
+        positionMs: durationMs - v.remainingMs,
+      ),
+    );
   }
 
   bool _closed = false;
@@ -201,6 +220,7 @@ class PlayerController extends ChangeNotifier {
     if (_closed) return;
     _closed = true;
     _endedAt = DateTime.now();
+    unawaited(_interruptions?.cancel());
     unawaited(store?.clearRun());
     _timer?.cancel();
     unawaited(_out.end());
@@ -209,6 +229,7 @@ class PlayerController extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    unawaited(_interruptions?.cancel());
     super.dispose();
   }
 }

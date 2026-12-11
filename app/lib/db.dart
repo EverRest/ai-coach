@@ -44,6 +44,8 @@ class Sessions extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+Set<int> doneDays(Enrollment e) => {for (final d in jsonDecode(e.done) as List<dynamic>) d as int};
+
 /// A run of this length or shorter is not saved (FR-026).
 const minSessionMs = 60000;
 
@@ -62,24 +64,60 @@ class SavedRuns extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Mastery of one library item. A row exists only while a status is set.
+class Mastery extends Table {
+  TextColumn get token => text()();
+
+  /// `learning`, `stable` or `mastered`.
+  TextColumn get status => text()();
+  DateTimeColumn get changedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {token};
+}
+
+/// Progress in one program (specs/003 data-model.md). At most one row is current.
+class Enrollments extends Table {
+  TextColumn get programId => text()();
+  BoolColumn get current => boolean()();
+  DateTimeColumn get startedAt => dateTime()();
+
+  /// 0-based.
+  IntColumn get week => integer().withDefault(const Constant(0))();
+
+  /// JSON list of done day indexes of this week.
+  TextColumn get done => text().withDefault(const Constant('[]'))();
+
+  /// JSON object: week → checked criteria.
+  TextColumn get criteria => text().withDefault(const Constant('{}'))();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {programId};
+}
+
+const masteryStatuses = ['learning', 'stable', 'mastered'];
+
 /// A saved run older than this is not offered again.
 const savedRunMaxAge = Duration(hours: 12);
 
-@DriftDatabase(tables: [Settings, Sessions, SavedRuns])
+@DriftDatabase(tables: [Settings, Sessions, SavedRuns, Mastery, Enrollments])
 class AppDb extends _$AppDb implements RunStore {
   AppDb(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
-        onUpgrade: (m, from, to) async {
-          if (from < 2) await m.createTable(sessions);
-          if (from < 3) await m.createTable(savedRuns);
-        },
-      );
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(sessions);
+      if (from < 3) await m.createTable(savedRuns);
+      if (from < 4) await m.createTable(mastery);
+          if (from < 5) await m.createTable(enrollments);
+    },
+  );
 
   Future<String?> _get(String key) async =>
       (await (select(settings)..where((s) => s.key.equals(key))).getSingleOrNull())?.value;
@@ -110,31 +148,88 @@ class AppDb extends _$AppDb implements RunStore {
   }
 
   Future<void> setQuickTimer(QuickTimer t) => _set(
-        'quick_timer',
+    'quick_timer',
+    jsonEncode({'rounds': t.rounds, 'work_s': t.workS, 'rest_s': t.restS, 'prep_s': t.prepS, 'warning_s': t.warningS}),
+  );
+
+  Future<bool> setupDone() async => await _get('setup_done') == 'true';
+  Future<void> setSetupDone() => _set('setup_done', 'true');
+
+  /// The setup answers, or null if the user skipped them.
+  Future<Profile?> profile() async {
+    final raw = await _get('profile');
+    if (raw == null) return null;
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    return Profile(
+      level: Level.values.byName(m['level'] as String),
+      equipment: {for (final e in m['equipment'] as List<dynamic>) Equipment.values.byName(e as String)},
+      sessionsPerWeek: m['sessions_per_week'] as int,
+      style: m['style'] as String?,
+    );
+  }
+
+  Future<void> setProfile(Profile p) => _set(
+        'profile',
         jsonEncode({
-          'rounds': t.rounds,
-          'work_s': t.workS,
-          'rest_s': t.restS,
-          'prep_s': t.prepS,
-          'warning_s': t.warningS,
+          'level': p.level.name,
+          'equipment': [for (final e in p.equipment) e.name],
+          'sessions_per_week': p.sessionsPerWeek,
+          'style': p.style,
         }),
       );
+
+  /// Starts [programId] at its first week. The previous program keeps its progress.
+  Future<void> setCurrent(String programId) => transaction(() async {
+        await update(enrollments).write(const EnrollmentsCompanion(current: Value(false)));
+        await into(enrollments).insertOnConflictUpdate(
+          Enrollment(
+            programId: programId,
+            current: true,
+            startedAt: DateTime.now().toUtc(),
+            week: 0,
+            done: '[]',
+            criteria: '{}',
+          ),
+        );
+      });
+
+  Future<Enrollment?> currentEnrollment() =>
+      (select(enrollments)..where((e) => e.current.equals(true))).getSingleOrNull();
+
+  Future<void> saveEnrollment(Enrollment e) => into(enrollments).insertOnConflictUpdate(e);
+
+  /// Sets the status of [token]; null clears it.
+  Future<void> setMastery(String token, String? status) async {
+    if (status == null) {
+      await (delete(mastery)..where((m) => m.token.equals(token))).go();
+      return;
+    }
+    if (!masteryStatuses.contains(status)) throw ArgumentError.value(status, 'status');
+    await into(
+      mastery,
+    ).insertOnConflictUpdate(MasteryCompanion.insert(token: token, status: status, changedAt: DateTime.now().toUtc()));
+  }
+
+  /// Token → status.
+  Future<Map<String, String>> allMastery() async => {for (final r in await select(mastery).get()) r.token: r.status};
 
   /// Returns the new id, or null if the run was too short to keep.
   Future<String?> saveSession(SessionDraft d) async {
     if (d.activeMs <= minSessionMs) return null;
     final id = const Uuid().v4();
-    await into(sessions).insert(SessionsCompanion.insert(
-      id: id,
-      workoutId: d.workout.id,
-      workoutJson: jsonEncode(d.workout.toJson()),
-      startedAt: d.startedAt.toUtc(),
-      endedAt: d.endedAt.toUtc(),
-      activeMs: d.activeMs,
-      completed: jsonEncode(d.completed),
-      skipped: jsonEncode(d.skipped),
-      stopReason: d.stopReason.name,
-    ));
+    await into(sessions).insert(
+      SessionsCompanion.insert(
+        id: id,
+        workoutId: d.workout.id,
+        workoutJson: jsonEncode(d.workout.toJson()),
+        startedAt: d.startedAt.toUtc(),
+        endedAt: d.endedAt.toUtc(),
+        activeMs: d.activeMs,
+        completed: jsonEncode(d.completed),
+        skipped: jsonEncode(d.skipped),
+        stopReason: d.stopReason.name,
+      ),
+    );
     return id;
   }
 
@@ -144,30 +239,33 @@ class AppDb extends _$AppDb implements RunStore {
     for (final e in ratings.entries) {
       if (e.value < 1 || e.value > 5) throw ArgumentError.value(e.value, e.key, 'must be 1 to 5');
     }
-    await (update(sessions)..where((s) => s.id.equals(id))).write(SessionsCompanion(
-      effort: Value(effort),
-      note: Value(note == null || note.trim().isEmpty ? null : note.trim()),
-      ratings: Value(jsonEncode(ratings)),
-    ));
+    await (update(sessions)..where((s) => s.id.equals(id))).write(
+      SessionsCompanion(
+        effort: Value(effort),
+        note: Value(note == null || note.trim().isEmpty ? null : note.trim()),
+        ratings: Value(jsonEncode(ratings)),
+      ),
+    );
   }
 
-  Future<Session?> session(String id) =>
-      (select(sessions)..where((s) => s.id.equals(id))).getSingleOrNull();
+  Future<Session?> session(String id) => (select(sessions)..where((s) => s.id.equals(id))).getSingleOrNull();
 
   /// Newest first.
   Future<List<Session>> allSessions() => (select(sessions)..orderBy([(s) => OrderingTerm.desc(s.startedAt)])).get();
 
   @override
-  Future<void> saveRun(RunState r) => into(savedRuns).insertOnConflictUpdate(SavedRunsCompanion.insert(
-        id: const Value(1),
-        workoutJson: jsonEncode(r.workout.toJson()),
-        itemIndex: r.itemIndex,
-        activeMs: r.activeMs,
-        completed: jsonEncode(r.completed),
-        skipped: jsonEncode(r.skipped),
-        startedAt: r.startedAt.toUtc(),
-        savedAt: DateTime.now().toUtc(),
-      ));
+  Future<void> saveRun(RunState r) => into(savedRuns).insertOnConflictUpdate(
+    SavedRunsCompanion.insert(
+      id: const Value(1),
+      workoutJson: jsonEncode(r.workout.toJson()),
+      itemIndex: r.itemIndex,
+      activeMs: r.activeMs,
+      completed: jsonEncode(r.completed),
+      skipped: jsonEncode(r.skipped),
+      startedAt: r.startedAt.toUtc(),
+      savedAt: DateTime.now().toUtc(),
+    ),
+  );
 
   @override
   Future<void> clearRun() => delete(savedRuns).go();

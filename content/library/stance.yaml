@@ -1,0 +1,107 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: orthodox
+  category: stance
+  name: Orthodox stance
+  summary: The left foot and left hand are in front. The right side is the power side.
+  steps:
+    - Stand with the feet a little wider than the shoulders.
+    - Put the left foot forward and turn it slightly in. Keep the right foot back and turned out.
+    - Rest your weight on the balls of both feet. Keep the knees soft.
+    - Hold both hands near the chin. The left hand is a little forward.
+    - Tuck the chin and keep the elbows near the ribs.
+  feel:
+    - You feel ready to move in any direction.
+  mistakes:
+    - Standing with the feet in one line, so you lose side balance.
+    - Standing too wide and being slow to move.
+    - Keeping the weight on the heels.
+  self_check:
+    - A light push on the shoulder does not move you.
+  variants: [southpaw]
+
+- token: southpaw
+  category: stance
+  name: Southpaw stance
+  summary: The right foot and right hand are in front. The left side is the power side.
+  steps:
+    - Stand with the feet a little wider than the shoulders.
+    - Put the right foot forward and turn it slightly in. Keep the left foot back and turned out.
+    - Rest your weight on the balls of both feet. Keep the knees soft.
+    - Hold both hands near the chin. The right hand is a little forward.
+    - Tuck the chin and keep the elbows near the ribs.
+  feel:
+    - You feel ready to move in any direction.
+  mistakes:
+    - Standing with the feet in one line.
+    - Standing too wide and being slow to move.
+    - Keeping the weight on the heels.
+  nuances:
+    - In the app, all "lead" and "rear" words follow this stance.
+  self_check:
+    - A light push on the shoulder does not move you.
+  variants: [orthodox]
+
+- token: high_guard
+  category: stance
+  name: High guard
+  aliases: [guard up, peek-a-boo]
+  summary: Both hands high, with the gloves close to the face.
+  steps:
+    - From your stance, raise both gloves to the cheeks.
+    - Keep the elbows low and close to the body.
+    - Look over the top of the gloves.
+    - Hold the chin down.
+  feel:
+    - The shoulders are relaxed. Only the hands are held up.
+  mistakes:
+    - Pushing the gloves against the face so you cannot see.
+    - Letting the elbows flare out to the sides.
+    - Raising the shoulders up to the ears.
+  self_check:
+    - You can see the target through the gap between the gloves.
+  variants: [long_guard, shell]
+
+- token: long_guard
+  category: stance
+  name: Long guard
+  summary: The {lead} arm is extended to control the range. The {rear} hand stays at the chin.
+  steps:
+    - From your stance, reach the {lead} hand out at shoulder height.
+    - Keep the elbow slightly bent and the palm soft.
+    - Hold the {rear} hand at the chin.
+    - Use the {lead} hand to feel the distance to the target.
+  feel:
+    - The front arm acts like an antenna. It stays loose.
+  mistakes:
+    - Locking the front elbow completely.
+    - Letting the {rear} hand drop from the chin.
+    - Holding the front arm too low.
+  self_check:
+    - You can reach the target with a jab with no extra step.
+  safety:
+    - Keep a slight bend in the elbow to protect the joint.
+  variants: [high_guard]
+
+- token: shell
+  category: stance
+  name: Shoulder shell
+  aliases: [philly shell, cross guard]
+  summary: The {lead} arm lies across the body. The {rear} hand covers the chin. The {lead} shoulder protects the face.
+  steps:
+    - From your stance, turn the {lead} shoulder toward the target a little.
+    - Lay the {lead} forearm across the belly.
+    - Put the {rear} glove on the cheek. Tuck the chin behind the {lead} shoulder.
+    - Keep the knees soft and ready to turn.
+  feel:
+    - The shoulder takes the punch. The head stays hidden.
+  mistakes:
+    - Leaning back with the head and losing balance.
+    - Dropping the {rear} glove from the cheek.
+    - Staying still. Move the shoulder with each punch.
+  nuances:
+    - Learn the shoulder roll before you use the shell with partners.
+  self_check:
+    - The chin touches the {lead} shoulder, and the {rear} glove stays on the face.
+  safety:
+    - Use it with light drills first. Add speed after the position is stable.
+  variants: [shoulder_roll]

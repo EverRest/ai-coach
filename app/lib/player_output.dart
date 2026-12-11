@@ -15,6 +15,9 @@ class PlayerStatus {
 
 /// Calls run in the order they are made. None of them may block the timer.
 abstract interface class PlayerOutput {
+  /// Emits when the system takes the audio, for example for a phone call (FR-022).
+  Stream<void> get interruptions;
+
   /// Prepare the audio session, the voice and the background service.
   Future<void> start();
 

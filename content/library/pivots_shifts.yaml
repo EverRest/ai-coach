@@ -1,0 +1,214 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: pivot_lead_45
+  category: pivots_shifts
+  name: Lead-foot pivot 45°
+  aliases: [pivot, lead pivot]
+  summary: Turn on the ball of the {lead} foot by about 45 degrees to change your angle.
+  steps:
+    - Start in your stance. Put your weight on the ball of the {lead} foot.
+    - Lift the {lead} heel a little. Turn on the ball of the foot about 45 degrees.
+    - Let the {rear} foot step or slide to keep your stance width.
+    - Keep the hands up and the chin down during the turn.
+    - Stop and settle. You now face the target from a new angle.
+  feel:
+    - The {lead} foot is a hinge. The body turns around it.
+    - Your balance stays in the middle, not on one side.
+  mistakes:
+    - Lifting the whole foot and stepping instead of turning.
+    - Turning more than needed and losing your target.
+    - Standing up tall during the turn.
+    - Dropping the hands as you move.
+  nuances:
+    - A small pivot is enough to leave the line of a straight punch.
+    - Throw a punch from the new angle for the best result.
+  self_check:
+    - Place a mark on the floor under the {lead} foot. It stays on the mark.
+    - After the turn, your feet are still shoulder-width apart.
+  safety:
+    - Turn on the ball of the foot, not on a flat foot. A flat foot twists the knee.
+  variants: [pivot_lead_90, pivot_rear]
+  related: ["1-2-pivot_lead_45"]
+
+- token: pivot_lead_90
+  category: pivots_shifts
+  name: Lead-foot pivot 90°
+  aliases: [big pivot, 90 degree pivot]
+  summary: A larger turn on the {lead} foot that takes you to the side of the target.
+  steps:
+    - Start in your stance with the weight on the ball of the {lead} foot.
+    - Turn on the {lead} foot about 90 degrees.
+    - Move the {rear} foot around to rebuild your stance.
+    - Keep your hands up and your eyes on the target.
+    - Settle and be ready to punch from the side.
+  feel:
+    - The turn is quick and smooth, like closing a door.
+  mistakes:
+    - Spinning too far and turning your back.
+    - Taking the {rear} foot too wide, so the stance is too wide.
+    - Losing the hands during the turn.
+  nuances:
+    - Use it after a punch to leave the line and score from a side angle.
+  self_check:
+    - After the turn, you can still hit with both hands without a step.
+  safety:
+    - Keep the weight on the ball of the foot to protect the knee.
+  variants: [pivot_lead_45]
+
+- token: pivot_rear
+  category: pivots_shifts
+  name: Rear-foot pivot
+  aliases: [back pivot]
+  summary: Turn on the ball of the {rear} foot to change the angle toward the {lead} side.
+  steps:
+    - Start in your stance with the weight on the ball of the {rear} foot.
+    - Turn on the {rear} foot. The {lead} foot moves around it.
+    - Keep your stance width and your balance.
+    - Hold your hands up. Settle in the new angle.
+  feel:
+    - The {rear} foot is the hinge. The front foot swings around.
+  mistakes:
+    - Lifting the {rear} foot off the floor.
+    - Letting the stance become too narrow.
+    - Dropping the hands.
+  nuances:
+    - It follows a cross when the {rear} foot already turns.
+  self_check:
+    - The {rear} foot stays in the same spot on the floor.
+  safety:
+    - Turn on the ball of the foot, not a flat foot.
+  variants: [pivot_lead_45]
+
+- token: weight_shift_fwd
+  category: pivots_shifts
+  name: Weight shift forward
+  aliases: [shift forward]
+  summary: Move your weight to the front foot without a step, to add power or reach.
+  steps:
+    - Start in your stance with the weight even.
+    - Push gently off the {rear} foot.
+    - Move the hips forward over the {lead} foot. Keep the chest tall.
+    - Throw your punch as the weight arrives.
+    - Return your weight to the center.
+  feel:
+    - The hips move first. The head stays level with them.
+  mistakes:
+    - Leaning with the head and shoulders only.
+    - Staying on the front foot after the move.
+    - Lifting the {rear} heel too high.
+  nuances:
+    - A small shift is enough to add reach to a jab.
+  self_check:
+    - You can come back to a balanced stance with no step.
+  variants: [weight_shift_back]
+
+- token: weight_shift_back
+  category: pivots_shifts
+  name: Weight shift back
+  aliases: [shift back]
+  summary: Move your weight to the rear foot without a step, to leave the range of a punch.
+  steps:
+    - Start in your stance.
+    - Push the hips back over the {rear} foot.
+    - Keep the hands up and the eyes on the target.
+    - Come forward again with a counter or return to the center.
+  feel:
+    - The head moves back a little while the feet stay in place.
+  mistakes:
+    - Leaning back from the waist with the feet planted.
+    - Dropping the hands.
+    - Staying on the back foot and not countering.
+  nuances:
+    - It pairs well with a counter as the weight returns forward.
+  self_check:
+    - The {lead} foot stays light but on the floor.
+  variants: [weight_shift_fwd]
+
+- token: pendulum
+  category: pivots_shifts
+  name: Pendulum shift
+  summary: Swing the weight from the back foot to the front foot and back in one smooth rhythm.
+  steps:
+    - Start in your stance.
+    - Shift your weight back onto the {rear} foot.
+    - Swing it forward onto the {lead} foot as you throw a punch.
+    - Swing back to the center and repeat.
+  feel:
+    - The body moves like a swing, with a steady beat.
+  mistakes:
+    - Moving the head more than the hips.
+    - Making each swing bigger than the last.
+    - Dropping the hands during the swing.
+  nuances:
+    - Use it to build rhythm and to hide the moment of the punch.
+  self_check:
+    - The swing is small and the feet barely move.
+  variants: [weight_shift_fwd, weight_shift_back]
+
+- token: pos_shift
+  category: pivots_shifts
+  name: Positional shift
+  aliases: [shift]
+  summary: A small step to a new position that gives you a better angle.
+  steps:
+    - Start in your stance.
+    - Step with the foot nearest the new position. Let the other foot follow.
+    - Keep your stance width the same as before.
+    - Raise your hands and settle at the new position.
+  feel:
+    - The move is short and quiet. You never cross your feet.
+  mistakes:
+    - Crossing the feet.
+    - Taking a large step and breaking the stance.
+    - Dropping the guard to move.
+  nuances:
+    - Pair it with a punch so you hit from the new angle.
+  self_check:
+    - Your feet are still shoulder-width apart after the move.
+  variants: [pivot_lead_45]
+
+- token: switch
+  category: pivots_shifts
+  name: Stance switch
+  summary: Change from orthodox to southpaw, or back, by switching the feet.
+  steps:
+    - Start in your stance with the hands up.
+    - Take a small hop. Move the {lead} foot back and the {rear} foot forward at the same time.
+    - Land on the balls of both feet.
+    - Now the old rear side is the new lead. Keep the hands up.
+  feel:
+    - The hop is small. You land balanced and ready to move.
+  mistakes:
+    - Hopping too high.
+    - Landing flat and heavy.
+    - Dropping the hands during the hop.
+    - Landing with the feet too close or crossed.
+  nuances:
+    - Practice slowly in both directions before you use it with punches.
+    - After the switch, your {lead} and {rear} sides are swapped for the next moves.
+  self_check:
+    - After the hop, you can throw a jab with the new lead hand at once.
+  safety:
+    - Land on the balls of the feet to avoid a hard jolt to the knees.
+
+- token: step_through
+  category: pivots_shifts
+  name: Step-through shift
+  summary: Step the {rear} foot past the {lead} foot to change sides, then continue.
+  steps:
+    - Start in your stance.
+    - Step the {rear} foot forward past the {lead} foot, in a small step.
+    - Turn the hips as you step so you face the target.
+    - Plant the foot and settle. The old lead foot is now behind.
+    - Keep the hands up and rebuild your stance width.
+  feel:
+    - The step flows into the turn. You do not stop between them.
+  mistakes:
+    - Crossing the feet and tripping.
+    - Taking a long step and losing balance.
+    - Dropping the hands as you step.
+  nuances:
+    - Use it to change from one stance to the other while moving forward.
+  self_check:
+    - After the step, you can throw a punch with no extra adjustment.
+  safety:
+    - Use small steps at first. Speed comes after balance.

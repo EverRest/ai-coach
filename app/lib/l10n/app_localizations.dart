@@ -417,6 +417,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to unlock'**
   String get holdToUnlock;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @stance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stance'**
+  String get stance;
+
+  /// No description provided for @orthodox.
+  ///
+  /// In en, this message translates to:
+  /// **'Orthodox'**
+  String get orthodox;
+
+  /// No description provided for @southpaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Southpaw'**
+  String get southpaw;
+
+  /// No description provided for @voiceCues.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice cues'**
+  String get voiceCues;
+
+  /// No description provided for @keepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the screen on'**
+  String get keepScreenOn;
+
+  /// No description provided for @library.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get library;
+
+  /// No description provided for @categoryStance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stance and guard'**
+  String get categoryStance;
+
+  /// No description provided for @categoryPunches.
+  ///
+  /// In en, this message translates to:
+  /// **'Punches'**
+  String get categoryPunches;
+
+  /// No description provided for @categoryDefense.
+  ///
+  /// In en, this message translates to:
+  /// **'Defense'**
+  String get categoryDefense;
+
+  /// No description provided for @categoryFootwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Footwork'**
+  String get categoryFootwork;
+
+  /// No description provided for @categoryPivotsShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pivots and shifts'**
+  String get categoryPivotsShifts;
+
+  /// No description provided for @categoryFeints.
+  ///
+  /// In en, this message translates to:
+  /// **'Feints'**
+  String get categoryFeints;
+
+  /// No description provided for @categoryCombinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Combinations'**
+  String get categoryCombinations;
+
+  /// No description provided for @sectionSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get sectionSteps;
+
+  /// No description provided for @sectionFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'What you feel'**
+  String get sectionFeel;
+
+  /// No description provided for @sectionMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistakes'**
+  String get sectionMistakes;
+
+  /// No description provided for @sectionNuances.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuances'**
+  String get sectionNuances;
+
+  /// No description provided for @sectionSelfCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-check'**
+  String get sectionSelfCheck;
+
+  /// No description provided for @sectionSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get sectionSafety;
+
+  /// No description provided for @sectionVariants.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants'**
+  String get sectionVariants;
+
+  /// No description provided for @sectionRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related combinations'**
+  String get sectionRelated;
+
+  /// No description provided for @sectionTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get sectionTokens;
+
+  /// No description provided for @slowMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow motion'**
+  String get slowMotion;
+
+  /// No description provided for @angleFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get angleFront;
+
+  /// No description provided for @angleSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side'**
+  String get angleSide;
+
+  /// No description provided for @trainThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Train this'**
+  String get trainThis;
+
+  /// No description provided for @searchLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Search moves'**
+  String get searchLibrary;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves found'**
+  String get noResults;
+
+  /// No description provided for @masteryLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get masteryLearning;
+
+  /// No description provided for @masteryStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get masteryStable;
+
+  /// No description provided for @masteryMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get masteryMastered;
+
+  /// No description provided for @masteryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get masteryNone;
+
+  /// No description provided for @masteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery'**
+  String get masteryTitle;
+
+  /// No description provided for @masteredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} mastered'**
+  String masteredCount(int done, int total);
+
+  /// No description provided for @trainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get trainTitle;
+
+  /// No description provided for @trainRound1.
+  ///
+  /// In en, this message translates to:
+  /// **'Round 1: slow'**
+  String get trainRound1;
+
+  /// No description provided for @trainRound2.
+  ///
+  /// In en, this message translates to:
+  /// **'Round 2: combinations'**
+  String get trainRound2;
+
+  /// No description provided for @trainRound3.
+  ///
+  /// In en, this message translates to:
+  /// **'Round 3: free'**
+  String get trainRound3;
+
+  /// No description provided for @chooseProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a program'**
+  String get chooseProgram;
+
+  /// No description provided for @weekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of {count}'**
+  String weekOf(int week, int count);
+
+  /// No description provided for @restDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day'**
+  String get restDay;
+
+  /// No description provided for @doneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get doneToday;
+
+  /// No description provided for @weekDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Week complete'**
+  String get weekDone;
+
+  /// No description provided for @missedWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed: {title}'**
+  String missedWorkout(String title);
+
+  /// No description provided for @changeProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Change program'**
+  String get changeProgram;
+
+  /// No description provided for @reviewWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Review week'**
+  String get reviewWeek;
+
+  /// No description provided for @finishWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish week'**
+  String get finishWeek;
+
+  /// No description provided for @repeatWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat week'**
+  String get repeatWeek;
+
+  /// No description provided for @continueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue anyway'**
+  String get continueAnyway;
+
+  /// No description provided for @startWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Start week {week}'**
+  String startWeek(int week);
+
+  /// No description provided for @finishProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish program'**
+  String get finishProgram;
+
+  /// No description provided for @programComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Program complete'**
+  String get programComplete;
+
+  /// No description provided for @criteriaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you do this now?'**
+  String get criteriaTitle;
+
+  /// No description provided for @catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get catalog;
+
+  /// No description provided for @programs.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs'**
+  String get programs;
+
+  /// No description provided for @filterLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get filterLevel;
+
+  /// No description provided for @filterGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get filterGoal;
+
+  /// No description provided for @filterStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get filterStyle;
+
+  /// No description provided for @filterEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get filterEquipment;
+
+  /// No description provided for @filterDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get filterDuration;
+
+  /// No description provided for @filterSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get filterSessions;
+
+  /// No description provided for @filterAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get filterAny;
+
+  /// No description provided for @upToMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {minutes} min'**
+  String upToMinutes(int minutes);
+
+  /// No description provided for @perWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} per week'**
+  String perWeek(int count);
+
+  /// No description provided for @setCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as current'**
+  String get setCurrent;
+
+  /// No description provided for @currentProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Current program'**
+  String get currentProgram;
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String weekTitle(int week);
+
+  /// No description provided for @noPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'No programs match these filters'**
+  String get noPrograms;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your training'**
+  String get setupTitle;
+
+  /// No description provided for @setupEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you have?'**
+  String get setupEquipment;
+
+  /// No description provided for @setupSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions per week'**
+  String get setupSessions;
+
+  /// No description provided for @setupStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get setupStyle;
+
+  /// No description provided for @showPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Show programs'**
+  String get showPrograms;
+
+  /// No description provided for @suggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get suggested;
+
+  /// No description provided for @trainingSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Training setup'**
+  String get trainingSetup;
 }
 
 class _AppLocalizationsDelegate

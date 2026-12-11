@@ -1,5 +1,4 @@
-/// Placeholder output until the real audio layer passes the device spike (tasks T011-T012, T024-T025).
-/// It plays nothing. It lets the screens run.
+/// An output that plays nothing. Tests use it; the app uses AudioOutput.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -7,6 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'player_output.dart';
 
 class SilentOutput implements PlayerOutput {
+  @override
+  Stream<void> get interruptions => const Stream.empty();
+
   @override
   Future<void> start() async {}
 

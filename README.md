@@ -4,6 +4,34 @@ Boxing training app for Android and iOS. Specs are in `specs/`, decisions in `do
 
 ## Folders
 
-- `packages/player_engine/` — pure Dart engine (workout schema, timeline, cues, player). Test: `dart test`.
-- `app/` — Flutter app. Test: `flutter test`. Check: `flutter analyze`.
+- `packages/player_engine/` — pure Dart engine (workout schema, timeline, cues, player).
+- `packages/movement_library/` — pure Dart movement library (items, search, content check). Content: `content/library/*.yaml`; clips: `content/clips/<token>_<front|side>.mp4`.
+- `app/` — Flutter app.
 - `spikes/` — throwaway device experiments. Delete after their gate.
+
+## Commands
+
+```bash
+# engine
+cd packages/player_engine && dart test && dart analyze
+cd packages/movement_library && dart test && dart analyze
+dart run packages/movement_library/bin/build.dart   # content/library → app/assets/library/library.json
+dart run packages/movement_library/bin/check.dart   # content check, exit 1 on any problem
+dart run packages/movement_library/bin/shots.dart   # clips still to film
+
+# app
+cd app && flutter test && flutter analyze
+cd app && dart run build_runner build --delete-conflicting-outputs   # after a change to lib/db.dart
+cd app && flutter gen-l10n                                           # after a change to lib/l10n/*.arb
+
+# run on a phone (use release for timing and background checks)
+cd app && flutter run -d <device-id> --release
+
+# Android build
+cd app && flutter build apk --release
+```
+
+iOS needs Xcode: `sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer`,
+then open `app/ios/Runner.xcworkspace` and set a signing team.
+
+Device checks are in `specs/001-workout-player/quickstart.md`.

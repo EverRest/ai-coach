@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "id": "distance",
+ "title": "Distance and jab",
+ "author": "editorial",
+ "description": "Four weeks to build a long, safe game behind the jab.",
+ "level": "beginner",
+ "goal": "Control the range with the jab",
+ "style_tags": [
+  "distance"
+ ],
+ "equipment": [
+  "shadow",
+  "bag"
+ ],
+ "workouts": {
+  "distance-w1d1": {
+   "version": 1,
+   "id": "distance-w1d1",
+   "title": "Week 1 - Technique",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "A straight jab that comes back to the chin"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        12,
+        15
+       ],
+       "drill": {
+        "combos": [
+         "1",
+         "step_fwd-step_back",
+         "1-step_back"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w1d2": {
+   "version": 1,
+   "id": "distance-w1d2",
+   "title": "Week 1 - Combinations",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "A straight jab that comes back to the chin"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "1-1",
+         "1-2",
+         "step_jab"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w1d3": {
+   "version": 1,
+   "id": "distance-w1d3",
+   "title": "Week 1 - Bag rounds",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "A straight jab that comes back to the chin"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "1",
+         "step_fwd-step_back",
+         "1-step_back",
+         "1-1",
+         "1-2",
+         "step_jab"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w2d1": {
+   "version": 1,
+   "id": "distance-w2d1",
+   "title": "Week 2 - Technique",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Move in and out of range"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        10,
+        13
+       ],
+       "drill": {
+        "combos": [
+         "step_jab",
+         "1-step_back",
+         "step_fwd-1"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w2d2": {
+   "version": 1,
+   "id": "distance-w2d2",
+   "title": "Week 2 - Combinations",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Move in and out of range"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "step_jab-2",
+         "1-2-step_back",
+         "double_jab-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w2d3": {
+   "version": 1,
+   "id": "distance-w2d3",
+   "title": "Week 2 - Bag rounds",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Move in and out of range"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        7,
+        10
+       ],
+       "drill": {
+        "combos": [
+         "step_jab",
+         "1-step_back",
+         "step_fwd-1",
+         "step_jab-2",
+         "1-2-step_back",
+         "double_jab-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 3,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w3d1": {
+   "version": 1,
+   "id": "distance-w3d1",
+   "title": "Week 3 - Technique",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Protect the jab and add the cross"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        9,
+        12
+       ],
+       "drill": {
+        "combos": [
+         "parry_rear-1",
+         "catch-1",
+         "pull-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w3d2": {
+   "version": 1,
+   "id": "distance-w3d2",
+   "title": "Week 3 - Combinations",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Protect the jab and add the cross"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "parry_rear-1-2",
+         "pull-2",
+         "1-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w3d3": {
+   "version": 1,
+   "id": "distance-w3d3",
+   "title": "Week 3 - Bag rounds",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Protect the jab and add the cross"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 150,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        6,
+        9
+       ],
+       "drill": {
+        "combos": [
+         "parry_rear-1",
+         "catch-1",
+         "pull-2",
+         "parry_rear-1-2",
+         "pull-2",
+         "1-1-2"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w4d1": {
+   "version": 1,
+   "id": "distance-w4d1",
+   "title": "Week 4 - Technique",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Circle and keep the opponent at the end of your jab"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Technique",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        8,
+        11
+       ],
+       "drill": {
+        "combos": [
+         "circle_lead-1",
+         "circle_rear-1",
+         "step_lead_side-1"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w4d2": {
+   "version": 1,
+   "id": "distance-w4d2",
+   "title": "Week 4 - Combinations",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Circle and keep the opponent at the end of your jab"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Combinations",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "1-2-angle_out",
+         "double_jab-2-step_back",
+         "step_jab-2-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  },
+  "distance-w4d3": {
+   "version": 1,
+   "id": "distance-w4d3",
+   "title": "Week 4 - Bag rounds",
+   "level": "beginner",
+   "style_tags": [
+    "distance"
+   ],
+   "tips": [
+    "Circle and keep the opponent at the end of your jab"
+   ],
+   "self_rating_criteria": [
+    "Balance",
+    "Guard"
+   ],
+   "blocks": [
+    {
+     "title": "Warm up",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "shadow",
+       "note": "Jump rope or step forward and back in your stance."
+      }
+     ]
+    },
+    {
+     "title": "Bag rounds",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 180,
+       "equipment": "bag",
+       "cues": "voice",
+       "cue_every_s": [
+        5,
+        8
+       ],
+       "drill": {
+        "combos": [
+         "circle_lead-1",
+         "circle_rear-1",
+         "step_lead_side-1",
+         "1-2-angle_out",
+         "double_jab-2-step_back",
+         "step_jab-2-3"
+        ]
+       }
+      }
+     ],
+     "repeat": 4,
+     "rest_between_s": 60
+    },
+    {
+     "title": "Cool down",
+     "segments": [
+      {
+       "kind": "work",
+       "duration_s": 120,
+       "equipment": "shadow",
+       "note": "Easy shadow boxing. Breathe out on each punch."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "weeks": [
+  {
+   "focus": "A straight jab that comes back to the chin",
+   "criteria": [
+    "The jab hand returns to the chin every time",
+    "Stance width stays the same after steps"
+   ],
+   "days": [
+    "distance-w1d1",
+    null,
+    "distance-w1d2",
+    null,
+    "distance-w1d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Move in and out of range",
+   "criteria": [
+    "You reach the target without leaning",
+    "You leave straight after punching"
+   ],
+   "days": [
+    "distance-w2d1",
+    null,
+    "distance-w2d2",
+    null,
+    "distance-w2d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Protect the jab and add the cross",
+   "criteria": [
+    "The rear hand stays at the chin during the jab",
+    "8 of 10 parries end with a counter"
+   ],
+   "days": [
+    "distance-w3d1",
+    null,
+    "distance-w3d2",
+    null,
+    "distance-w3d3",
+    null,
+    null
+   ]
+  },
+  {
+   "focus": "Circle and keep the opponent at the end of your jab",
+   "criteria": [
+    "You keep facing the target while circling",
+    "No wasted steps"
+   ],
+   "days": [
+    "distance-w4d1",
+    null,
+    "distance-w4d2",
+    null,
+    "distance-w4d3",
+    null,
+    null
+   ]
+  }
+ ]
+}

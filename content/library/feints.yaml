@@ -1,0 +1,97 @@
+# Status: AI draft, not yet reviewed by a coach.
+- token: feint_jab
+  category: feints
+  name: Jab feint
+  summary: Show a jab with a small move of the {lead} hand and shoulder, without throwing it fully.
+  steps:
+    - Start in your stance.
+    - Push the {lead} hand and shoulder forward a little, as if starting a jab.
+    - Stop the move before the arm is straight. Keep the {rear} hand at the chin.
+    - Pull back or follow with a real punch.
+  feel:
+    - The move looks real, but your balance stays in the middle.
+  mistakes:
+    - Moving the head so far that you cannot recover.
+    - Dropping the {rear} hand.
+    - Making the feint so small that nobody sees it.
+  self_check:
+    - You can follow the feint with a real punch with no pause.
+  variants: [feint_shoulder]
+  related: ["feint_jab-2"]
+
+- token: feint_shoulder
+  category: feints
+  name: Shoulder feint
+  summary: A quick dip of the shoulder that looks like the start of an attack.
+  steps:
+    - Start in your stance.
+    - Dip the {lead} shoulder forward and down a little.
+    - Return it to the center at once.
+    - Keep the hands up and throw a punch if the opponent reacts.
+  feel:
+    - The shoulder moves fast, and the feet stay in place.
+  mistakes:
+    - Dropping the head with the shoulder.
+    - Using only the arm, with no shoulder move.
+    - Moving so far that you cannot recover.
+  self_check:
+    - The chin stays tucked through the move.
+  variants: [feint_jab, feint_hip]
+
+- token: feint_hip
+  category: feints
+  name: Hip feint
+  summary: A quick turn of the hips that looks like the start of a power punch.
+  steps:
+    - Start in your stance.
+    - Turn the {rear} hip in a small, quick move, as if starting a cross.
+    - Return the hip to the center.
+    - Keep the hands up. Follow with a punch if the opponent reacts.
+  feel:
+    - The hip moves, but the arms stay quiet.
+  mistakes:
+    - Turning the hips so far that you lose balance.
+    - Dropping the {lead} hand.
+    - Making a big move that is slow to recover from.
+  self_check:
+    - You can return to the stance in one beat.
+  variants: [feint_shoulder]
+
+- token: feint_foot
+  category: feints
+  name: Foot stomp feint
+  aliases: [stomp]
+  summary: A quick stamp of the {lead} foot to draw a reaction.
+  steps:
+    - Start in your stance.
+    - Lift the {lead} foot a few centimeters and put it down firmly.
+    - Keep the upper body quiet and the hands up.
+    - Follow with a punch or a step.
+  feel:
+    - The sound and the move draw attention. The balance stays steady.
+  mistakes:
+    - Lifting the foot high and losing balance.
+    - Leaning forward during the stomp.
+    - Dropping the hands.
+  self_check:
+    - You can step or punch right after the stomp.
+  variants: [feint_jab]
+
+- token: feint_level
+  category: feints
+  name: Level-change feint
+  summary: A quick dip of the knees that looks like the start of a duck or a drive.
+  steps:
+    - Start in your stance.
+    - Bend the knees and lower the body a short way.
+    - Return to the normal height at once.
+    - Keep the hands up. Follow with a punch if the opponent reacts.
+  feel:
+    - The dip is small and quick, like a bounce.
+  mistakes:
+    - Bending at the waist instead of the knees.
+    - Dropping the hands during the dip.
+    - Making it slow and easy to read.
+  self_check:
+    - Your back stays upright during the dip.
+  variants: [duck]
